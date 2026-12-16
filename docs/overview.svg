@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="1012" viewBox="0 0 624 1012" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">大肥鱼的三个应用、两套独立样例和目标私聊</title>
+  <desc id="desc">上方蓝色点线表示复用 2D 文件，绿色实线表示当前调用。Windows 桌宠打开海盐小屋并接收盛饭和跳舞动作。希希在手机上保存小本本和私聊笔记。中间的独立示例 App 与 DSH Go 插件通过本机回环交换固定问题和答案。手机状态样例另行演示轮次、撤销和恢复。下方紫色虚线只表示私聊目标，授权后，手机希希通过同机 DSH Go 插件和引擎请求 DeepSeek 在线推理。</desc>
+  <style>
+    text { font: 23px "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#153e54 }
+    .head { font-size:28px; font-weight:700 }
+    .name { font-size:26px; font-weight:700 }
+    .note { fill:#365d70 }
+    .verb { font-size:22px; font-weight:600; fill:currentColor }
+    .local { color:#007369 }
+    .reuse { color:#285fa1 }
+    .sample { color:#8c4904 }
+    .plan { color:#6d4499 }
+    .zone { fill:#edf8f7; stroke:#9dcfc9; stroke-width:1.6 }
+    .sample .zone { fill:#fff6e7; stroke:#e3c494 }
+    .plan .zone { fill:#f5f2fc; stroke:#cbbce4 }
+    .box { fill:#fff; stroke:#93c6c7; stroke-width:1.7 }
+    .reuse .box { fill:#e4eefc; stroke:#a7c0dd }
+    .sample .box { stroke:#e2bd84 }
+    .plan .box { stroke:#c2b2e0 }
+    .line { fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round }
+    .reuse .line { stroke-dasharray:1 7 }
+    .plan .line { stroke-dasharray:8 7 }
+    .arrow { fill:currentColor }
+    .symbol { stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.7; fill:none }
+    .focus { fill:#144961 }
+    .white { fill:#fff; font-size:29px; font-weight:700 }
+    .light { fill:#cbfff1 }
+    @media (prefers-color-scheme: dark) {
+      text { fill:#eef8fc }
+      .note { fill:#cce0ea }
+      .local { color:#78ebd2 }
+      .reuse { color:#a3ceff }
+      .sample { color:#ffd28e }
+      .plan { color:#e2c6ff }
+      .zone { fill:#102e35; stroke:#3f6a70 }
+      .sample .zone { fill:#35291c; stroke:#8c6a46 }
+      .plan .zone { fill:#24203a; stroke:#69588b }
+      .box { fill:#163e46; stroke:#4d8188 }
+      .reuse .box { fill:#193953; stroke:#51789c }
+      .sample .box { fill:#463522; stroke:#977447 }
+      .plan .box { fill:#332e4d; stroke:#8676a9 }
+      .focus { fill:#0c566d; stroke:#6db6bf; stroke-width:1.5 }
+    }
+  </style>
+
+  <g id="applications" class="local">
+    <rect class="zone" x="1" y="1" width="622" height="439" rx="22"/>
+    <text x="22" y="43" class="head">三个本地应用</text>
+    <g class="reuse">
+      <path class="line" d="M253 34h43"/>
+      <text x="309" y="42" class="verb">复用文件</text>
+      <rect class="box" x="20" y="63" width="584" height="64" rx="14"/>
+      <path class="symbol" d="M47 88l20 -9 20 9 -20 9zM47 96l20 9 20 -9M47 104l20 9 20 -9"/>
+      <text class="name" x="104" y="104">共享 2D 角色</text>
+      <text class="note" x="578" y="104" text-anchor="end">渲染内核与 27 张部件</text>
+      <path class="line" d="M81 130v40M389 130v40"/>
+      <path class="arrow" d="M73 164h16l-8 14zM381 164h16l-8 14z"/>
+      <text class="verb" x="103" y="160">直接读取</text>
+      <text class="verb" x="411" y="160">打包进 APK</text>
+    </g>
+    <path class="line" d="M454 34h43"/>
+    <text class="verb" x="510" y="42">实际调用</text>
+
+    <g id="desktop">
+      <rect class="box" x="20" y="179" width="280" height="95" rx="15"/>
+      <path class="symbol" d="M46 201h37v24H46zM64 225v7m-10 0h20M51 217q6 -5 12 -1t14 -1"/>
+      <text class="name" x="98" y="223">Windows 桌宠</text>
+      <text class="note" x="160" y="257" text-anchor="middle">规则对话和小本子</text>
+    </g>
+    <g id="xixi">
+      <rect class="box" x="324" y="179" width="280" height="95" rx="15"/>
+      <rect class="symbol" x="354" y="196" width="23" height="36" rx="5"/>
+      <path class="symbol" d="M363 201h5m-5 26h5"/>
+      <text class="name" x="395" y="223">Android 希希</text>
+      <text class="note" x="464" y="257" text-anchor="middle">手记、复盘和试拍</text>
+    </g>
+
+    <path class="line" d="M52 276v39M267 322v-39M362 276v39M564 322v-39"/>
+    <path class="arrow" d="M44 311h16l-8 14zM259 289h16l-8 -14zM354 311h16l-8 14zM556 289h16l-8 -14z"/>
+    <text class="verb" x="69" y="308">打开</text>
+    <text class="verb" x="164" y="308">回传动作</text>
+    <text class="verb" x="378" y="308">保存</text>
+    <text class="verb" x="505" y="308">回看</text>
+
+    <g id="cottage">
+      <rect class="box" x="20" y="326" width="280" height="96" rx="15"/>
+      <path class="symbol" d="M48 360l17 -14 17 14M52 359v15h26v-15M61 374v-11h8v11"/>
+      <text class="name" x="98" y="368">3D 海盐小屋</text>
+      <text class="note" x="160" y="404" text-anchor="middle">盛饭、跳舞或漫游</text>
+    </g>
+    <g id="local-notes">
+      <rect class="box" x="324" y="326" width="280" height="96" rx="15"/>
+      <rect class="symbol" x="350" y="346" width="30" height="28" rx="4"/>
+      <path class="symbol" d="M357 346v28M364 355h10M364 363h7"/>
+      <text class="name" x="396" y="368">手机本地记忆</text>
+      <text class="note" x="464" y="404" text-anchor="middle">小本本与私聊分开存</text>
+    </g>
+  </g>
+
+  <g id="sample" class="sample">
+    <rect class="zone" x="1" y="453" width="622" height="228" rx="22"/>
+    <text class="head" x="22" y="493">两个独立样例</text>
+    <text class="verb" x="601" y="492" text-anchor="end">均不接入希希主应用</text>
+    <rect class="box" x="20" y="509" width="178" height="91" rx="14"/>
+    <rect class="box" x="397" y="509" width="207" height="91" rx="14"/>
+    <text class="name" x="109" y="548" text-anchor="middle">示例 App</text>
+    <text class="note" x="109" y="582" text-anchor="middle">问海水颜色</text>
+    <text class="name" x="500" y="548" text-anchor="middle">DSH Go 插件</text>
+    <text class="note" x="500" y="582" text-anchor="middle">轮询并固定作答</text>
+    <path class="line" d="M211 552h173M211 596h173"/>
+    <path class="arrow" d="M373 544v16l14 -8zM222 588v16l-14 -8z"/>
+    <text class="verb" x="298" y="540" text-anchor="middle">提供问题</text>
+    <text class="verb" x="298" y="584" text-anchor="middle">回传答案</text>
+    <g id="phone-mind">
+      <rect class="box" x="20" y="612" width="584" height="51" rx="14"/>
+      <text class="name" x="45" y="646">手机状态样例</text>
+      <text class="note" x="580" y="646" text-anchor="end">轮次、撤销和恢复</text>
+    </g>
+  </g>
+
+  <g id="goal" class="plan">
+    <rect class="zone" x="1" y="694" width="622" height="317" rx="22"/>
+    <text class="head" x="22" y="737">目标私聊</text>
+    <path class="line" d="M377 729h43"/>
+    <text class="verb" x="601" y="737" text-anchor="end">尚未接通真机</text>
+    <rect class="box" x="20" y="754" width="185" height="92" rx="14"/>
+    <rect class="box" x="367" y="754" width="237" height="92" rx="14"/>
+    <text class="name" x="112" y="794" text-anchor="middle">电脑</text>
+    <text class="note" x="112" y="828" text-anchor="middle">只收发消息</text>
+    <text class="name" x="485" y="794" text-anchor="middle">手机希希</text>
+    <text class="note" x="485" y="828" text-anchor="middle">保管会话和记忆</text>
+    <path class="line" d="M217 791h137M217 834h137"/>
+    <path class="arrow" d="M343 783v16l14 -8zM229 826v16l-14 -8z"/>
+    <text class="verb" x="286" y="780" text-anchor="middle">按需加密转交</text>
+    <text class="verb" x="286" y="823" text-anchor="middle">送回终答</text>
+    <path class="line" d="M377 850v41M593 898v-38"/>
+    <path class="arrow" d="M369 886h16l-8 14zM585 862h16l-8 -14z"/>
+    <text class="verb" x="391" y="882">授权调用</text>
+    <text class="verb" x="494" y="882">交还终答</text>
+
+    <g id="engine">
+      <rect class="focus" x="367" y="902" width="237" height="92" rx="14"/>
+      <text class="white" x="485" y="942" text-anchor="middle">手机 DSH Go</text>
+      <text class="light" x="485" y="976" text-anchor="middle">插件与本机引擎</text>
+    </g>
+    <g id="cloud">
+      <rect class="box" x="20" y="902" width="185" height="92" rx="14"/>
+      <text class="name" x="112" y="942" text-anchor="middle">DeepSeek</text>
+      <text class="note" x="112" y="976" text-anchor="middle">云端在线推理</text>
+    </g>
+    <path class="line" d="M217 939h137M217 982h137"/>
+    <path class="arrow" d="M229 931v16l-14 -8zM343 974v16l14 -8z"/>
+    <text class="verb" x="286" y="928" text-anchor="middle">请求推理</text>
+    <text class="verb" x="286" y="971" text-anchor="middle">返回结果</text>
+  </g>
+</svg>

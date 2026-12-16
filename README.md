@@ -1,126 +1,134 @@
 # 大肥鱼 · 桌宠、希希与海盐小屋
 
-大肥鱼是一只住在屏幕里的小鲸鱼。她可以趴在桌边陪你、在手机里翻小本本，也可以带你逛逛她的海盐小屋。
-
-<p align="center">
-  <img src="docs/architecture.svg" width="624" alt="DSH Go 手机私聊架构。目标流程中，电脑只收发，手机希希保管会话与记忆，经授权由插件调用同机 DSH Go 引擎请求 DeepSeek 在线服务，终答回到希希。公开样例仅在独立示例 App 和插件间轮询固定问题、回传固定答案，安卓主应用未接入。">
-</p>
-
-**私聊目标**是让电脑只负责收发，手机上的希希保管会话和记忆。你授权后，插件调用同一部手机上的 **DSH Go 本机引擎**，向 DeepSeek 在线服务请求回答。模型推理在云端完成，终答先回到希希，再送回电脑。
-
-**开源版**用独立样例演示固定问答。[希希主应用](android)的私聊只写本地笔记，尚未接入 DSH Go。
-
-[DSH Go](#dsh-go) · [示例目录](extensions/dsh-go) · [DSH Go 上游](https://github.com/ccch1mneyyy/dsh-Go) · [桌宠与小屋](#桌宠与小屋) · [快速开始](#从干净目录开始) · [Windows](#windows-桌宠) · [Android](#android-希希) · [3D 小屋](#海盐小屋) · [扩展](#其他玩法和开发样例)
-
-## 桌宠与小屋
-
-<p align="center">
-  <img src="docs/companions.svg" width="672" alt="大肥鱼渲染与互动架构。Windows 桌宠直接读取共享的 2D 内核和部件，Android 希希将它们打包进 APK。桌宠能直接打开本地 3D 小屋并接收互动事件，浏览器通过本机 Node.js 服务访问小屋。">
-</p>
-
-在当前离线演示里，桌宠和希希共用角色代码与美术，无需登录，各自保存本地记录。桌宠可以直接打开小屋的本地页面，接收盛饭和跳舞事件。
+从桌角打开海盐小屋，给小肥鱼盛一碗饭。关掉屋子，再问桌宠「上次小屋做过什么？」她会翻出刚才那一页，回答「我记得，你在海盐小屋给我打了一碗热饭。」
 
 <table>
 <tr>
-<td width="29%" align="center"><img src="docs/desktop.png" alt="Windows 透明窗口里的手绘桌宠"></td>
-<td width="71%"><img src="docs/cottage.png" alt="海盐小屋实景，成年和 Q 版大肥鱼同框"></td>
+<td width="29%" align="center"><img src="docs/desktop.png" alt="Windows 透明桌面窗口里的蓝发小鲸鱼大肥鱼"></td>
+<td width="71%" align="center"><img src="docs/cottage.png" alt="海盐小屋的落地窗前，成年版大肥鱼和小肥鱼站在一起，窗外能看到灯塔"></td>
 </tr>
 <tr><td align="center">Windows 桌宠</td><td align="center">海盐小屋 · 轻量画质</td></tr>
 </table>
 
-两张图分别取自 Electron 离线自测和浏览器 WebGL2 实际画面。[原画](art/original.png)与[四视图](art/reference.png)也在仓库中。
+两张实拍分别来自 Electron 桌宠和浏览器里的 3D 小屋。**要让桌宠记住这碗饭，请从桌宠进屋。** 浏览器单独打开的小屋只更新自己的统计。
 
-| 想做什么 | 从这里开始 |
-| --- | --- |
-| 先看看 2D 角色 | [共享渲染器](shared/live2d)，一条命令即可在浏览器里预览 |
-| 让她住在桌面上 | [Windows](windows)，透明窗口、托盘、陪伴、作息和本地对话 |
-| 看手机上的希希 | [Android](android)，首页、小本本、私聊、动作预览和合成音试拍 |
-| 了解 DSH Go 联动 | [独立样例](extensions/dsh-go)，临时配对、伸手动作、固定问答和取消 |
-| 逛房间或改模型 | [海盐小屋](cottage)，前端、Node 服务、房间和两个角色的两档 GLB |
-| 体验其他玩法 | [扩展](extensions)，鱼缸、岛屿、夜游、同席及联动试验 |
+仓库带了三套应用源码、[原画](art/original.png)、[四视图](art/reference.png)、2D 部件、3D 模型和贴图。上面的对话用本机规则就能完成，无需账号或模型密钥。手机上的[希希](#android-希希)有自己的小本本，要另外构建和签名。
 
-演示无需账号、密钥、聊天记录或模型服务。安装工具、下载 npm 依赖和 Electron 需要网络，安装完成后可以离线体验。网页演示仅监听本机。请使用新的浏览器配置或隐私窗口，不要导入个人资料。
+[开始体验](#从干净目录开始) · [看总图](#全局架构) · [跟读代码](docs/architecture.md) · [Windows](#windows-桌宠) · [3D 小屋](#海盐小屋) · [Android](#android-希希) · [DSH Go](#dsh-go) · [扩展](#其他玩法和开发样例) · [许可](#许可与参与)
 
 ## 从干净目录开始
 
-准备 Git、Python 3.11 或更新版本。桌宠和小屋还需要 Node.js 22.12 以上的受支持版本与 npm。图形界面需要 WebGL2。以下命令在 PowerShell 中运行，每一节都从仓库根目录开始。
+准备 Git。要体验开头那碗饭，在 Windows 上安装带 npm 的 Node.js 22.12 或更高的受支持版本，确认显卡支持 WebGL2。打开 PowerShell，复制下面这一段。
 
 ```powershell
 git clone https://github.com/FromNextWorld/dafeiyu.git
 cd dafeiyu
+npm.cmd --prefix cottage ci
+npm.cmd --prefix cottage run build
+npm.cmd --prefix windows ci
+npm.cmd --prefix windows start
 ```
 
-模型与贴图直接随 Git 下载，无需 Git LFS。只想看看手绘角色，可以先运行下面的命令，再打开 [2D 预览](http://127.0.0.1:42604/)。按 Ctrl+C 结束预览。
+首次下载依赖和 Electron 需要联网，模型随 Git 下载，无需 Git LFS。小屋构建完成时会打印 `Three.js and Meshopt are ready for local use.`。最后一行启动桌宠，等桌角出现上图的手绘角色和托盘图标。
+
+### 桌宠与小屋
+
+1. 右击托盘里的大肥鱼，选「串门 · 小屋 / 小本子」→「打开本机小屋」。不用另开服务器。
+2. 等窗边的两个角色都出现，点一下房间让它获得焦点，按主键盘的 **5**。看到「盛好一碗热米饭」后关掉小屋。
+3. 从托盘选「跟大肥鱼唠两句」，输入 **上次小屋做过什么？** 也可以回「串门」的「我的小本子」查看、改写或忘掉这条记录。
+
+**只想先看她动起来？** 有 Git 和 Python 3.11 或更高版本就能试。执行上面前两行克隆并进入仓库，跳过 npm，直接运行下面的命令。打开 [2D 预览](http://127.0.0.1:42604/)，支持 WebGL2 的浏览器会显示手绘角色。按 Ctrl+C 停止预览。
 
 ```powershell
 python -m http.server 42604 --bind 127.0.0.1 --directory shared/live2d
 ```
 
-这里的 Live2D 指项目自制的分层动画。27 张透明部件、绑定清单、物理与 WebGL2 绘制代码由两端共享，无需安装 Cubism。
+## 全局架构
 
-## 海盐小屋
+<p align="center">
+  <img src="docs/overview.svg" width="624" alt="大肥鱼全局架构。Windows 桌宠读取共享 2D 文件，打开 3D 海盐小屋并接收动作。Android 希希把 2D 文件打进 APK，在手机分别保存小本本和私聊笔记。两个独立样例分别演示 DSH Go 插件固定问答和手机状态变化。尚未接通的私聊目标中，电脑只收发，手机希希持有会话和记忆，授权后经同机 DSH Go 插件和引擎请求 DeepSeek 在线推理，终答回到希希。">
+</p>
 
-```powershell
-cd cottage
-npm ci
-npm run build
-npm start
-```
+桌宠和希希共用 [`shared/live2d`](shared/live2d) 里的手绘部件与自制动画内核，无需 Cubism。两边各自保存经历。小屋用 Three.js 单独绘制。
 
-打开[小屋](http://127.0.0.1:42601/)拖动视角。默认使用轻量模型，桌面显卡可试[高清版](http://127.0.0.1:42601/?hd=1)。[纯画面模式](http://127.0.0.1:42601/?clean=1&notags=1)适合看角色和光照。用 Ctrl+C 关掉服务，构建出的 `cottage/vendor/` 可以继续供桌宠与扩展使用。
+[DSH Go 插件样例](extensions/dsh-go)有自己的示例 App，专门演示一问一答。[手机状态样例](extensions/phone-mind)用来研究一轮操作怎样撤销或恢复。二者都不随希希安装。
 
-- [场景入口](cottage/js/main.js)负责绘制，[后端](cottage/server.mjs)处理本地留言、贴纸与统计。保存目录是各演示自己的 `.local/`。浏览器也会保留本地进度。
-- [高清角色](cottage/assets/char)和[轻量模型](cottage/assets/mobile)均可直接编辑。轻量版使用 Meshopt 压缩。画面空白时请确认执行过构建，浏览器启用了硬件加速，并通过 HTTP 打开。
-- [示例配置](.env.example)列出可选端口。服务只读取进程环境变量，默认值可直接使用。请勿将演示服务暴露在公网。
+**想追一次操作？** [一碗饭怎样回到桌面](docs/architecture.md#一碗饭怎样回到桌面) · [希希怎样复盘](docs/architecture.md#希希怎样复盘) · [固定问答与取消](docs/architecture.md#固定问答与取消) · [断网或退出后还剩什么](docs/architecture.md#断网或退出后还剩什么) · [按功能找源码](docs/architecture.md#按功能找源码)
+
+下列命令都从仓库根目录运行。网页服务只监听本机，另开终端就能同时跑不同演示。建议使用新的浏览器配置或隐私窗口，体验时填虚构内容。
 
 ## Windows 桌宠
 
+只养桌宠可以跳过小屋构建。已经跑过快速开始的读者，下次只需最后一行。
+
 ```powershell
-cd windows
-npm ci
-npm test
-npm run check:renderer
-npm start
+npm.cmd --prefix windows ci
+npm.cmd --prefix windows test
+npm.cmd --prefix windows run check:renderer
+npm.cmd --prefix windows start
 ```
 
-首次运行时 Electron 可能需要下载运行时。自测会创建独立临时配置，检查 27 个部件、WebGL2 和本地对话后退出。正式打开后，从托盘菜单进入聊天和陪伴功能，退出也在托盘中。若要打开屋子，先完成上一节的 `npm run build`，无需保持小屋服务运行。
+- `test` 检查[本地对话和记忆](windows/tests/core.cjs)。`check:renderer` 用独立配置检查 WebGL2、27 张部件和本地回答，成功时会打印 `"ok":true` 并自动退出。
+- 正常启动后，可以试着说「我喜欢蓝色小鲸鱼」，再问「我喜欢什么？」[桌宠](windows)会按句式记下偏好。跟随窗口和全屏自动隐藏默认关闭，从托盘菜单退出应用。
+- 设置和小本子放在当前用户应用数据区的 `DafeiyuOpenOffline` 下。[可选适配器](windows/extensions)没有接入启动流程。
 
-对话使用[内置规则](windows/src/chat-service.js)。设置与陪伴记录保存在当前用户应用数据区的 `DafeiyuOpenOffline` 下。跟随窗口和全屏自动隐藏默认关闭。[可选适配器](windows/extensions)未接入启动流程。
+## 海盐小屋
+
+只想逛一逛，可以单独启动[浏览器版](cottage)。如果已经为桌宠构建过小屋，只需最后一行。macOS 和 Linux 终端把 `npm.cmd` 换成 `npm`。
+
+```powershell
+npm.cmd --prefix cottage ci
+npm.cmd --prefix cottage run build
+npm.cmd --prefix cottage start
+```
+
+打开[小屋](http://127.0.0.1:42601/)，拖动视角，用 WASD 走动、**5** 盛饭、**7** 看跳舞。按 Ctrl+C 关闭服务，生成的 `cottage/vendor/` 仍可供桌宠和扩展使用。
+
+- 默认加载 [Meshopt 压缩的轻量模型](cottage/assets/mobile)。[纯画面模式](http://127.0.0.1:42601/?clean=1&notags=1)适合看灯光和角色。[高清模型](cottage/assets/char)也在仓库里，[高清模式](http://127.0.0.1:42601/?hd=1)曾出现 WebGL 上下文丢失，建议先用默认画质。画面空白时，检查构建输出、浏览器硬件加速和访问地址，避免直接双击 HTML。
+- [本地服务](cottage/server.mjs)把留言、贴纸与统计写到 `cottage/.local/`，部分进度保存在浏览器中。[端口示例](.env.example)供需要换端口时参考，服务读取进程环境变量。请勿把演示服务暴露到公网。
 
 ## Android 希希
 
-安装 JDK 17 和 Android SDK，使用 SDK Manager 安装 Android 14 平台（API 34）以及 Build-Tools 34.0.0。将 `JAVA_HOME` 和 `ANDROID_HOME` 指向对应安装目录。非标准安装可另外设置 `ANDROID_PLATFORM_JAR` 及 `ANDROID_BUILD_TOOLS`。构建直接调用 aapt2、javac、D8 与 zipalign。
+[希希主应用](android)打开后可以点「希希小本本」→「认识一个人」，用虚构称呼记一件小事。还不知道结果就选「等结果」，之后到「经历」补上。当天晚上十点后或次日重新打开小本本，到「夜里回想」看她怎么想。详见[影响下一次选择的规则](docs/architecture.md#希希怎样复盘)。
+
+首页「私聊」里的「保存」只会在这部手机留下笔记。首页还能预览动作，从设置查看本地作息或做合成音试拍。试拍用合成音，不含真人录音。
+
+准备 Python 3.11 以上版本、JDK 17 和 Android SDK。用 SDK Manager 安装 Android 14 平台（API 34）和 Build-Tools 34.0.0，设置 `JAVA_HOME`、`ANDROID_HOME`。目录布局不同时可另设 `ANDROID_PLATFORM_JAR` 和 `ANDROID_BUILD_TOOLS`。
 
 ```powershell
 python android/test.py
 python android/build.py
 ```
 
-输出为 `android/build/dafeiyu-unsigned.apk`。包名是 `org.fromnextworld.dafeiyu.offline`，最低 Android 8。若要自行试用，请按 [Android 官方签名指南](https://developer.android.com/studio/publish/app-signing)用自己的本地测试证书签名，再手动安装到干净的测试环境，启动「希希」。构建脚本不接触设备，不生成或保存签名密钥。
+第一行只需 Python 和 JDK，会打印 `CoreTest` 和 `ContinuousTest` 的通过数。第二行调用 aapt2、javac、D8 和 zipalign，输出 `android/build/dafeiyu-unsigned.apk`。包名为 `org.fromnextworld.dafeiyu.offline`，最低 Android 8。按 [Android 签名指南](https://developer.android.com/studio/publish/app-signing)用自己的本地测试证书签名，再手动安装到干净的测试环境。构建脚本不生成证书，不操作设备。
 
-- 从首页进入私聊、小本本、预览动作，或在设置中看本地作息和合成音试拍。新安装没有历史数据。私聊仅供本机查看和记录，未接通外部助手。试拍用合成音，不含真人声音。
-- [应用源码](android/app/src)保留了版本 189 的笔记、复盘、作息、试拍、私聊与通信逻辑。[公开版清单](android/app/AndroidManifest.xml)只注册三个界面，无网络权限、后台服务或内容提供器。需要系统服务、外部平台或配对的路径在此版本不可用。
-- `test.py` 在临时目录运行合成输入的 JVM 用例。构建和这些用例均不代表真机验收。
+[公开清单](android/app/AndroidManifest.xml)只注册三个界面，没有网络权限、后台服务或内容提供器。[源码里保留的通信和后台逻辑](docs/architecture.md#哪些入口没有启用)需要另外接入。
 
 ## DSH Go
 
-[DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 是独立的手机应用。目标流程需要它在手机上运行引擎、加载插件并调用在线模型。电脑端无需持有希希的会话或记忆。
+[DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 是另一款手机应用，可以承载插件和本机引擎。[仓库里的联动样例](extensions/dsh-go)用一条固定问题展示插件怎样接单、回传和取消。
 
 ### 仓库里的样例做了什么
 
-1. [示例 App](extensions/dsh-go/app) 展示角色，独立于 `android/` 中的希希主应用。临时配对后，在聊天面板点「连接」，[DSH Go 插件](extensions/dsh-go/plugin)就会通过[本机回环通信](extensions/dsh-go/plugin/lib/wire.js)轮询示例 App。
-2. 在示例 App 点「问海水」，插件会取到固定问题「今天海水是什么颜色？」并通过独立测试会话传回固定答案「海水是蓝色的」。全程不请求真实模型。
-3. 面板还可以让示例角色伸手。示例 App 可取消提问。面板里的「填草稿」只填入文字，需要用户自行发送。
+[示例 App](extensions/dsh-go/app)点「问海水」，[插件](extensions/dsh-go/plugin)轮询取到「今天海水是什么颜色？」，由固定应答器返回「海水是蓝色的。」点「慢问」再点「取消」，可以沿代码看它如何拦住迟到的回答。[跟读一次问答](docs/architecture.md#固定问答与取消)
 
-使用 JDK 17 和 Node.js，在仓库根目录运行 `python -B extensions/test.py`。[Java 测试](extensions/dsh-go/test/LinkTest.java)与 [Node 测试](extensions/dsh-go/testlink.mjs)只核对临时绑定、模拟伸手回执和空闲轮询，不会安装宿主或验证真实对话。
+只有电脑也能检查通信的第一段。准备 Python、JDK 17（设置 `JAVA_HOME`）和 Node.js，运行下面的命令。
+
+```powershell
+python -B extensions/test.py
+```
+
+看到 `loopback bind, tap and poll OK`，表示临时绑定、模拟伸手和空闲轮询通过。这条命令不会安装 App 或插件，也没有跑完整问答。
 
 ### 真机进展
 
-针对[官方 DSH Go 2.0.0](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.0.0) 的另一次隔离验证只收到了模拟终答。该验证环境与仓库里的固定问答样例彼此独立。希希仍需核实每一轮答复确实来自获准的同机插件、引擎和模型渠道。主应用与官方宿主的真机私聊尚未验证通过。
+[目标私聊](docs/architecture.md#目标私聊)让电脑只收发消息，按需加密转交，手机希希保管会话和记忆。用户授权后，同机 DSH Go 的插件通过本机引擎请求 **DeepSeek 在线推理**，终答先回希希，再送回电脑。
+
+[官方 DSH Go 2.0.0](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.0.0) 另一次隔离测试只拿到了模拟回答。希希主应用与官方宿主的真机对话尚未接通。
 
 ## 其他玩法和开发样例
 
-先构建小屋，再按需单独运行下列服务。它们共用三维渲染依赖。服务运行期间请保持终端打开。
+鱼缸和岛屿需要先构建小屋，启动各自的服务后保持终端打开。夜游和三碗白饭可单独运行。
 
 | 体验 | 在仓库根目录运行 | 打开 |
 | --- | --- | --- |
@@ -129,7 +137,7 @@ python android/build.py
 | 夜游山城 | `python extensions/night/build.py` | 双击生成的 `extensions/night/night.html` |
 | 三碗白饭 | `python -B extensions/dinner/demo.py` | 在终端看两次选择、揭晓和收尾的模拟结果 |
 
-运行 `python -B extensions/test.py` 可在临时目录验证 [DSH Go 样例](#dsh-go)的回环通信、手机状态与同席流程，需 JDK 17 和 Node.js。[手机状态模块](extensions/phone-mind)独立演示周期、取消与恢复，测试使用替代的同步接口。这些样例不会安装插件、连接手机或访问真实模型。
+上面的扩展测试也会运行[手机状态样例](extensions/phone-mind)和[三碗白饭](extensions/dinner)。手机状态样例独立于希希主应用和 DSH Go 示例 App，保留了恢复逻辑。测试用替代的同步接口检查轮次、撤销和昼夜判断。
 
 ## 许可与参与
 
