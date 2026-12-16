@@ -3,12 +3,22 @@
 大肥鱼是一只住在屏幕里的小鲸鱼。她可以趴在桌边陪你、在手机里翻小本本，也可以带你逛逛她的海盐小屋。
 
 <p align="center">
-  <img src="docs/architecture.svg" width="672" alt="大肥鱼架构图。Windows 桌宠直接读取共享的 2D 内核和部件，Android 希希将它们打包进 APK。桌宠能直接打开本地 3D 小屋并接收互动事件，浏览器通过本机 Node.js 服务访问小屋。">
+  <img src="docs/architecture.svg" width="624" alt="DSH Go 手机私聊架构。目标流程中，电脑只收发，手机希希保管会话与记忆，经授权由插件调用同机 DSH Go 引擎请求 DeepSeek 在线服务，终答回到希希。公开样例仅在独立示例 App 和插件间轮询固定问题、回传固定答案，安卓主应用未接入。">
 </p>
 
-桌宠和希希共用角色代码与美术，无需登录，各自保存聊天和记忆。桌宠可以直接打开小屋的本地页面，接收盛饭和跳舞事件。
+**私聊目标**是让电脑只负责收发，手机上的希希保管会话和记忆。你授权后，插件调用同一部手机上的 **DSH Go 本机引擎**，向 DeepSeek 在线服务请求回答。模型推理在云端完成，终答先回到希希，再送回电脑。
 
-[快速开始](#从干净目录开始) · [Windows 桌宠](#windows-桌宠) · [Android 希希](#android-希希) · [3D 小屋](#海盐小屋) · [扩展](#其他玩法和开发样例)
+**开源版**用独立样例演示固定问答。[希希主应用](android)的私聊只写本地笔记，尚未接入 DSH Go。
+
+[DSH Go](#dsh-go) · [示例目录](extensions/dsh-go) · [DSH Go 上游](https://github.com/ccch1mneyyy/dsh-Go) · [桌宠与小屋](#桌宠与小屋) · [快速开始](#从干净目录开始) · [Windows](#windows-桌宠) · [Android](#android-希希) · [3D 小屋](#海盐小屋) · [扩展](#其他玩法和开发样例)
+
+## 桌宠与小屋
+
+<p align="center">
+  <img src="docs/companions.svg" width="672" alt="大肥鱼渲染与互动架构。Windows 桌宠直接读取共享的 2D 内核和部件，Android 希希将它们打包进 APK。桌宠能直接打开本地 3D 小屋并接收互动事件，浏览器通过本机 Node.js 服务访问小屋。">
+</p>
+
+在当前离线演示里，桌宠和希希共用角色代码与美术，无需登录，各自保存本地记录。桌宠可以直接打开小屋的本地页面，接收盛饭和跳舞事件。
 
 <table>
 <tr>
@@ -25,6 +35,7 @@
 | 先看看 2D 角色 | [共享渲染器](shared/live2d)，一条命令即可在浏览器里预览 |
 | 让她住在桌面上 | [Windows](windows)，透明窗口、托盘、陪伴、作息和本地对话 |
 | 看手机上的希希 | [Android](android)，首页、小本本、私聊、动作预览和合成音试拍 |
+| 了解 DSH Go 联动 | [独立样例](extensions/dsh-go)，临时配对、伸手动作、固定问答和取消 |
 | 逛房间或改模型 | [海盐小屋](cottage)，前端、Node 服务、房间和两个角色的两档 GLB |
 | 体验其他玩法 | [扩展](extensions)，鱼缸、岛屿、夜游、同席及联动试验 |
 
@@ -91,6 +102,22 @@ python android/build.py
 - [应用源码](android/app/src)保留了版本 189 的笔记、复盘、作息、试拍、私聊与通信逻辑。[公开版清单](android/app/AndroidManifest.xml)只注册三个界面，无网络权限、后台服务或内容提供器。需要系统服务、外部平台或配对的路径在此版本不可用。
 - `test.py` 在临时目录运行合成输入的 JVM 用例。构建和这些用例均不代表真机验收。
 
+## DSH Go
+
+[DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 是独立的手机应用。目标流程需要它在手机上运行引擎、加载插件并调用在线模型。电脑端无需持有希希的会话或记忆。
+
+### 仓库里的样例做了什么
+
+1. [示例 App](extensions/dsh-go/app) 展示角色，独立于 `android/` 中的希希主应用。临时配对后，在聊天面板点「连接」，[DSH Go 插件](extensions/dsh-go/plugin)就会通过[本机回环通信](extensions/dsh-go/plugin/lib/wire.js)轮询示例 App。
+2. 在示例 App 点「问海水」，插件会取到固定问题「今天海水是什么颜色？」并通过独立测试会话传回固定答案「海水是蓝色的」。全程不请求真实模型。
+3. 面板还可以让示例角色伸手。示例 App 可取消提问。面板里的「填草稿」只填入文字，需要用户自行发送。
+
+使用 JDK 17 和 Node.js，在仓库根目录运行 `python -B extensions/test.py`。[Java 测试](extensions/dsh-go/test/LinkTest.java)与 [Node 测试](extensions/dsh-go/testlink.mjs)只核对临时绑定、模拟伸手回执和空闲轮询，不会安装宿主或验证真实对话。
+
+### 真机进展
+
+针对[官方 DSH Go 2.0.0](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.0.0) 的另一次隔离验证只收到了模拟终答。该验证环境与仓库里的固定问答样例彼此独立。希希仍需核实每一轮答复确实来自获准的同机插件、引擎和模型渠道。主应用与官方宿主的真机私聊尚未验证通过。
+
 ## 其他玩法和开发样例
 
 先构建小屋，再按需单独运行下列服务。它们共用三维渲染依赖。服务运行期间请保持终端打开。
@@ -102,7 +129,7 @@ python android/build.py
 | 夜游山城 | `python extensions/night/build.py` | 双击生成的 `extensions/night/night.html` |
 | 三碗白饭 | `python -B extensions/dinner/demo.py` | 在终端看两次选择、揭晓和收尾的模拟结果 |
 
-运行 `python -B extensions/test.py` 可在临时目录验证 DSH Go 联动协议、手机状态与同席流程，需 JDK 17 和 Node.js。[DSH Go](extensions/dsh-go) 提供插件和 Android 接入样例，测试只用临时配对和固定回声。[手机状态模块](extensions/phone-mind)独立演示周期、取消与恢复，测试使用替代的同步接口。这些样例不会安装插件、连接手机或访问真实模型。
+运行 `python -B extensions/test.py` 可在临时目录验证 [DSH Go 样例](#dsh-go)的回环通信、手机状态与同席流程，需 JDK 17 和 Node.js。[手机状态模块](extensions/phone-mind)独立演示周期、取消与恢复，测试使用替代的同步接口。这些样例不会安装插件、连接手机或访问真实模型。
 
 ## 许可与参与
 

@@ -1,144 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="624" height="584" viewBox="0 0 624 584" role="img" aria-labelledby="title description" lang="zh-CN">
-  <title id="title">大肥鱼的桌宠、希希与海盐小屋</title>
-  <desc id="description">虚线表示复用源码。Windows 桌宠直接读取共享的二维角色内核与部件，Android 希希把它们打包进 APK。实线表示本机调用。桌宠直接打开海盐小屋，小屋回传盛饭和跳舞动作。浏览器通过本机 Node.js 服务获取小屋页面。小屋用 Three.js 独立渲染 GLB 模型。夜游复用二维部件，鱼缸与岛屿复用三维资源。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="660" viewBox="0 0 624 660" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">手机上的 DSH Go 如何参与希希私聊</title>
+  <desc id="description">上半图的虚线是尚未在真机接通的目标。电脑只收发消息。手机希希持有会话与记忆，经用户授权后，插件调用同一部手机上的 DSH Go 本机引擎，请求 DeepSeek 在线服务推理。终答经插件交还希希，再送回电脑。下半图的实线是独立开源样例。临时配对后，插件在本机轮询示例 App，读取固定问题并回传固定答案。安卓主应用未接入。</desc>
   <style>
-    text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 23px; fill: #153c50 }
+    text { font: 23px "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #123c52 }
     .heading { font-size: 27px; font-weight: 700 }
-    .label { font-weight: 600 }
-    .caption { fill: #335c70 }
-    .surface { fill: #eef7f8; stroke: #b4d2db }
-    .panel { fill: #fff; stroke: #9fc5cf; stroke-width: 1.6 }
-    .banner { fill: #073e55 }
-    .ink { fill: #fff }
-    .path { font: 23px Consolas, "SFMono-Regular", monospace; fill: #b7f4e9 }
-    .source { color: #007065 }
-    .runtime { color: #165795 }
-    .edge { fill: none; stroke: currentColor; stroke-width: 3.5 }
-    .source .edge { stroke-dasharray: 7 5 }
-    .arrow, .verb { fill: currentColor }
-    .verb { font-weight: 600 }
-    .pictogram { fill: none; stroke: #15556d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
-    .water { fill: #91e1d5 }
-    .sky { fill: #d9f2fa }
-    .sun { fill: #ffce7b }
-    .rule { stroke: #c4dfe5; stroke-width: 1.5 }
+    .name { font-size: 26px; font-weight: 700 }
+    .go { font-size: 35px; font-weight: 750; letter-spacing: .6px; fill: #fff }
+    .sub { fill: #315b70 }
+    .proposed { color: #255f95 }
+    .sample { color: #006c60 }
+    .zone { fill: #eff6fc; stroke: #bbd3e7; stroke-width: 1.5 }
+    .sample .zone { fill: #eaf8f5; stroke: #a1d4ca }
+    .tag { font-weight: 600; fill: currentColor }
+    .panel { fill: #fff; stroke: #a3c1d8; stroke-width: 1.6 }
+    .sample .panel { stroke: #87c7bb }
+    .case { fill: #d4eaf2; stroke: #215977; stroke-width: 3 }
+    .speaker { fill: #215977 }
+    .focus { fill: #064c62 }
+    .focusLabel { fill: #d0fff5; font-weight: 600 }
+    .wire { fill: none; stroke: currentColor; stroke-width: 3.2 }
+    .proposed .wire { stroke-dasharray: 7 5 }
+    .tip { fill: currentColor }
+    .icon { fill: #dbf1f6; stroke: #195870; stroke-width: 2.7; stroke-linejoin: round; stroke-linecap: round }
+    .mint { fill: #86dece }
+    .plugin { fill: #97efda; stroke: #97efda; stroke-width: 1.5; stroke-linejoin: round }
     @media (prefers-color-scheme: dark) {
-      text { fill: #edf9ff }
-      .caption { fill: #c0dbe6 }
-      .surface { fill: #102736; stroke: #3d6475 }
-      .panel { fill: #183847; stroke: #476e80 }
-      .banner { fill: #10516a }
-      .source { color: #6ce8cb }
-      .runtime { color: #94ccff }
-      .pictogram { stroke: #b9eaf6 }
-      .water { fill: #12796e }
-      .sky { fill: #185671 }
-      .sun { fill: #f9bb64 }
-      .rule { stroke: #416777 }
+      text { fill: #f0f8ff }
+      .sub { fill: #c4dced }
+      .proposed { color: #98cfff }
+      .sample { color: #85efda }
+      .zone { fill: #102937; stroke: #416078 }
+      .sample .zone { fill: #112f32; stroke: #386863 }
+      .panel { fill: #193a4b; stroke: #557a90 }
+      .sample .panel { fill: #183e41; stroke: #51837d }
+      .case { fill: #0d202b; stroke: #7faec5 }
+      .speaker { fill: #7faec5 }
+      .focus { fill: #075e71 }
+      .icon { fill: #224d64; stroke: #c3eaf2 }
+      .mint { fill: #158679 }
     }
   </style>
 
-  <rect class="surface" x="1" y="1" width="622" height="582" rx="24"/>
-  <g id="shared-live2d">
-    <rect class="banner" x="20" y="18" width="584" height="88" rx="16"/>
-    <g transform="translate(38 34)" fill="none" stroke="#a0eee1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M1 38 28 53 55 38M1 27 28 42 55 27"/>
-      <path d="M1 16 28 1 55 16 28 31Z" fill="#8de2d3"/>
-      <path d="M19 16q5-5 10 0t9 0" stroke="#073e55"/>
+  <g id="target-private-chat" class="proposed">
+    <rect class="zone" x="1" y="1" width="622" height="409" rx="22"/>
+    <text class="heading" x="24" y="43">目标私聊流程</text>
+    <path class="wire" d="M361 34h49"/>
+    <text class="tag" x="598" y="42" text-anchor="end">真机尚未验证</text>
+
+    <g id="computer">
+      <rect class="panel" x="20" y="83" width="174" height="102" rx="14"/>
+      <g class="icon" transform="translate(40 105)">
+        <rect width="41" height="27" rx="4"/>
+        <path class="mint" d="M1 17Q7 13 14 17T27 17 40 17V23Q40 26 37 26H4Q1 26 1 23Z"/>
+        <path d="M20 28v6m-10 0h20"/>
+      </g>
+      <text class="name" x="94" y="131">电脑端</text>
+      <text class="sub" x="107" y="167" text-anchor="middle">只收发消息</text>
     </g>
-    <text x="112" y="55" class="heading ink">2D 角色与渲染内核</text>
-    <text x="112" y="87" class="path">shared/live2d</text>
-    <text x="582" y="57" class="label ink" text-anchor="end">27 个部件</text>
-    <path d="M461 78q10-8 20 0t20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#89dfd3" stroke-width="3" stroke-linecap="round"/>
+
+    <g id="online-service">
+      <rect class="panel" x="20" y="282" width="174" height="102" rx="14"/>
+      <g class="icon" transform="translate(31 304)">
+        <path d="M7 25a7 7 0 0 1-1-14A10 10 0 0 1 25 9a8 8 0 0 1 0 16Z"/>
+      </g>
+      <text class="name" x="72" y="329" style="font-size:23px">DeepSeek</text>
+      <text class="sub" x="107" y="366" text-anchor="middle">云端模型推理</text>
+    </g>
+
+    <g id="same-phone">
+      <rect class="case" x="341" y="61" width="264" height="336" rx="26"/>
+      <rect class="speaker" x="446" y="70" width="54" height="5" rx="2.5"/>
+      <rect class="panel" x="352" y="83" width="242" height="102" rx="15"/>
+      <g class="icon" transform="translate(391 99)">
+        <rect width="24" height="38" rx="5"/>
+        <path class="mint" d="M1 19q6-5 11 0t11 0v10H1Z" stroke-width="2"/>
+        <path d="M9 5h6m-5 29h4"/>
+      </g>
+      <text class="name" x="431" y="130">手机希希</text>
+      <text class="sub" x="473" y="167" text-anchor="middle">保管会话与记忆</text>
+      <g id="authorized-plugin">
+        <path class="wire" d="M364 185v83M484 282v-84"/>
+        <path class="tip" d="M357 266h14l-7 14Zm120-66h14l-7-14Z"/>
+        <text class="tag" x="371" y="241" style="font-size:21px">授权后提交</text>
+        <text class="tag" x="495" y="241">交回终答</text>
+      </g>
+      <g id="dsh-go-local-engine">
+        <rect class="focus" x="352" y="282" width="242" height="102" rx="15"/>
+        <g class="plugin" transform="translate(381 300)">
+          <path d="M3 1h9a5 5 0 1 0 10 0h8v10a5 5 0 1 1 0 10v10H20a5 5 0 1 0-10 0H3V21a5 5 0 1 1 0-10Z"/>
+        </g>
+        <text class="go" x="431" y="329">DSH Go</text>
+        <text class="focusLabel" x="473" y="366" text-anchor="middle">插件调用本机引擎</text>
+      </g>
+    </g>
+
+    <g id="send-and-receive">
+      <text class="tag" x="267" y="105" text-anchor="middle">发送消息</text>
+      <path class="wire" d="M194 118H327M341 149H208"/>
+      <path class="tip" d="M325 111v14l14-7Zm-115 31v14l-14-7Z"/>
+      <text class="tag" x="267" y="177" text-anchor="middle">送回终答</text>
+    </g>
+    <g id="online-inference">
+      <text class="tag" x="267" y="304" text-anchor="middle">请求推理</text>
+      <path class="wire" d="M341 317H208M194 348H327"/>
+      <path class="tip" d="M210 310v14l-14-7Zm115 31v14l14-7Z"/>
+      <text class="tag" x="267" y="376" text-anchor="middle">返回结果</text>
+    </g>
   </g>
 
-  <g id="share-code" class="source">
-    <path class="edge" d="M97 106V155M384 106V155"/>
-    <path class="arrow" d="M89 152h16l-8 14Zm287 0h16l-8 14Z"/>
-    <text class="verb" x="115" y="144">直接读取</text>
-    <text class="verb" x="402" y="144">打包进 APK</text>
-  </g>
-
-  <g id="desktop">
-    <rect class="panel" x="20" y="166" width="282" height="104" rx="16"/>
-    <g class="pictogram" transform="translate(42 182)">
-      <rect class="sky" x="0" y="0" width="51" height="33" rx="5"/>
-      <path class="water" d="M1 22Q9 16 17 22T34 22 50 22V28Q50 32 46 32H5Q1 32 1 28Z"/>
-      <path d="M25 34v7m-12 0h25"/>
-      <circle class="sun" cx="38" cy="10" r="4" stroke-width="1.8"/>
+  <g id="public-sample" class="sample">
+    <rect class="zone" x="1" y="425" width="622" height="234" rx="22"/>
+    <text class="heading" x="24" y="464">开源联动样例</text>
+    <path class="wire" d="M361 455h49"/>
+    <text class="tag" x="598" y="463" text-anchor="end">主应用未接入</text>
+    <g id="demo-app">
+      <rect class="panel" x="20" y="484" width="176" height="121" rx="15"/>
+      <text class="name" x="108" y="535" text-anchor="middle">示例 App</text>
+      <text class="sub" x="108" y="574" text-anchor="middle">角色与提问</text>
     </g>
-    <text class="heading" x="107" y="211">Windows 桌宠</text>
-    <text class="caption" x="161" y="251" text-anchor="middle">Electron · 本地对话</text>
-  </g>
-  <g id="android">
-    <rect class="panel" x="322" y="166" width="282" height="104" rx="16"/>
-    <g class="pictogram" transform="translate(360 179)">
-      <rect class="sky" width="29" height="46" rx="6"/>
-      <path d="M10 5h9m-8 36h7"/>
-      <path class="water" d="M1 24Q8 18 15 24T28 24V35H1Z" stroke-width="2"/>
-      <circle class="sun" cx="18" cy="14" r="3.5" stroke-width="1.8"/>
+    <g id="demo-plugin">
+      <rect class="panel" x="410" y="484" width="194" height="121" rx="15"/>
+      <text class="name" x="507" y="535" text-anchor="middle">DSH Go 插件</text>
+      <text class="sub" x="507" y="574" text-anchor="middle">离线固定回复</text>
     </g>
-    <text class="heading" x="408" y="211">Android 希希</text>
-    <text class="caption" x="463" y="251" text-anchor="middle">WebView · 小本本</text>
-  </g>
-
-  <g id="desktop-room" class="runtime">
-    <path class="edge" d="M44 270V339M172 351V282"/>
-    <path class="arrow" d="M36 337h16l-8 14Zm128-53h16l-8-14Z"/>
-    <text class="verb" x="60" y="319">打开小屋</text>
-    <text class="verb" x="188" y="319">回传动作</text>
-  </g>
-  <g id="legend">
-    <g class="source">
-      <path class="edge" d="M360 292h57"/>
-      <text class="caption" x="435" y="300">复用源码</text>
+    <g id="paired-loopback">
+      <text class="tag" x="303" y="498" text-anchor="middle">发起轮询</text>
+      <path class="wire" d="M410 508H210"/>
+      <path class="tip" d="M210 501v14l-14-7Z"/>
+      <text class="tag" x="303" y="540" text-anchor="middle">提供固定问题</text>
+      <path class="wire" d="M196 550H396"/>
+      <path class="tip" d="M396 543v14l14-7Z"/>
+      <text class="tag" x="303" y="582" text-anchor="middle">回传固定答案</text>
+      <path class="wire" d="M410 592H210"/>
+      <path class="tip" d="M210 585v14l-14-7Z"/>
     </g>
-    <g class="runtime">
-      <path class="edge" d="M360 327h57"/>
-      <text class="caption" x="435" y="335">本机调用</text>
-    </g>
-  </g>
-
-  <g id="cottage">
-    <rect class="panel" x="20" y="351" width="584" height="163" rx="16"/>
-    <g class="pictogram" transform="translate(42 365)">
-      <path class="sky" d="M8 29 33 8 58 29V60H8Z"/>
-      <path class="water" d="M1 28 33 1 65 28 59 34 33 12 7 34Z"/>
-      <path d="M26 59V43Q26 36 33 36T40 43V59"/>
-      <circle class="sun" cx="33" cy="25" r="4.5" stroke-width="2"/>
-      <path d="M0 61q8-6 16 0t16 0 16 0 16 0" stroke-width="3.5"/>
-    </g>
-    <text class="heading" x="128" y="391">3D 海盐小屋</text>
-    <text class="caption" x="128" y="426">Three.js 渲染 GLB 模型</text>
-    <g class="pictogram" transform="translate(524 371)" stroke-width="2.5">
-      <path class="sky" d="M0 14 25 0 50 14V43L25 57 0 43Z"/>
-      <path class="water" d="M25 28 50 14V43L25 57Z"/>
-      <path d="M0 14 25 28V57"/>
-      <path d="M0 43 25 28 50 43" stroke-dasharray="3 5" stroke-width="1.8"/>
-    </g>
-    <path class="rule" d="M41 443H583"/>
-    <g class="pictogram" transform="translate(44 462)" stroke-width="2.5">
-      <rect class="sky" width="42" height="32" rx="5"/>
-      <path d="M1 10h40M7 5h1m5 0h1M16 17l-4 4 4 4m10-8 4 4-4 4"/>
-    </g>
-    <text class="label" x="99" y="486">浏览器</text>
-    <g id="browser-request" class="runtime">
-      <text class="verb" x="253" y="477" text-anchor="middle">请求页面</text>
-      <path class="edge" d="M184 489H312"/>
-      <path class="arrow" d="M310 481v16l14-8Z"/>
-    </g>
-    <g class="pictogram" transform="translate(348 460)" stroke-width="2.5">
-      <rect class="sky" width="39" height="15" rx="4"/>
-      <rect class="sky" y="21" width="39" height="15" rx="4"/>
-      <path d="M7 7.5h1m6 0h1M7 28.5h1m6 0h1M26 7.5h6M26 28.5h6"/>
-    </g>
-    <text class="label" x="399" y="486">本机 Node.js 服务</text>
-  </g>
-
-  <g id="extensions">
-    <text class="label" x="26" y="558">可选扩展</text>
-    <path class="rule" d="M133 533V565"/>
-    <text class="caption" x="148" y="558">夜游复用 2D 部件</text>
-    <text class="caption" x="347" y="558">鱼缸和岛屿复用 3D 资源</text>
+    <text class="sub" x="312" y="640" text-anchor="middle">临时配对 · 本机回环 · 不请求模型</text>
   </g>
 </svg>
