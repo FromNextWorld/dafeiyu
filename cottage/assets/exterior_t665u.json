@@ -1,0 +1,27 @@
+{
+  "centre": [
+    3.3,
+    2.7,
+    1.2
+  ],
+  "width": 5632,
+  "height": 4506,
+  "lon_deg": [
+    -100.0,
+    100.0
+  ],
+  "lat_deg": [
+    -75.0,
+    85.0
+  ],
+  "mapping": "equirect, camera rot (90,0,0) = looking +Y; x spans lon_deg, y spans lat_deg",
+  "sea_z": -4.0,
+  "materials": [
+    "EXT0164_sea_P01_foam",
+    "EXT0164_sky_dome_cumulus"
+  ],
+  "file": "tex/exterior_pano_t665u.webp",
+  "encode_scale": 4.0,
+  "encoding": "srgb(v/scale), WebP q94",
+  "clipped_frac": 0.0
+}

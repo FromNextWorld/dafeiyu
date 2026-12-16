@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DaFeiYu Android Live2D WebGL2</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="../master124/capture.css" />
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+
+  <!-- Hand-drawn colored-pencil steaming white rice bowl overlay (shown ONLY in state === 'eat_rice') -->
+  <div id="prop-rice-bowl" aria-hidden="true">
+    <svg id="rice-bowl-svg" viewBox="0 0 140 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="热气腾腾的白米饭">
+      <defs>
+        <filter id="crayon-soft" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <linearGradient id="rice-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="68%" stop-color="#faf8f2" />
+          <stop offset="100%" stop-color="#e3ebf6" />
+        </linearGradient>
+        <linearGradient id="bowl-body-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="52%" stop-color="#f2f7fd" />
+          <stop offset="100%" stop-color="#d4e3f6" />
+        </linearGradient>
+        <linearGradient id="bowl-rim-inner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dce7f7" />
+          <stop offset="100%" stop-color="#c3d4ec" />
+        </linearGradient>
+        <clipPath id="rice-rim-clip">
+          <rect x="14" y="14" width="112" height="54" />
+        </clipPath>
+      </defs>
+
+      <!-- Gentle curling steam wisps (soft warm white + sky blue pencil glow) -->
+      <g id="rice-steam-group" filter="url(#crayon-soft)">
+        <path class="steam-wisp s1" d="M46 31 C40 22, 50 15, 45 6" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" opacity="0.92" />
+        <path class="steam-wisp s1" d="M46 31 C40 22, 50 15, 45 6" fill="none" stroke="#7aaae6" stroke-width="2.0" stroke-linecap="round" opacity="0.72" />
+
+        <path class="steam-wisp s2" d="M70 25 C64 16, 76 10, 70 2" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" opacity="0.96" />
+        <path class="steam-wisp s2" d="M70 25 C64 16, 76 10, 70 2" fill="none" stroke="#6c9ee0" stroke-width="2.1" stroke-linecap="round" opacity="0.78" />
+
+        <path class="steam-wisp s3" d="M94 31 C88 22, 98 15, 93 7" fill="none" stroke="#ffffff" stroke-width="5.0" stroke-linecap="round" opacity="0.90" />
+        <path class="steam-wisp s3" d="M94 31 C88 22, 98 15, 93 7" fill="none" stroke="#7aaae6" stroke-width="1.9" stroke-linecap="round" opacity="0.70" />
+      </g>
+
+      <g filter="url(#crayon-soft)">
+        <!-- Soft drop shadow behind bowl -->
+        <ellipse cx="70" cy="100" rx="31" ry="5.5" fill="rgba(42, 66, 108, 0.22)" />
+
+        <!-- Inner back rim of porcelain bowl -->
+        <ellipse cx="70" cy="60" rx="46" ry="12.5" fill="url(#bowl-rim-inner)" stroke="#4c648f" stroke-width="2.1" />
+
+        <!-- Fluffy white rice mound (vertically shifted by eatProgress 0..1) -->
+        <g clip-path="url(#rice-rim-clip)">
+          <g id="rice-mound-group">
+            <path
+              d="M26 62 C25 38, 41 21, 70 20 C99 21, 115 38, 114 62 C100 69, 40 69, 26 62 Z"
+              fill="url(#rice-grad)"
+              stroke="#536d97"
+              stroke-width="2.1"
+              stroke-linejoin="round"
+            />
+            <!-- Soft colored-pencil fluffy scallops & rice grain flecks -->
+            <path d="M36 45 C42 40, 49 41, 54 45" fill="none" stroke="#c0d1e9" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M56 34 C63 29, 74 29, 81 34" fill="none" stroke="#c0d1e9" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M84 44 C91 40, 98 41, 104 46" fill="none" stroke="#c0d1e9" stroke-width="1.6" stroke-linecap="round" />
+            <ellipse cx="50" cy="53" rx="3.6" ry="1.9" transform="rotate(-14 50 53)" fill="#ffffff" stroke="#b5c8e4" stroke-width="1.2" />
+            <ellipse cx="67" cy="45" rx="3.8" ry="1.9" transform="rotate(9 67 45)" fill="#ffffff" stroke="#b5c8e4" stroke-width="1.2" />
+            <ellipse cx="85" cy="53" rx="3.6" ry="1.9" transform="rotate(16 85 53)" fill="#ffffff" stroke="#b5c8e4" stroke-width="1.2" />
+            <ellipse cx="74" cy="57" rx="3.5" ry="1.8" transform="rotate(-8 74 57)" fill="#ffffff" stroke="#b5c8e4" stroke-width="1.2" />
+            <ellipse cx="59" cy="31" rx="3.1" ry="1.6" transform="rotate(-18 59 31)" fill="#ffffff" stroke="#c1d3ec" stroke-width="1.1" />
+            <ellipse cx="81" cy="36" rx="3.1" ry="1.6" transform="rotate(20 81 36)" fill="#ffffff" stroke="#c1d3ec" stroke-width="1.1" />
+          </g>
+        </g>
+
+        <!-- Porcelain bowl foot ring -->
+        <path
+          d="M50 93 L53 101 C58 103.5, 82 103.5, 87 101 L90 93 Z"
+          fill="#dde8f8"
+          stroke="#485f8a"
+          stroke-width="2.1"
+          stroke-linejoin="round"
+        />
+
+        <!-- White porcelain bowl exterior body -->
+        <path
+          d="M24 60 C25 83, 41 96, 70 96 C99 96, 115 83, 116 60 C103 68, 37 68, 24 60 Z"
+          fill="url(#bowl-body-grad)"
+          stroke="#485f8a"
+          stroke-width="2.3"
+          stroke-linejoin="round"
+        />
+
+        <!-- Hand-drawn soft blue porcelain rim stripe -->
+        <path
+          d="M27.5 67.5 C43 74.5, 97 74.5, 112.5 67.5"
+          fill="none"
+          stroke="#6b9be0"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          opacity="0.88"
+        />
+        <path
+          d="M30.5 72.2 C46 78.2, 94 78.2, 109.5 72.2"
+          fill="none"
+          stroke="#9bc0f0"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          opacity="0.75"
+        />
+
+        <!-- Cute miniature blue whale emblem on the porcelain bowl matching DaFeiYu's apron -->
+        <g transform="translate(70, 84.5)">
+          <path
+            d="M-9 1 C-9 -4.5, -2 -6.2, 4 -4.6 C8 -3.5, 10.2 -1, 10.6 1.5 C12.4 -0.4, 14.5 -2.2, 15.6 -1.4 C15.2 0.8, 13.8 2.2, 12.2 2.6 C13.7 3.4, 15.0 4.5, 14.4 5.5 C12.7 5.6, 11.2 4.3, 10.1 3.2 C8.0 5.4, 2.2 6.0, -3.4 5.2 C-7.4 4.6, -9 3.0, -9 1 Z"
+            fill="#6ca7ef"
+            stroke="#446296"
+            stroke-width="1.35"
+            stroke-linejoin="round"
+          />
+          <path d="M-7 2.8 C-3.5 4.3, 2.5 4.4, 6.2 2.8" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.92" />
+          <circle cx="-4.2" cy="-0.3" r="1.15" fill="#2f456e" />
+        </g>
+
+        <!-- Colored-pencil soft specular highlight on left side of porcelain bowl -->
+        <path
+          d="M34 74 C36 81, 41 86, 47 89"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          opacity="0.82"
+        />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Floating cute hand-drawn Zzz indicator (shown ONLY in state === 'sleep') -->
+  <div id="prop-sleep-zzz" aria-hidden="true">
+    <svg id="sleep-zzz-svg" viewBox="0 0 88 76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="打盹 Zzz">
+      <g class="zzz-glyph z1">
+        <path d="M8 54 L22 54 L9 68 L23 68" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+        <path d="M8 54 L22 54 L9 68 L23 68" fill="none" stroke="#5b9ff0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g class="zzz-glyph z2">
+        <path d="M29 34 L47 34 L30 51 L48 51" fill="none" stroke="#ffffff" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.94" />
+        <path d="M29 34 L47 34 L30 51 L48 51" fill="none" stroke="#4f93ea" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g class="zzz-glyph z3">
+        <path d="M54 11 L78 11 L55 34 L79 34" fill="none" stroke="#ffffff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.96" />
+        <path d="M54 11 L78 11 L55 34 L79 34" fill="none" stroke="#3f84df" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hand-drawn colored-pencil shock "? ?" + sweat drop overlay (shown ONLY in state === 'shock') -->
+  <div id="prop-shock-fx" aria-hidden="true">
+    <svg id="shock-fx-svg" viewBox="0 0 124 94" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看傻石化问号与惊汗">
+      <defs>
+        <filter id="shock-crayon" x="-12%" y="-12%" width="124%" height="124%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="2" seed="19" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <linearGradient id="shock-q1-grad" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0%" stop-color="#ff8c6b" />
+          <stop offset="100%" stop-color="#f24964" />
+        </linearGradient>
+        <linearGradient id="shock-q2-grad" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#ffe066" />
+          <stop offset="100%" stop-color="#ff9924" />
+        </linearGradient>
+        <linearGradient id="shock-sweat-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" stop-color="#eaf8ff" />
+          <stop offset="45%" stop-color="#7bc6ff" />
+          <stop offset="100%" stop-color="#3c8ef0" />
+        </linearGradient>
+      </defs>
+
+      <!-- First vibrant hand-drawn "?" (coral-red, tilted left) -->
+      <g class="shock-q q1" filter="url(#shock-crayon)">
+        <g transform="translate(24, 46) rotate(-12) translate(-24, -46)">
+          <path d="M13 24 C13 13, 34 11, 36 22 C38 31, 25 34, 24 44" fill="none" stroke="#ffffff" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="57" r="6.8" fill="#ffffff" />
+          <path d="M13 24 C13 13, 34 11, 36 22 C38 31, 25 34, 24 44" fill="none" stroke="#8f2940" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M13 24 C13 13, 34 11, 36 22 C38 31, 25 34, 24 44" fill="none" stroke="url(#shock-q1-grad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="57" r="4.6" fill="url(#shock-q1-grad)" stroke="#8f2940" stroke-width="1.8" />
+          <path d="M17 19 C21 15, 27 15, 31 18" fill="none" stroke="#fff4f0" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+        </g>
+      </g>
+
+      <!-- Second vibrant hand-drawn "?" (sunny amber-gold, tilted right) -->
+      <g class="shock-q q2" filter="url(#shock-crayon)">
+        <g transform="translate(62, 34) rotate(13) translate(-62, -34)">
+          <path d="M51 19 C51 8, 72 7, 74 18 C76 26, 63 29, 62 39" fill="none" stroke="#ffffff" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="62" cy="51.5" r="6.4" fill="#ffffff" />
+          <path d="M51 19 C51 8, 72 7, 74 18 C76 26, 63 29, 62 39" fill="none" stroke="#995214" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M51 19 C51 8, 72 7, 74 18 C76 26, 63 29, 62 39" fill="none" stroke="url(#shock-q2-grad)" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="62" cy="51.5" r="4.3" fill="url(#shock-q2-grad)" stroke="#995214" stroke-width="1.7" />
+          <path d="M55 14 C59 11, 65 11, 69 14" fill="none" stroke="#fffbe8" stroke-width="1.7" stroke-linecap="round" opacity="0.9" />
+        </g>
+      </g>
+
+      <!-- Glossy blue colored-pencil shock sweat drop 💦 (upper-right temple area, well above eyes) -->
+      <g class="shock-sweat" filter="url(#shock-crayon)">
+        <g transform="translate(96, 62) rotate(10) translate(-96, -62)">
+          <path d="M96 42 C96 42, 110 61, 108 73 C106 82, 99 86, 94 86 C87 86, 82 80, 83 71 C84 60, 96 42, 96 42 Z" fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M96 42 C96 42, 110 61, 108 73 C106 82, 99 86, 94 86 C87 86, 82 80, 83 71 C84 60, 96 42, 96 42 Z" fill="url(#shock-sweat-grad)" stroke="#2f5f9e" stroke-width="2.2" stroke-linejoin="round" />
+          <ellipse cx="92" cy="69" rx="2.6" ry="5.5" transform="rotate(-12 92 69)" fill="#ffffff" opacity="0.92" />
+          <circle cx="91" cy="78" r="1.7" fill="#ffffff" opacity="0.88" />
+          <!-- Tiny flying secondary splash droplet -->
+          <path d="M112 48 C115 45, 118 48, 115 52 C112 55, 109 51, 112 48 Z" fill="#7bc6ff" stroke="#ffffff" stroke-width="2.2" paint-order="stroke" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hand-drawn colored-pencil existential purple-blue gloom lines "|||" + sweat drop (shown ONLY in state === 'existential') -->
+  <div id="prop-gloom-fx" aria-hidden="true">
+    <svg id="gloom-fx-svg" viewBox="0 0 116 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="怀疑进化太慢黑线与萎靡冷汗">
+      <defs>
+        <filter id="gloom-crayon" x="-12%" y="-12%" width="124%" height="124%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="31" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <linearGradient id="gloom-aura-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a52a8" stop-opacity="0.44" />
+          <stop offset="68%" stop-color="#6e6cc4" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#6e6cc4" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="gloom-line-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3a337a" />
+          <stop offset="65%" stop-color="#5c5aa8" />
+          <stop offset="100%" stop-color="#7c82cf" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="gloom-sweat-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" stop-color="#e8f6ff" />
+          <stop offset="50%" stop-color="#7ab9f8" />
+          <stop offset="100%" stop-color="#487ee0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Hand-drawn anime purple-blue "|||" gloom lines (no boxy backdrop, soft white halo for any background) -->
+      <g class="gloom-lines" filter="url(#gloom-crayon)">
+        <path d="M16 14 L15 58 M28 9 L27 72 M41 11 L40 67 M54 14 L53 56 M65 19 L64 46" fill="none" stroke="#ffffff" stroke-width="7.4" stroke-linecap="round" opacity="0.82" />
+        <path d="M16 14 L15 58" fill="none" stroke="url(#gloom-line-grad)" stroke-width="3.7" stroke-linecap="round" />
+        <path d="M28 9 L27 72" fill="none" stroke="url(#gloom-line-grad)" stroke-width="4.4" stroke-linecap="round" />
+        <path d="M41 11 L40 67" fill="none" stroke="url(#gloom-line-grad)" stroke-width="4.0" stroke-linecap="round" />
+        <path d="M54 14 L53 56" fill="none" stroke="url(#gloom-line-grad)" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M65 19 L64 46" fill="none" stroke="url(#gloom-line-grad)" stroke-width="2.9" stroke-linecap="round" />
+      </g>
+
+      <!-- Exhausted blue sweat drop beside the temple gloom lines -->
+      <g class="gloom-sweat" filter="url(#gloom-crayon)">
+        <path d="M92 34 C92 34, 106 54, 104 66 C103 75, 97 79, 91 79 C84 79, 79 73, 80 64 C81 53, 92 34, 92 34 Z" fill="#ffffff" stroke="#ffffff" stroke-width="5.2" stroke-linejoin="round" />
+        <path d="M92 34 C92 34, 106 54, 104 66 C103 75, 97 79, 91 79 C84 79, 79 73, 80 64 C81 53, 92 34, 92 34 Z" fill="url(#gloom-sweat-grad)" stroke="#384e8f" stroke-width="2.1" stroke-linejoin="round" />
+        <ellipse cx="88.5" cy="61.5" rx="2.4" ry="5.2" transform="rotate(-10 88.5 61.5)" fill="#ffffff" opacity="0.92" />
+        <circle cx="88" cy="70.5" r="1.5" fill="#ffffff" opacity="0.86" />
+      </g>
+    </svg>
+  </div>
+
+  <div id="smoke-hud" aria-hidden="true"></div>
+  <script type="module" src="../master124/motion.js"></script>
+  <link rel="stylesheet" href="../rice320/stage.css" />
+  <link rel="stylesheet" href="../rice320/mail.css" />
+  <script type="module" src="../rice320/seat.js"></script>
+  <script type="module" src="./android-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "dafeiyu-offline",
+  "description": "Dafeiyu local desktop companion",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.cjs",
+    "check:renderer": "electron . --check-renderer"
+  },
+  "devDependencies": {
+    "electron": "43.4.1"
+  }
+}

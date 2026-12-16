@@ -1,0 +1,11 @@
+/* Original shock SVG, two question marks only. Imported by the Android entry. */
+#prop-shock-fx.capture-question {
+  opacity: 1 !important;
+  transform: translate(-8%, 0%) scale(1) !important;
+  transition: none !important;
+}
+#prop-shock-fx.capture-question .shock-sweat { display: none !important; }
+body #prop-shock-fx.capture-question .shock-q {
+  animation: none !important;
+  opacity: 1 !important;
+}

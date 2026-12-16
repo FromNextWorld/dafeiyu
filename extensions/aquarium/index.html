@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, viewport-fit=cover, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>海盐小屋 × 大肥鱼</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%235a9be6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/sticker_hub.css?v=bay5">
+<link rel="stylesheet" href="./css/fishbowl.css?v=fb1">
+<link rel="stylesheet" href="./css/holo_trophy.css?v=ht1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2430; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  #c { display: block; position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; touch-action: none; cursor: grab; }
+  #c:active { cursor: grabbing; }
+  .panel { position: fixed; background: rgba(24, 32, 44, 0.74); color: #eef3f8; border-radius: 12px; backdrop-filter: blur(8px); }
+  #info { top: 52px; left: 12px; padding: 9px 14px; max-width: 540px; font-size: 13px; line-height: 1.55; }
+  #info b { font-size: 15px; }
+  #info .sub { color: #b9c7d8; font-size: 12px; }
+  #help.hide, .hide { display: none !important; }
+  #bar { bottom: 10px; left: 50%; transform: translateX(-50%); padding: 6px 8px; display: flex; flex-direction: column; gap: 5px; max-width: calc(100vw - 24px); }
+  .bar-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+  #bar button, #viewlist button { background: rgba(255, 255, 255, 0.11); color: #eef3f8; border: 1px solid rgba(255, 255, 255, 0.19); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; cursor: pointer; transition: background 0.15s, transform 0.1s; white-space: nowrap; }
+  #bar button:hover, #viewlist button:hover { background: rgba(255, 255, 255, 0.25); }
+  #bar button:active { transform: scale(0.96); }
+  #bar button.accent { background: rgba(92, 156, 236, 0.38); border-color: rgba(145, 198, 255, 0.52); }
+  #bar button.accent:hover { background: rgba(92, 156, 236, 0.58); }
+  #bar button.warm { background: rgba(245, 166, 72, 0.42); border-color: rgba(255, 212, 136, 0.62); color: #fffdf5; font-weight: 600; }
+  #bar button.warm:hover { background: rgba(245, 166, 72, 0.62); }
+  #views { top: 64px; right: 12px; padding: 10px; width: 270px; max-height: calc(100vh - 180px); overflow-y: auto; display: none; }
+  #views.open { display: block; }
+  #views h3 { margin: 2px 4px 8px; font-size: 14px; font-weight: 600; }
+  #viewlist { display: flex; flex-direction: column; gap: 5px; }
+  #viewlist button { text-align: left; }
+  #prompt3d { position: fixed; transform: translate(-50%, -120%); background: rgba(20, 32, 54, 0.86); color: #fff; border: 1.5px solid rgba(135, 198, 255, 0.72); border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.32); z-index: 12; white-space: nowrap; user-select: none; }
+  #prompt3d:hover { background: rgba(45, 88, 156, 0.92); }
+  #npcBubble { position: fixed; transform: translate(-50%, -118%); background: rgba(255, 252, 246, 0.95); color: #1e2f4d; border: 2px solid #6aa9f4; border-radius: 16px; padding: 7px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 22px rgba(18, 32, 58, 0.26); pointer-events: none; z-index: 13; max-width: 280px; text-align: center; line-height: 1.4; white-space: nowrap; }
+  .role-tag { position: fixed; top: 0; left: 0; visibility: hidden; z-index: 11; pointer-events: none; user-select: none; white-space: nowrap; font-size: 12.5px; font-weight: 650; line-height: 1.4; color: #17344b; background: rgba(241, 250, 255, .91); border: 1px solid rgba(126, 178, 211, .86); border-radius: 999px; padding: .23em .65em; box-shadow: 0 1px 5px rgba(31, 53, 77, .17); }
+  @media (max-width: 480px) { .role-tag { font-size: 12px; padding-inline: .38em; } }
+  #hostTag { color: #553b27; background: rgba(255, 247, 227, .93); border-color: rgba(201, 162, 104, .85); }
+  .role-tag[data-depth="far"] { font-size: 11px; }
+  body.clean #roleTags, body.sh-modal-open #roleTags { display: none !important; }
+  body #npcBubble { white-space: normal; width: max-content; box-sizing: border-box; max-width: min(310px, calc(100vw - 12px)); }
+  body #npcBubble::after { left: var(--host-tip, 50%); }
+  #npcBubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); border-width: 8px 7px 0 7px; border-style: solid; border-color: #6aa9f4 transparent transparent transparent; }
+  #toast { position: fixed; top: calc(68px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: rgba(20, 32, 54, 0.86); color: #fff; border: 1px solid rgba(155, 208, 255, 0.45); border-radius: 999px; padding: 7px 16px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,0.28); z-index: 15; pointer-events: none; max-width: calc(100vw - 40px); text-align: center; }
+  #crosshair { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,255,255,0.85); box-shadow: 0 0 3px rgba(0,0,0,0.6); pointer-events: none; }
+  #label { position: fixed; left: 50%; top: calc(50% + 18px); transform: translateX(-50%); color: #fff; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); pointer-events: none; white-space: nowrap; }
+  #viewname { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; background: rgba(24,32,44,0.68); padding: 4px 12px; border-radius: 999px; pointer-events: none; }
+  #fps { position: fixed; right: 10px; bottom: 8px; color: rgba(255,255,255,0.62); font-size: 11px; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #eef3f8; background: #1d2430; gap: 12px; z-index: 20; }
+  #loading .small { color: #9fb0c4; font-size: 12px; }
+  #loadbarwrap { width: 280px; height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden; }
+  #loadbar { height: 100%; width: 0; background: #7ab8f5; transition: width 0.12s; }
+  kbd { background: rgba(255,255,255,0.18); border-radius: 4px; padding: 0 5px; font-family: inherit; }
+  body.clean #info, body.clean #bar, body.clean #fps, body.clean #views, body.clean #viewname, body.clean #crosshair, body.clean #label, body.clean #toast { display: none !important; }
+  body.clean:not(.keep-prompt) #prompt3d, body.clean:not(.keep-prompt) #npcBubble { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="shQuickDock">
+  <button id="shMoodBtn" type="button" class="sh-dock-btn sh-audio-btn" disabled aria-label="正在载入房间光影">
+    <span id="shMoodIcon" aria-hidden="true">💡</span><span id="shMoodLabel">载入</span>
+  </button>
+  <button id="btnHoloTrophy" type="button" class="sh-dock-btn warm ht-dock-btn" aria-label="闪卡展柜" title="挑战战利品 3D 编号纪念闪卡展柜">
+    <span aria-hidden="true">🏆</span><span class="ht-dock-text"> 闪卡展柜</span><span id="holoTrophyBadge" class="ht-dock-badge hide">0</span>
+  </button>
+</div>
+<div id="loading">
+  <div><b>海盐小屋 × 大肥鱼</b></div>
+  <div id="loadbarwrap"><div id="loadbar"></div></div>
+  <div id="loadtxt">载入海盐小屋与小肥鱼…</div>
+  <div class="small">正在整理靠垫，等你来坐</div>
+</div>
+
+<div id="info" class="panel">
+  <b id="infoTitle">海盐小屋 × 成年版大肥鱼（玩家）& 小肥鱼</b> <span id="infoSub" class="sub">单机陪伴 · 打米饭 / 电视双人游戏 / 8表情换脸 / 表情包图鉴</span>
+  <div id="helpShort" class="sub"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走 · <kbd>Space</kbd> 跳 · <kbd>F</kbd> 逗小肥鱼 · <kbd>4</kbd> 换表情 · <kbd>5</kbd> 打米饭 · <kbd>6</kbd> 电视游戏机 · <kbd>7</kbd> 看跳舞 · <kbd>H</kbd> 说明</div>
+  <div id="help" class="hide">
+    <div id="hintWalk">
+      <b>海盐小屋单机陪伴站</b>：你化身成年版大肥鱼，陪伴屋里的 Q 版小肥鱼！<br>
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动（<kbd>Shift</kbd> 小跑）· <kbd>Space</kbd> 跳跃 · 左键拖动转视角 · 滚轮拉近拉远 · <kbd>C</kbd> 切第一/第三人称<br>
+      <kbd>1</kbd>挥手 <kbd>2</kbd>女仆行礼 <kbd>3</kbd>开心雀跃 <kbd>4</kbd>切换 8 种瓷肌表情 · <kbd>F</kbd> 或<b>直接点击小肥鱼</b>逗她互动<br>
+      <kbd>5</kbd>给小肥鱼打米饭（计数 +1）· <kbd>6</kbd>打开电视游戏机（五子棋 / 桌上冰球 1v1）· <kbd>7</kbd>看跳舞 · <kbd>8</kbd>看她窝沙发<br>
+      点击房内悬浮标牌或右上角快捷栏可逛<b>表情包图鉴</b>、玩<b>电视游戏机</b>或在<b>留言墙/建议箱</b>打卡
+    </div>
+    <div id="hintOrbit" style="display:none">俯视全屋：左键拖动旋转 · 右键拖动平移 · 滚轮缩放 · <kbd>O</kbd> 回到跟拍大肥鱼</div>
+  </div>
+</div>
+
+<div id="toast" class="hide"></div>
+<div id="prompt3d" class="hide"></div>
+<div id="npcBubble" class="hide"></div>
+<div id="roleTags" hidden>
+  <span id="hostTag" class="role-tag">🏠 屋主 · 大肥鱼</span>
+  <span id="guestTag" class="role-tag">👣 来串门的你</span>
+</div>
+<div id="viewname" class="hide"></div>
+<div id="views" class="panel"><h3>跳到预设房间机位</h3><div id="viewlist"></div></div>
+
+<div id="bar" class="panel">
+  <div id="barHost" class="bar-row hide">
+    <button id="btnEnterVisitor" class="warm">👗 切回成年版大肥鱼 (P)</button>
+    <button id="btnJump" class="accent">⬆️ 跳跃 (Space)</button>
+    <button id="btnBowl" class="accent">🍚 端饭碗</button>
+    <button id="btnPad" class="accent">🎮 拿手柄</button>
+    <button id="btnUse" class="warm hide">😋 吃一口米饭 (R)</button>
+    <button id="btnSit">🪑 坐圆窝/垫 (E)</button>
+    <button id="btnWave">👋 挥手(1)</button>
+    <button id="btnThink">🤔 托腮(2)</button>
+    <button id="btnDance">💃 跳舞(3)</button>
+    <button id="btnStretch">🙆 伸懒腰(4)</button>
+    <button id="btnSleep">😴 打盹(5)</button>
+    <button id="btnGwiyomi" class="warm">💖 海风舞变脸舞(6)</button>
+  </div>
+  <div id="barVisitor" class="bar-row">
+    <button id="btnVJump" class="accent">⬆️ 跳跃(Space)</button>
+    <button id="btnVWave" class="accent">👋 挥手(1)</button>
+    <button id="btnVBow">🙇‍♀️ 行礼(2)</button>
+    <button id="btnVHappy">✨ 雀跃(3)</button>
+    <button id="btnVFace" class="accent">😊 表情：温柔原貌(4)</button>
+    <button id="btnVTee" class="warm">💬 逗小肥鱼(F)</button>
+    <button id="btnVEat" class="warm">🍚 打米饭(5)</button>
+    <button id="btnVGame" class="accent">🎮 电视游戏机(6)</button>
+    <button id="btnVDance" class="warm">💃 看跳舞(7)</button>
+    <button id="btnVNest">☁️ 看她窝沙发(8)</button>
+    <button id="btnExitVisitor">🐟 体验小肥鱼视角 (P)</button>
+  </div>
+  <div class="bar-row">
+    <button id="btnCam">第三人称 (C)</button>
+    <button id="btnMode">俯视 (O)</button>
+    <button id="btnViews">机位 (V)</button>
+    <button id="btnMood" class="warm">☀️ 光影：海盐晴昼 (G)</button>
+    <button id="btnFur">毛绒：开</button>
+    <button id="btnHalo">光晕：开</button>
+    <button id="btnQuality">画质</button>
+    <button id="btnFull">全屏</button>
+    <button id="btnHelp">说明 (H)</button>
+  </div>
+</div>
+
+<div id="crosshair" class="hide"></div>
+<div id="label"></div>
+<div id="fps"></div>
+
+<script src="./vendor/three-bundle.js?v=r13"></script>
+<script src="./js/exterior.js?v=harbor2"></script>
+<script src="./js/character.js?v=bay5-pearlD1"></script>
+<script src="./js/walk.js?v=sill4a"></script>
+<script src="./js/interactions.js?v=bay5"></script>
+<script src="./js/resident_paths.js?v=2"></script>
+<script src="./js/role_tags.js?v=sill4"></script>
+<script src="./js/visitor_adult.js?v=sill4-pearl1"></script>
+<script src="./js/room_fx.js?v=sill4"></script>
+<script src="./js/cottage_details.js?v=sill4"></script>
+<script src="./js/main.js?v=harbor2-pearlD1"></script>
+<script src="./js/room_audio.js?v=bay5"></script>
+<script src="./js/mobile_controls.js?v=bay5"></script>
+<script src="./js/tv_arcade.js?v=harbor2"></script>
+<script src="./js/sticker_hub.js?v=bay5"></script>
+<script src="./js/fishbowl_hud.js?v=fb1"></script>
+<script src="./js/holo_trophy.js?v=ht1"></script>
+</body>
+</html>

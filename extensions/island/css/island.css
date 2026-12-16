@@ -1,0 +1,1343 @@
+/* ==================== 大肥鱼海盐岛 V2 · 3层视差海岛 + 纯净3D进屋 ==================== */
+
+:root {
+  --isl-blue: #3f84dc;
+  --isl-blue-deep: #183d63;
+  --isl-cream: rgba(255, 252, 245, 0.94);
+  --isl-cream-solid: #fffcf5;
+  --isl-glass: rgba(255, 252, 246, 0.78);
+  --isl-glass-border: rgba(255, 255, 255, 0.85);
+  --isl-warm: #f19638;
+  --isl-warm-deep: #b85d10;
+  --isl-ink: #1e324b;
+  --isl-muted: #5a7391;
+  --isl-line: rgba(114, 173, 240, 0.36);
+  --isl-shadow: 0 12px 34px rgba(24, 58, 102, 0.22);
+}
+
+/* ==================== 模式隔离：全景(0-GLB) vs 纯净3D屋 ==================== */
+
+body:not(.in-house) #c,
+body:not(.in-house) #shQuickDock,
+body:not(.in-house) #shRoomCounters,
+body:not(.in-house) #mobTopBadge,
+body:not(.in-house) #shStatsPopover,
+body:not(.in-house) #info,
+body:not(.in-house) #bar,
+body:not(.in-house) #views,
+body:not(.in-house) #viewname,
+body:not(.in-house) #fps,
+body:not(.in-house) #crosshair,
+body:not(.in-house) #label,
+body:not(.in-house) #roleTags,
+body:not(.in-house) #prompt3d,
+body:not(.in-house) #npcBubble,
+body:not(.in-house) #mobActions,
+body:not(.in-house) #mobJoystick,
+body:not(.in-house) #loading,
+body:not(.in-house) #islandExitPill {
+  display: none !important;
+}
+
+body.in-house #islandPanorama {
+  display: none !important;
+}
+
+/* 3D 屋内：彻底纯净，只额外加一枚左上角半透明出口胶囊，原有海盐小屋 HUD 全量保留 */
+.isl-exit-pill {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: rgba(250, 246, 238, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #1c3d63;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(18, 46, 82, 0.18);
+  transition: transform 0.14s ease, background 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.isl-exit-pill:hover {
+  background: rgba(255, 253, 249, 0.94);
+  transform: translateY(-1px);
+}
+
+.isl-exit-pill:active {
+  transform: scale(0.96);
+}
+
+/* 桌面端在 #islandExitPill 右侧安放原生 #shRoomCounters，#info 在 top: 52px 处自然不冲突 */
+body.in-house:not(.mobile-mode) #shRoomCounters {
+  left: 152px !important;
+  top: 10px !important;
+}
+
+body.in-house:not(.mobile-mode) #shStatsPopover {
+  left: 152px !important;
+  top: 50px !important;
+}
+
+/* 手机端让原生 #mobTopBadge 礼让在 #islandExitPill 下方，零重叠 */
+body.in-house.mobile-mode .isl-exit-pill {
+  top: calc(8px + env(safe-area-inset-top));
+  left: calc(8px + env(safe-area-inset-left));
+  height: 34px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+body.in-house.mobile-mode #mobTopBadge {
+  top: calc(48px + env(safe-area-inset-top)) !important;
+  left: calc(8px + env(safe-area-inset-left)) !important;
+  min-height: 36px !important;
+  padding: 0 10px !important;
+}
+
+body.in-house.mobile-mode #shStatsPopover {
+  top: calc(90px + env(safe-area-inset-top)) !important;
+  left: calc(8px + env(safe-area-inset-left)) !important;
+}
+
+body.clean #islandExitPill,
+body.sh-modal-open #islandExitPill,
+body.island-modal-open #islandExitPill {
+  display: none !important;
+}
+
+/* ==================== 2.5D 3层视差海盐岛全景舞台 ==================== */
+
+#islandPanorama {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b8e3fb 0%, #e7f6ff 54%, #9ad3f4 100%);
+  color: var(--isl-ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  user-select: none;
+}
+
+#islandParallaxStage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.isl-parallax-viewport {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.isl-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.isl-layer-atmo,
+.isl-layer-mid,
+.isl-layer-near {
+  pointer-events: none;
+}
+
+.isl-layer-scene { z-index: 1; }
+.isl-layer-atmo { z-index: 2; }
+.isl-layer-mid { z-index: 3; }
+.isl-layer-near { z-index: 4; }
+
+.isl-layer-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Soft drifting clouds inside Z-sandwich sky layer */
+.isl-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 72%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.isl-cloud-1 {
+  width: 18%;
+  height: 7%;
+  top: 12%;
+  left: 24%;
+  animation: islCloudDrift 34s ease-in-out infinite alternate;
+}
+
+.isl-cloud-2 {
+  width: 22%;
+  height: 8%;
+  top: 16%;
+  left: 62%;
+  animation: islCloudDrift 42s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes islCloudDrift {
+  0% { transform: translateX(-18px); opacity: 0.55; }
+  100% { transform: translateX(22px); opacity: 0.85; }
+}
+
+/* Z-sandwich sky title (layer 1 between z-scene and z-mid/near) */
+.isl-hero-title {
+  position: absolute;
+  top: 7.5%;
+  left: 47.5%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  padding: 6px 20px 8px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 252, 245, 0.62) 0%, rgba(255, 252, 245, 0) 74%);
+}
+
+.isl-hero-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #3a6ea5;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+  margin-bottom: 2px;
+}
+
+.isl-hero-h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #163d66;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.96), 0 1px 0 #ffffff;
+  line-height: 1.15;
+}
+
+.isl-hero-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2f5884;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
+}
+
+/* ==================== 轻透四角悬浮胶囊 (无白底长条头栏) ==================== */
+
+.isl-sky-hud {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  z-index: 65;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.isl-sky-left,
+.isl-sky-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.isl-sky-right {
+  justify-content: flex-end;
+}
+
+.isl-sky-pill,
+.isl-sky-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--isl-glass);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  border: 1.5px solid var(--isl-glass-border);
+  box-shadow: 0 4px 16px rgba(20, 56, 98, 0.14);
+  color: var(--isl-blue-deep);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.isl-sky-btn {
+  cursor: pointer;
+  transition: transform 0.13s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.isl-sky-btn:hover {
+  background: rgba(255, 254, 250, 0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 20px rgba(24, 62, 108, 0.2);
+}
+
+.isl-sky-btn:active {
+  transform: scale(0.96);
+}
+
+.isl-sky-btn.warm {
+  background: linear-gradient(135deg, rgba(255, 241, 210, 0.92), rgba(255, 224, 170, 0.92));
+  border-color: rgba(244, 179, 98, 0.85);
+  color: #7c3f05;
+}
+
+.isl-quota-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 228, 178, 0.88);
+  color: #8f4704;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.isl-unread-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e95367;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.isl-drag-hint {
+  display: none;
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 65;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(25, 53, 86, 0.72);
+  color: #fffdf8;
+  font-size: 11.5px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(15, 35, 62, 0.25);
+  transition: opacity 0.4s ease;
+}
+
+.isl-drag-hint.faded {
+  opacity: 0;
+}
+
+/* ==================== 锚定在 z-scene 真实木屋与鲸鱼邮局的坐标热点 ==================== */
+
+.isl-map-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.isl-map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.16s ease, filter 0.16s ease;
+  font-family: inherit;
+}
+
+.isl-map-pin:hover {
+  transform: translate(-50%, -104%) scale(1.06);
+  z-index: 12;
+}
+
+.isl-pin-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.92);
+  border: 1.5px solid rgba(114, 173, 240, 0.78);
+  box-shadow: 0 5px 15px rgba(20, 52, 92, 0.22);
+  color: #193a5e;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  max-width: 158px;
+}
+
+.isl-map-pin.is-active .isl-pin-card {
+  box-shadow: 0 0 0 3px rgba(255, 212, 120, 0.55), 0 6px 18px rgba(232, 146, 36, 0.34);
+}
+
+.isl-pin-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #d8ecff;
+  border: 1px solid rgba(79, 147, 230, 0.55);
+  flex-shrink: 0;
+}
+
+.isl-pin-num {
+  color: #3470bf;
+  font-weight: 900;
+  font-size: 10.5px;
+}
+
+.isl-pin-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 82px;
+}
+
+.isl-pin-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.isl-pin-steam {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 240, 200, 0.96);
+  border: 1px solid #f0b15a;
+  color: #8f4704;
+  font-size: 10px;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(212, 124, 22, 0.25);
+  animation: islSteamBob 2.2s ease-in-out infinite;
+}
+
+@keyframes islSteamBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.isl-pin-stem {
+  width: 2px;
+  height: 7px;
+  background: rgba(255, 252, 245, 0.9);
+  box-shadow: 0 1px 3px rgba(22, 52, 92, 0.4);
+  border-radius: 2px;
+}
+
+.isl-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffba49;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(24, 52, 92, 0.38);
+}
+
+/* 空木屋低干扰微标 */
+.isl-map-pin.is-empty .isl-pin-card {
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px dashed rgba(94, 150, 214, 0.72);
+  color: #3d638d;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  box-shadow: 0 2px 8px rgba(24, 58, 98, 0.12);
+}
+
+.isl-map-pin.is-empty .isl-pin-dot {
+  background: #9ac6f7;
+  width: 6px;
+  height: 6px;
+}
+
+/* 码头鲸鱼邮局与百屋选房大厅入口徽标 */
+.isl-map-pin.is-post .isl-pin-card {
+  max-width: none;
+  background: linear-gradient(135deg, #e7f4ff, #fff3f5);
+  border: 1.5px solid #4f93e6;
+  color: #164377;
+  padding: 5px 11px;
+  box-shadow: 0 6px 18px rgba(42, 108, 192, 0.3);
+}
+
+.isl-map-pin.is-post .isl-pin-dot {
+  background: #e95367;
+}
+
+.isl-map-pin.is-plaza .isl-pin-card {
+  max-width: none;
+  background: linear-gradient(135deg, rgba(255, 253, 246, 0.96), rgba(235, 246, 255, 0.96));
+  border: 1.5px solid #4d91e4;
+  color: #164070;
+  padding: 6px 12px;
+  font-size: 12px;
+  box-shadow: 0 7px 20px rgba(32, 92, 174, 0.28);
+}
+
+.isl-map-pin.is-plaza .isl-pin-dot {
+  background: #4d91e4;
+  width: 9px;
+  height: 9px;
+}
+
+.isl-map-pin.is-village .isl-pin-card {
+  max-width: none;
+  background: linear-gradient(135deg, rgba(255, 252, 245, 0.96), rgba(232, 244, 255, 0.96));
+  border: 1.5px solid #3f84dc;
+  color: #153c6b;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(32, 92, 174, 0.3);
+}
+
+.isl-map-pin.is-village .isl-pin-dot {
+  background: #3f84dc;
+  width: 9px;
+  height: 9px;
+}
+
+.isl-pin-count-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e4f0ff;
+  color: #1e59a8;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+/* ==================== 岛上弹窗与玻璃抽屉 (全在岛上打开，不碰 3D 屋内) ==================== */
+
+#islandModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(16, 33, 56, 0.46);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+#islandModalBackdrop.open {
+  display: flex;
+}
+
+#islandModalBox {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(88vh, 800px);
+  background: var(--isl-cream-solid);
+  border: 2px solid #88bcf6;
+  border-radius: 24px;
+  box-shadow: 0 22px 60px rgba(15, 36, 68, 0.36);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--isl-ink);
+}
+
+#islandModalBox.is-wide {
+  width: min(1000px, calc(100vw - 24px));
+  max-height: min(90vh, 860px);
+}
+
+.isl-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  background: linear-gradient(180deg, #ecf5ff 0%, #fffdf8 100%);
+  border-bottom: 1.5px solid var(--isl-line);
+}
+
+.isl-modal-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--isl-blue-deep);
+}
+
+.isl-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #b8d3f2;
+  background: #ffffff;
+  color: #2f5179;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.isl-modal-close:hover {
+  background: #ebf4ff;
+}
+
+.isl-modal-body {
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* 通用按钮与表单 */
+.isl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #b5d4f7;
+  background: #ffffff;
+  color: #1f4470;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.14s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.isl-btn:hover {
+  background: #eef6ff;
+  transform: translateY(-1px);
+}
+
+.isl-btn:active {
+  transform: scale(0.97);
+}
+
+.isl-btn.primary {
+  background: linear-gradient(135deg, #5298f0, #3474ca);
+  border-color: #2a65b8;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(56, 121, 214, 0.3);
+}
+
+.isl-btn.primary:hover {
+  background: linear-gradient(135deg, #62a4f5, #3f81d8);
+}
+
+.isl-btn.warm {
+  background: linear-gradient(135deg, #ffdba1, #f6af52);
+  border-color: #df8e25;
+  color: #612f02;
+}
+
+.isl-btn.sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.isl-btn.danger {
+  border-color: #f3b1b8;
+  color: #b42636;
+  background: #fff6f7;
+}
+
+.isl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.isl-field label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #26486e;
+}
+
+.isl-input,
+.isl-textarea,
+.isl-select {
+  border-radius: 11px;
+  border: 1.5px solid #c3dcf7;
+  background: #ffffff;
+  padding: 8px 11px;
+  font-size: 13px;
+  color: var(--isl-ink);
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.isl-input:focus,
+.isl-textarea:focus,
+.isl-select:focus {
+  border-color: var(--isl-blue);
+  box-shadow: 0 0 0 3px rgba(68, 136, 224, 0.16);
+}
+
+.isl-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.isl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.isl-hint {
+  font-size: 11.5px;
+  color: var(--isl-muted);
+  line-height: 1.5;
+}
+
+.isl-err {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #fff1f2;
+  border: 1.5px solid #f5b3ba;
+  color: #a4202e;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.isl-ok {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #eefbf1;
+  border: 1.5px solid #9ad9aa;
+  color: #1c6533;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.isl-box-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(114, 173, 240, 0.34);
+  border-radius: 16px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* ==================== 岛上木屋门牌名片卡 ==================== */
+
+.isl-hcard-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #f3f9ff, #fffaf0);
+  border: 1.5px solid #bfe0ff;
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.isl-hcard-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #e2f1ff;
+  border: 2px solid #9dc9f7;
+  flex-shrink: 0;
+}
+
+.isl-hcard-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.isl-hcard-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.isl-door-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef6ff;
+  border: 1px solid #9ec7f5;
+  color: #235ea8;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.isl-hcard-name {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--isl-blue-deep);
+}
+
+.isl-hcard-greet {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b4e74;
+}
+
+.isl-hcard-bio {
+  font-size: 12px;
+  color: var(--isl-muted);
+  line-height: 1.45;
+}
+
+.isl-hcard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.isl-stat-tile {
+  background: #ffffff;
+  border: 1.5px solid #d5e7fb;
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.isl-stat-tile b {
+  display: block;
+  font-size: 17px;
+  color: var(--isl-blue-deep);
+}
+
+.isl-stat-tile span {
+  font-size: 11px;
+  color: var(--isl-muted);
+  font-weight: 700;
+}
+
+.isl-social-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.isl-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1.5px solid;
+}
+
+.isl-social-btn.dy {
+  background: #171b24;
+  border-color: #363e4f;
+  color: #ffffff;
+}
+
+.isl-social-btn.bili {
+  background: #fff2f6;
+  border-color: #f49bb4;
+  color: #c22e5d;
+}
+
+.isl-enter-cta {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  border-radius: 15px;
+}
+
+/* ==================== 不分页百屋选房大厅 ==================== */
+
+.isl-roster-sticky {
+  position: sticky;
+  top: -16px;
+  z-index: 6;
+  background: rgba(255, 252, 245, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 0 10px;
+  margin-top: -8px;
+  border-bottom: 1.5px solid rgba(114, 173, 240, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.isl-roster-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.isl-tab-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #c3dcf7;
+  background: #f5faff;
+  color: #2f5482;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.isl-tab-btn.active {
+  background: linear-gradient(135deg, #5298f0, #3474ca);
+  border-color: #2a65b8;
+  color: #ffffff;
+}
+
+.isl-roster-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.isl-resident-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 11px;
+}
+
+.isl-resident-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+  border: 1.5px solid #c8e0fb;
+  border-radius: 17px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 4px 14px rgba(24, 62, 108, 0.08);
+}
+
+.isl-resident-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.isl-roster-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #e6f3ff;
+  border: 1.5px solid #aad0f8;
+  flex-shrink: 0;
+}
+
+.isl-resident-greet {
+  font-size: 12px;
+  color: #36597e;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.isl-door100-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.isl-door-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 8px 9px;
+  min-height: 58px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(130, 180, 236, 0.58);
+  background: rgba(244, 250, 255, 0.72);
+  color: #4f739b;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.isl-door-tile:hover {
+  transform: translateY(-2px);
+  border-color: #5b9ff0;
+  background: #ffffff;
+  box-shadow: 0 5px 14px rgba(34, 88, 160, 0.14);
+}
+
+.isl-door-tile.is-occupied {
+  border-style: solid;
+  border-color: #7eb5f5;
+  background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+  color: #163d66;
+  box-shadow: 0 3px 10px rgba(30, 82, 150, 0.12);
+}
+
+.isl-door-tile-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.isl-door-tile-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffae3b;
+  box-shadow: 0 0 0 2px rgba(255, 198, 92, 0.35);
+  flex-shrink: 0;
+}
+
+.isl-door-tile-name {
+  width: 100%;
+  font-size: 11.5px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.isl-door-tile.is-empty .isl-door-tile-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #6e90b5;
+}
+
+/* ==================== 邮局 & 信纸 ==================== */
+
+.isl-paper-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.isl-paper-opt {
+  padding: 7px 5px;
+  border-radius: 10px;
+  border: 2px solid #d4e6fb;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  background: #f8fcff;
+}
+
+.isl-paper-opt.active {
+  border-color: #3f84dc;
+  box-shadow: 0 0 0 3px rgba(63, 132, 220, 0.18);
+}
+
+.isl-mail-card {
+  border-radius: 15px;
+  padding: 12px 14px;
+  border: 1.5px solid #cfe3fa;
+  background: #f8fcff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.isl-mail-card.paper-seasalt { background: linear-gradient(135deg, #f3f9ff, #fffef9); border-color: #aad2fa; }
+.isl-mail-card.paper-peach { background: linear-gradient(135deg, #fff5f3, #fffdf8); border-color: #f4bec5; }
+.isl-mail-card.paper-mint { background: linear-gradient(135deg, #effcf5, #fffef9); border-color: #a9dec0; }
+.isl-mail-card.paper-star { background: linear-gradient(135deg, #f4f2ff, #fff9ec); border-color: #c2b8f5; }
+
+.isl-mail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.isl-mail-body {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #1f334b;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.isl-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.isl-slot-thumb {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #edf5ff;
+  border: 1px dashed #a7ccf5;
+}
+
+/* ==================== 手机窄屏 (390×844) 适配 ==================== */
+
+@media (max-width: 760px) {
+  .isl-sky-hud {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .isl-sky-left {
+    justify-content: space-between;
+  }
+
+  .isl-sky-right {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .isl-sky-pill,
+  .isl-sky-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+
+  .isl-hero-title {
+    top: 17%;
+    width: max-content;
+    max-width: 340px;
+    padding: 4px 12px;
+  }
+
+  .isl-hero-eyebrow {
+    font-size: 9px;
+  }
+
+  .isl-hero-h1 {
+    font-size: 20px;
+  }
+
+  .isl-hero-sub {
+    font-size: 11px;
+  }
+
+  .isl-drag-hint {
+    display: block;
+  }
+
+  .isl-paper-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .isl-resident-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .isl-door100-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .isl-hcard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .isl-hcard-avatar {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* ==================== V5 Three.js Play Banana 3D 地形舞台与时辰光影 ==================== */
+
+.isl-3d-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  background: radial-gradient(circle at 50% 30%, #bde7fd 0%, #8bc9ee 100%);
+}
+
+.isl-3d-stage:active {
+  cursor: grabbing;
+}
+
+#island3dCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.isl-3d-stage .isl-map-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.isl-hero-title.is-stage-3d {
+  top: 4.8%;
+  left: 50%;
+  z-index: 5;
+  padding: 5px 24px 7px;
+  background: radial-gradient(ellipse at center, rgba(255, 253, 248, 0.88) 0%, rgba(255, 253, 248, 0.48) 48%, rgba(255, 253, 248, 0) 76%);
+}
+
+@media (min-width: 1220px) {
+  .isl-hero-title.is-stage-3d {
+    top: 8px;
+    padding: 4px 20px 6px;
+  }
+
+  .isl-hero-title.is-stage-3d .isl-hero-h1 {
+    font-size: 24px;
+  }
+
+  .isl-hero-title.is-stage-3d .isl-hero-sub {
+    font-size: 11.5px;
+  }
+}
+
+.isl-light-switch {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--isl-glass);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  border: 1.5px solid var(--isl-glass-border);
+  box-shadow: 0 4px 16px rgba(20, 56, 98, 0.14);
+}
+
+.isl-light-btn {
+  border: 0;
+  background: transparent;
+  color: var(--isl-blue-deep);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.isl-light-btn:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.isl-light-btn.is-active {
+  background: linear-gradient(135deg, #4b94ea, #2e72cc);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(46, 114, 204, 0.34);
+}
+
+.isl-light-btn[data-light-mode="sunset"].is-active {
+  background: linear-gradient(135deg, #f3964f, #dc5c52);
+  box-shadow: 0 2px 8px rgba(220, 92, 82, 0.36);
+}
+
+.isl-light-btn[data-light-mode="night"].is-active {
+  background: linear-gradient(135deg, #324f88, #1a2d57);
+  box-shadow: 0 2px 8px rgba(26, 45, 87, 0.45);
+}
+
+body.island-night .isl-hero-title.is-stage-3d {
+  background: radial-gradient(ellipse at center, rgba(16, 30, 58, 0.56) 0%, rgba(16, 30, 58, 0) 74%);
+}
+
+body.island-night .isl-hero-title.is-stage-3d .isl-hero-eyebrow {
+  color: #9ec5ff;
+  text-shadow: 0 1px 6px rgba(8, 16, 34, 0.85);
+}
+
+body.island-night .isl-hero-title.is-stage-3d .isl-hero-h1 {
+  color: #f4f8ff;
+  text-shadow: 0 2px 14px rgba(10, 20, 44, 0.92);
+}
+
+body.island-night .isl-hero-title.is-stage-3d .isl-hero-sub {
+  color: #cfe0fb;
+  text-shadow: 0 1px 8px rgba(8, 16, 34, 0.88);
+}
+
+@media (max-width: 760px) {
+  .isl-light-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .isl-hero-title.is-stage-3d {
+    top: 148px;
+    padding: 4px 12px;
+  }
+
+  .isl-hero-title.is-stage-3d .isl-hero-eyebrow {
+    display: none;
+  }
+
+  .isl-hero-title.is-stage-3d .isl-hero-h1 {
+    font-size: 17px;
+  }
+
+  .isl-hero-title.is-stage-3d .isl-hero-sub {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, viewport-fit=cover, initial-scale=1" />
+  <title>三碗白饭匿名投票室 · 给希希埋下一顿的芥末</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%235a9be6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/rice_challenge.css?v=rv2" />
+</head>
+<body class="vote-page">
+  <div id="voteToast" class="vote-toast rc-hidden" role="status" aria-live="polite"></div>
+
+  <main class="vote-shell">
+    <header class="vote-topbar">
+      <div class="vote-brand">
+        <div class="vote-badge-icon" aria-hidden="true">🍚</div>
+        <div>
+          <h1>三碗白饭匿名投票室 · 给希希埋下一顿的芥末</h1>
+          <div class="vote-subline" id="episodeLine">载入本期挑战中…</div>
+        </div>
+      </div>
+
+      <div class="vote-actions">
+        <span class="rc-pill" id="roundStatusPill">投票中</span>
+        <span class="rc-pill" id="totalVotesPill">总票数 0 票</span>
+        <button type="button" class="rc-btn audit-btn" id="toggleAuditBtn">🛡️ 403 防偷看审计实证</button>
+        <a class="rc-btn" href="./">🏠 回海盐小屋</a>
+      </div>
+    </header>
+
+    <section class="vote-guide-banner" aria-label="规则说明">
+      <p class="vote-guide-main">
+        最高票那碗白饭底将埋入绿芥末 🟢，其余两碗埋大鸡腿 🍗！投完票快回你刷到的视频评论区留言指路，看希希下一集信谁（坑本鱼就记小本本！）
+      </p>
+      <div class="vote-guide-meta">
+        <span>🔒 纯投票零输入框防注入 · 每台设备每期限投 1 票</span>
+        <span>🛡️ 希希 Agent 端所有偷看请求一律硬返 HTTP 403 并记入审计日志</span>
+        <span id="lockReasonLine"></span>
+      </div>
+    </section>
+
+    <section class="vote-grid" id="voteGrid" aria-label="三碗白饭投票区">
+      <!-- Populated cleanly by js/rice_vote.js -->
+    </section>
+
+    <section class="audit-drawer rc-hidden" id="auditDrawer" aria-label="403 防偷看审计实证">
+      <div class="audit-head">
+        <h2>🛡️ 「岛主在养大肥鱼」物理 403 防偷看审计实证</h2>
+        <div class="audit-summary-pills">
+          <span class="audit-pill-ok" id="auditTotalPill">已硬拦截 0 次偷看</span>
+          <span class="audit-pill-ok">零票数泄露 · 零底牌泄露</span>
+          <button type="button" class="rc-btn" id="refreshAuditBtn">🔄 刷新日志</button>
+        </div>
+      </div>
+      <div class="audit-list" id="auditList">
+        <div class="audit-empty">暂无偷看拦截记录</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/rice_vote.js?v=rv2"></script>
+</body>
+</html>

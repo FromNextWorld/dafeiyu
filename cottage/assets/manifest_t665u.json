@@ -1,0 +1,4630 @@
+{
+  "light_gain": 0.9593,
+  "fur_tint": {
+    "B01-05_cloud_back_NE_cream_0159": [
+      0.5512,
+      0.5275,
+      0.5058
+    ],
+    "B01-05_cloud_back_NW_cream_0159": [
+      0.5672,
+      0.5418,
+      0.5186
+    ],
+    "B01-05_cloud_side_E_cream_0159": [
+      0.5698,
+      0.5483,
+      0.5285
+    ],
+    "B01-05_side_cushion_W_frilled_pillow_0158": [
+      0.8495,
+      0.8133,
+      0.7945
+    ],
+    "B01-06a_nest_rim_soft_pillows_0159": [
+      0.6276,
+      0.6352,
+      0.6745
+    ],
+    "B01-06b_nest_cream_seat_cloud_0159": [
+      0.6032,
+      0.5774,
+      0.5503
+    ],
+    "B03-01_wave_pile_6": [
+      0.561,
+      0.5384,
+      0.535
+    ],
+    "B05-03_game_round_cushion_cover_0156": [
+      0.6674,
+      0.6846,
+      0.6604
+    ],
+    "B06-03_whale_tail_cushion_cover_600x360_0156": [
+      0.7336,
+      0.7638,
+      0.7357
+    ],
+    "B06-05_light_throw_draped_nest_0159": [
+      0.8771,
+      0.8805,
+      0.8941
+    ],
+    "B05-05_undertable_oval_cushion_cover_600x380x80_0156": [
+      0.7819,
+      0.7856,
+      0.7712
+    ]
+  },
+  "groups": {
+    "shell": {
+      "albedo": "tex/shell_albedo_4096.webp",
+      "light": "tex/shell_light_2048_t667u.png",
+      "light_M": 32.0,
+      "emit": null,
+      "emit_M": null,
+      "uv_per_m": 0.057861328125,
+      "px_per_m_albedo": 237.0,
+      "px_per_m_light": 118.5,
+      "area_m2": 118.25,
+      "objects": 34,
+      "albedo_alpha": false,
+      "albedo_half": "tex_half/shell_albedo_4096.webp",
+      "light_half": "tex_half/shell_light_2048_t667u.png"
+    },
+    "floor": {
+      "albedo": "tex/floor_albedo_4096.webp",
+      "light": "tex/floor_light_2048_t667u.png",
+      "light_M": 32.0,
+      "emit": null,
+      "emit_M": null,
+      "uv_per_m": 0.15078125,
+      "px_per_m_albedo": 617.6,
+      "px_per_m_light": 308.8,
+      "area_m2": 35.33,
+      "objects": 1,
+      "albedo_alpha": false,
+      "albedo_half": "tex_half/floor_albedo_4096.webp",
+      "light_half": "tex_half/floor_light_2048_t667u.png"
+    },
+    "soft": {
+      "albedo": "tex/soft_albedo_4096.webp",
+      "light": "tex/soft_light_2048.png",
+      "light_M": 32.0,
+      "emit": null,
+      "emit_M": null,
+      "uv_per_m": 0.0936767578125,
+      "px_per_m_albedo": 383.7,
+      "px_per_m_light": 191.9,
+      "area_m2": 44.49,
+      "objects": 26,
+      "albedo_alpha": true,
+      "albedo_half": "tex_half/soft_albedo_4096.webp",
+      "light_half": "tex_half/soft_light_2048.png"
+    },
+    "furniture": {
+      "albedo": "tex/furniture_albedo_4096.webp",
+      "light": "tex/furniture_light_2048_t669u.png",
+      "light_M": 32.0,
+      "emit": null,
+      "emit_M": null,
+      "uv_per_m": 0.1008056640625,
+      "px_per_m_albedo": 412.9,
+      "px_per_m_light": 206.5,
+      "area_m2": 53.85,
+      "objects": 84,
+      "albedo_alpha": false,
+      "albedo_half": "tex_half/furniture_albedo_4096.webp",
+      "light_half": "tex_half/furniture_light_2048_t669u.png"
+    },
+    "props": {
+      "albedo": "tex/props_albedo_4096.webp",
+      "light": "tex/props_light_1024_t669u.png",
+      "light_M": 32.0,
+      "emit": "tex/props_emit_1024.png",
+      "emit_M": 16.0,
+      "uv_per_m": 0.255322265625,
+      "px_per_m_albedo": 1045.8,
+      "px_per_m_light": 261.5,
+      "area_m2": 8.26,
+      "objects": 74,
+      "albedo_alpha": false,
+      "albedo_half": "tex_half/props_albedo_4096.webp",
+      "light_half": "tex_half/props_light_1024_t669u.png",
+      "emit_half": "tex_half/props_emit_1024.png"
+    },
+    "decal": {
+      "albedo": "tex/decal_albedo_4096.webp",
+      "light": "tex/decal_light_512_t669u.png",
+      "light_M": 32.0,
+      "emit": "tex/decal_emit_4096.png",
+      "emit_M": 16.0,
+      "uv_per_m": 0.2721923828125,
+      "px_per_m_albedo": 1114.9,
+      "px_per_m_light": 139.4,
+      "area_m2": 9.27,
+      "objects": 9,
+      "albedo_alpha": true,
+      "albedo_half": "tex_half/decal_albedo_4096.webp",
+      "light_half": "tex_half/decal_light_512_t669u.png",
+      "emit_half": "tex_half/decal_emit_4096.png"
+    }
+  },
+  "fur": {
+    "B01-05_cloud_back_NE_cream_0159": {
+      "Source": "B01-05_cloud_back_NE_cream_0159",
+      "UV Name": "Float2",
+      "Density": 100000.0,
+      "Seed": 20,
+      "Min Normal Z": -2.0,
+      "Length": 0.013000000268220901,
+      "Length Random": 0.5,
+      "Segments": 6,
+      "Tilt": 0.8999999761581421,
+      "Curl Amp": 0.003599999938160181,
+      "Curl Turns": 2.200000047683716,
+      "Droop": 0.0,
+      "Clump": 0.8500000238418579,
+      "Clump Scale": 55.0,
+      "Noise Amp": 0.00139999995008111,
+      "Noise Scale": 300.0,
+      "Radius Root": 0.0004199999966658652,
+      "Radius Tip": 0.00015999999595806003,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": true,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0162_sherpa_cream_mat",
+      "fur_object": "F0160_fur_B01-05_cloud_back_NE_teddy",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_sherpa_cream_mat__B01-05_cloud_back_NE_c",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.8199999928474426,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B01-05_cloud_back_NW_cream_0159": {
+      "Source": "B01-05_cloud_back_NW_cream_0159",
+      "UV Name": "Float2",
+      "Density": 100000.0,
+      "Seed": 21,
+      "Min Normal Z": -2.0,
+      "Length": 0.013000000268220901,
+      "Length Random": 0.5,
+      "Segments": 6,
+      "Tilt": 0.8999999761581421,
+      "Curl Amp": 0.003599999938160181,
+      "Curl Turns": 2.200000047683716,
+      "Droop": 0.0,
+      "Clump": 0.8500000238418579,
+      "Clump Scale": 55.0,
+      "Noise Amp": 0.00139999995008111,
+      "Noise Scale": 300.0,
+      "Radius Root": 0.0004199999966658652,
+      "Radius Tip": 0.00015999999595806003,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": true,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0162_sherpa_cream_mat",
+      "fur_object": "F0160_fur_B01-05_cloud_back_NW_teddy",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_sherpa_cream_mat__B01-05_cloud_back_NW_c",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.8199999928474426,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B01-05_cloud_side_E_cream_0159": {
+      "Source": "B01-05_cloud_side_E_cream_0159",
+      "UV Name": "Float2",
+      "Density": 100000.0,
+      "Seed": 22,
+      "Min Normal Z": -2.0,
+      "Length": 0.013000000268220901,
+      "Length Random": 0.5,
+      "Segments": 6,
+      "Tilt": 0.8999999761581421,
+      "Curl Amp": 0.003599999938160181,
+      "Curl Turns": 2.200000047683716,
+      "Droop": 0.0,
+      "Clump": 0.8500000238418579,
+      "Clump Scale": 55.0,
+      "Noise Amp": 0.00139999995008111,
+      "Noise Scale": 300.0,
+      "Radius Root": 0.0004199999966658652,
+      "Radius Tip": 0.00015999999595806003,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": true,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0162_sherpa_cream_mat",
+      "fur_object": "F0160_fur_B01-05_cloud_side_E_teddy",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_sherpa_cream_mat__B01-05_cloud_side_E_cr",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.8199999928474426,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B01-05_side_cushion_W_frilled_pillow_0158": {
+      "Source": "B01-05_side_cushion_W_frilled_pillow_0158",
+      "UV Name": "Float2",
+      "Density": 110000.0,
+      "Seed": 49,
+      "Min Normal Z": -2.0,
+      "Length": 0.006000000052154064,
+      "Length Random": 0.44999998807907104,
+      "Segments": 3,
+      "Tilt": 0.44999998807907104,
+      "Curl Amp": 0.0017999999690800905,
+      "Curl Turns": 1.2000000476837158,
+      "Droop": 0.0,
+      "Clump": 0.30000001192092896,
+      "Clump Scale": 200.0,
+      "Noise Amp": 0.00039999998989515007,
+      "Noise Scale": 400.0,
+      "Radius Root": 0.0002500000118743628,
+      "Radius Tip": 0.00011000000085914508,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0160_teddy_cream_mat",
+      "fur_object": "F0160_fur_B01-05_plush",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0160_teddy_cream_mat__B01-05_side_cushion_W_f",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.8600000143051147,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.949999988079071,
+          1.0499999523162842
+        ]
+      },
+      "group": "soft"
+    },
+    "B01-06a_nest_rim_soft_pillows_0159": {
+      "Source": "B01-06a_nest_rim_soft_pillows_0159",
+      "UV Name": "Float2",
+      "Density": 125000.0,
+      "Seed": 11,
+      "Min Normal Z": -2.0,
+      "Length": 0.007000000216066837,
+      "Length Random": 0.5,
+      "Segments": 4,
+      "Tilt": 0.5,
+      "Curl Amp": 0.002400000113993883,
+      "Curl Turns": 1.7999999523162842,
+      "Droop": 0.0005000000237487257,
+      "Clump": 0.550000011920929,
+      "Clump Scale": 140.0,
+      "Noise Amp": 0.0005000000237487257,
+      "Noise Scale": 400.0,
+      "Radius Root": 0.00031999999191612005,
+      "Radius Tip": 0.0001500000071246177,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0162_rim_boucle_mat",
+      "fur_object": "F0160_fur_B01_rim_boucle",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_rim_boucle_mat__B01-06a_nest_rim_soft_pi",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.6399999856948853,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.8999999761581421,
+          1.100000023841858
+        ]
+      },
+      "group": "soft"
+    },
+    "B01-06b_nest_cream_seat_cloud_0159": {
+      "Source": "B01-06b_nest_cream_seat_cloud_0159",
+      "UV Name": "Float2",
+      "Density": 100000.0,
+      "Seed": 12,
+      "Min Normal Z": 0.0,
+      "Length": 0.009999999776482582,
+      "Length Random": 0.5,
+      "Segments": 6,
+      "Tilt": 0.8999999761581421,
+      "Curl Amp": 0.003599999938160181,
+      "Curl Turns": 2.200000047683716,
+      "Droop": 0.0,
+      "Clump": 0.8500000238418579,
+      "Clump Scale": 55.0,
+      "Noise Amp": 0.00139999995008111,
+      "Noise Scale": 300.0,
+      "Radius Root": 0.0004199999966658652,
+      "Radius Tip": 0.00015999999595806003,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0162_sherpa_cream_mat",
+      "fur_object": "F0160_fur_B01_seat_teddy",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_sherpa_cream_mat__B01-06b_nest_cream_sea",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.8199999928474426,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B03-01_wave_pile_6": {
+      "Source": "B03-01_wave_pile_6",
+      "UV Name": "UVMap",
+      "Density": 200000.0,
+      "Seed": 31,
+      "Min Normal Z": 0.8999999761581421,
+      "Length": 0.0044999998062849045,
+      "Length Random": 0.4000000059604645,
+      "Segments": 3,
+      "Tilt": 0.3499999940395355,
+      "Curl Amp": 0.0008999999845400453,
+      "Curl Turns": 1.0,
+      "Droop": 0.0,
+      "Clump": 0.3499999940395355,
+      "Clump Scale": 250.0,
+      "Noise Amp": 0.00039999998989515007,
+      "Noise Scale": 500.0,
+      "Radius Root": 0.0003000000142492354,
+      "Radius Tip": 0.0001500000071246177,
+      "Clamp Min": [
+        -10000.0,
+        -10000.0,
+        -10000.0
+      ],
+      "Clamp Max": [
+        10000.0,
+        10000.0,
+        0.014499999582767487
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0164_rug_pile_p01_mat",
+      "fur_object": "F0160_fur_B03_rug_pile",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0164_rug_pile_p01_mat__B03-01_wave_pile_6",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.6600000262260437,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B05-03_game_round_cushion_cover_0156": {
+      "Source": "B05-03_game_round_cushion_cover_0156",
+      "UV Name": "Float2",
+      "Density": 110000.0,
+      "Seed": 46,
+      "Min Normal Z": -2.0,
+      "Length": 0.005499999970197678,
+      "Length Random": 0.44999998807907104,
+      "Segments": 3,
+      "Tilt": 0.44999998807907104,
+      "Curl Amp": 0.0016499999910593033,
+      "Curl Turns": 1.2000000476837158,
+      "Droop": 0.0,
+      "Clump": 0.30000001192092896,
+      "Clump Scale": 200.0,
+      "Noise Amp": 0.00039999998989515007,
+      "Noise Scale": 400.0,
+      "Radius Root": 0.0002500000118743628,
+      "Radius Tip": 0.00011000000085914508,
+      "Clamp Min": [
+        -10000.0,
+        -10000.0,
+        -10000.0
+      ],
+      "Clamp Max": [
+        10000.0,
+        10000.0,
+        10000.0
+      ],
+      "Corridor": true,
+      "Corridor X0": 2.0,
+      "Corridor X1": 4.699999809265137,
+      "Corridor Y0": 3.950000047683716,
+      "Material": "FUR0162_plush_seasalt_mat",
+      "fur_object": "F0160_fur_B05-03_plush",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_plush_seasalt_mat__B05-03_game_round_cus",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.699999988079071,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B05-05_undertable_oval_cushion_cover_600x380x80_0156": {
+      "Source": "B05-05_undertable_oval_cushion_cover_600x380x80_0156",
+      "UV Name": "Float2",
+      "Density": 110000.0,
+      "Seed": 48,
+      "Min Normal Z": -2.0,
+      "Length": 0.004999999888241291,
+      "Length Random": 0.44999998807907104,
+      "Segments": 3,
+      "Tilt": 0.44999998807907104,
+      "Curl Amp": 0.001500000013038516,
+      "Curl Turns": 1.2000000476837158,
+      "Droop": 0.0,
+      "Clump": 0.30000001192092896,
+      "Clump Scale": 200.0,
+      "Noise Amp": 0.00039999998989515007,
+      "Noise Scale": 400.0,
+      "Radius Root": 0.0002500000118743628,
+      "Radius Tip": 0.00011000000085914508,
+      "Clamp Min": [
+        -10000.0,
+        -10000.0,
+        -10000.0
+      ],
+      "Clamp Max": [
+        10000.0,
+        10000.0,
+        10000.0
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0160_plush_pale_mat",
+      "fur_object": "F0160_fur_B05-05_plush",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0160_plush_pale_mat__B05-05_undertable_oval_c",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.7200000286102295,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B06-03_whale_tail_cushion_cover_600x360_0156": {
+      "Source": "B06-03_whale_tail_cushion_cover_600x360_0156",
+      "UV Name": "Float2",
+      "Density": 110000.0,
+      "Seed": 47,
+      "Min Normal Z": -2.0,
+      "Length": 0.004999999888241291,
+      "Length Random": 0.44999998807907104,
+      "Segments": 3,
+      "Tilt": 0.44999998807907104,
+      "Curl Amp": 0.001500000013038516,
+      "Curl Turns": 1.2000000476837158,
+      "Droop": 0.0,
+      "Clump": 0.30000001192092896,
+      "Clump Scale": 200.0,
+      "Noise Amp": 0.00039999998989515007,
+      "Noise Scale": 400.0,
+      "Radius Root": 0.0002500000118743628,
+      "Radius Tip": 0.00011000000085914508,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0162_plush_seasalt_mat",
+      "fur_object": "F0160_fur_B06-03_plush",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0162_plush_seasalt_mat__B06-03_whale_tail_cus",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.699999988079071,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9200000166893005,
+          1.0800000429153442
+        ]
+      },
+      "group": "soft"
+    },
+    "B06-05_light_throw_draped_nest_0159": {
+      "Source": "B06-05_light_throw_draped_nest_0159",
+      "UV Name": "ThrowUV",
+      "Density": 170000.0,
+      "Seed": 50,
+      "Min Normal Z": -2.0,
+      "Length": 0.003800000064074993,
+      "Length Random": 0.44999998807907104,
+      "Segments": 3,
+      "Tilt": 0.44999998807907104,
+      "Curl Amp": 0.0008399999933317304,
+      "Curl Turns": 1.2000000476837158,
+      "Droop": 0.0,
+      "Clump": 0.30000001192092896,
+      "Clump Scale": 200.0,
+      "Noise Amp": 0.00039999998989515007,
+      "Noise Scale": 400.0,
+      "Radius Root": 0.0002500000118743628,
+      "Radius Tip": 0.00011000000085914508,
+      "Clamp Min": [
+        2.000999927520752,
+        2.152100086212158,
+        -1.0
+      ],
+      "Clamp Max": [
+        4.499000072479248,
+        3.94950008392334,
+        0.7199000120162964
+      ],
+      "Corridor": false,
+      "Corridor X0": 2.7799999713897705,
+      "Corridor X1": 3.7200000286102295,
+      "Corridor Y0": 3.0,
+      "Material": "FUR0160_throw_knit_mat",
+      "fur_object": "F0160_fur_B06-05_plush",
+      "was_visible": true,
+      "surface_material": "T665U_FURSURF__FUR0160_throw_knit_mat__B06-05_light_throw_drape",
+      "shading": {
+        "Random": [
+          "Map Range.001"
+        ],
+        "Intercept": [
+          "Math"
+        ],
+        "root_tip": {
+          "power": 0.699999988079071,
+          "from_min": 0.0,
+          "from_max": 1.0,
+          "to_min": 0.800000011920929,
+          "to_max": 1.0,
+          "clamp": true
+        },
+        "random_map": [
+          0.9399999976158142,
+          1.059999942779541
+        ]
+      },
+      "group": "soft"
+    }
+  },
+  "bulbs": [
+    {
+      "p": [
+        0.4913,
+        4.5363,
+        2.6857
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        0.8346,
+        4.3472,
+        2.6072
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        1.1836,
+        4.155,
+        2.5758
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        1.5335,
+        3.9623,
+        2.5931
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        1.8788,
+        3.772,
+        2.6588
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        2.2177,
+        3.6629,
+        2.7162
+      ],
+      "r": 0.0095
+    },
+    {
+      "p": [
+        2.5648,
+        3.8366,
+        2.6201
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        2.9186,
+        4.0137,
+        2.5628
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        3.2758,
+        4.1924,
+        2.5465
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        3.6326,
+        4.371,
+        2.572
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        3.9852,
+        4.5475,
+        2.6382
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        4.3305,
+        4.7177,
+        2.7405
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        4.6714,
+        4.5349,
+        2.6397
+      ],
+      "r": 0.0095
+    },
+    {
+      "p": [
+        5.0201,
+        4.348,
+        2.582
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        5.3722,
+        4.1591,
+        2.5713
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        5.7231,
+        3.971,
+        2.6079
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        6.068,
+        3.7861,
+        2.6898
+      ],
+      "r": 0.0095
+    },
+    {
+      "p": [
+        6.0771,
+        3.5541,
+        2.6821
+      ],
+      "r": 0.0091
+    },
+    {
+      "p": [
+        5.8033,
+        3.2748,
+        2.5996
+      ],
+      "r": 0.0095
+    },
+    {
+      "p": [
+        5.5254,
+        2.9912,
+        2.5524
+      ],
+      "r": 0.0095
+    },
+    {
+      "p": [
+        5.2456,
+        2.7057,
+        2.5424
+      ],
+      "r": 0.0091
+    },
+    {
+      "p": [
+        4.9665,
+        2.4209,
+        2.5712
+      ],
+      "r": 0.0091
+    },
+    {
+      "p": [
+        4.6904,
+        2.1391,
+        2.6367
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        4.4194,
+        1.8626,
+        2.7369
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        4.0616,
+        1.9822,
+        2.6411
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        3.6925,
+        2.1206,
+        2.5741
+      ],
+      "r": 0.0091
+    },
+    {
+      "p": [
+        3.3189,
+        2.2606,
+        2.5484
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        2.9449,
+        2.4008,
+        2.5647
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        2.5744,
+        2.5397,
+        2.6225
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        2.2112,
+        2.6758,
+        2.7193
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        1.8898,
+        2.518,
+        2.6553
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        1.5701,
+        2.2879,
+        2.5868
+      ],
+      "r": 0.0095
+    },
+    {
+      "p": [
+        1.2463,
+        2.0547,
+        2.562
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        0.9223,
+        1.8215,
+        2.5829
+      ],
+      "r": 0.0093
+    },
+    {
+      "p": [
+        0.6022,
+        1.591,
+        2.6485
+      ],
+      "r": 0.0095
+    }
+  ],
+  "colliders": [
+    {
+      "code": "B04",
+      "zmin": 0.009,
+      "zmax": 0.332,
+      "hull": [
+        [
+          2.525,
+          1.32
+        ],
+        [
+          2.526,
+          1.301
+        ],
+        [
+          2.531,
+          1.283
+        ],
+        [
+          2.538,
+          1.266
+        ],
+        [
+          2.548,
+          1.249
+        ],
+        [
+          2.56,
+          1.235
+        ],
+        [
+          2.574,
+          1.223
+        ],
+        [
+          2.591,
+          1.213
+        ],
+        [
+          2.608,
+          1.206
+        ],
+        [
+          2.626,
+          1.201
+        ],
+        [
+          2.645,
+          1.2
+        ],
+        [
+          3.455,
+          1.2
+        ],
+        [
+          3.474,
+          1.201
+        ],
+        [
+          3.492,
+          1.206
+        ],
+        [
+          3.509,
+          1.213
+        ],
+        [
+          3.526,
+          1.223
+        ],
+        [
+          3.54,
+          1.235
+        ],
+        [
+          3.552,
+          1.249
+        ],
+        [
+          3.562,
+          1.266
+        ],
+        [
+          3.569,
+          1.283
+        ],
+        [
+          3.574,
+          1.301
+        ],
+        [
+          3.575,
+          1.32
+        ],
+        [
+          3.575,
+          1.78
+        ],
+        [
+          3.574,
+          1.799
+        ],
+        [
+          3.569,
+          1.817
+        ],
+        [
+          3.562,
+          1.834
+        ],
+        [
+          3.552,
+          1.851
+        ],
+        [
+          3.54,
+          1.865
+        ],
+        [
+          3.526,
+          1.877
+        ],
+        [
+          3.509,
+          1.887
+        ],
+        [
+          3.492,
+          1.894
+        ],
+        [
+          3.474,
+          1.899
+        ],
+        [
+          3.455,
+          1.9
+        ],
+        [
+          2.645,
+          1.9
+        ],
+        [
+          2.626,
+          1.899
+        ],
+        [
+          2.608,
+          1.894
+        ],
+        [
+          2.591,
+          1.887
+        ],
+        [
+          2.574,
+          1.877
+        ],
+        [
+          2.56,
+          1.865
+        ],
+        [
+          2.548,
+          1.851
+        ],
+        [
+          2.538,
+          1.834
+        ],
+        [
+          2.531,
+          1.817
+        ],
+        [
+          2.526,
+          1.799
+        ],
+        [
+          2.525,
+          1.78
+        ]
+      ]
+    },
+    {
+      "code": "C01",
+      "zmin": 0.002,
+      "zmax": 0.55,
+      "hull": [
+        [
+          0.1,
+          4.702
+        ],
+        [
+          0.101,
+          4.701
+        ],
+        [
+          0.102,
+          4.7
+        ],
+        [
+          1.998,
+          4.7
+        ],
+        [
+          1.999,
+          4.701
+        ],
+        [
+          2.0,
+          4.702
+        ],
+        [
+          2.0,
+          5.048
+        ],
+        [
+          1.999,
+          5.049
+        ],
+        [
+          1.998,
+          5.05
+        ],
+        [
+          0.102,
+          5.05
+        ],
+        [
+          0.101,
+          5.049
+        ],
+        [
+          0.1,
+          5.048
+        ]
+      ]
+    },
+    {
+      "code": "C02",
+      "zmin": 0.0,
+      "zmax": 0.665,
+      "hull": [
+        [
+          5.25,
+          4.782
+        ],
+        [
+          5.251,
+          4.779
+        ],
+        [
+          5.254,
+          4.774
+        ],
+        [
+          5.259,
+          4.771
+        ],
+        [
+          5.265,
+          4.77
+        ],
+        [
+          6.235,
+          4.77
+        ],
+        [
+          6.241,
+          4.771
+        ],
+        [
+          6.246,
+          4.774
+        ],
+        [
+          6.249,
+          4.779
+        ],
+        [
+          6.25,
+          4.782
+        ],
+        [
+          6.25,
+          5.038
+        ],
+        [
+          6.249,
+          5.041
+        ],
+        [
+          6.246,
+          5.046
+        ],
+        [
+          6.241,
+          5.049
+        ],
+        [
+          6.235,
+          5.05
+        ],
+        [
+          5.265,
+          5.05
+        ],
+        [
+          5.259,
+          5.049
+        ],
+        [
+          5.254,
+          5.046
+        ],
+        [
+          5.251,
+          5.041
+        ],
+        [
+          5.25,
+          5.038
+        ]
+      ]
+    },
+    {
+      "code": "C03",
+      "zmin": 0.002,
+      "zmax": 1.255,
+      "hull": [
+        [
+          0.0,
+          2.502
+        ],
+        [
+          0.002,
+          2.5
+        ],
+        [
+          0.58,
+          2.5
+        ],
+        [
+          0.597,
+          2.502
+        ],
+        [
+          0.599,
+          2.503
+        ],
+        [
+          0.6,
+          2.505
+        ],
+        [
+          0.624,
+          3.053
+        ],
+        [
+          0.624,
+          4.053
+        ],
+        [
+          0.623,
+          4.057
+        ],
+        [
+          0.599,
+          4.097
+        ],
+        [
+          0.597,
+          4.098
+        ],
+        [
+          0.58,
+          4.1
+        ],
+        [
+          0.002,
+          4.1
+        ],
+        [
+          0.0,
+          4.098
+        ]
+      ]
+    },
+    {
+      "code": "C04",
+      "zmin": 0.002,
+      "zmax": 0.854,
+      "hull": [
+        [
+          0.0,
+          0.308
+        ],
+        [
+          0.001,
+          0.304
+        ],
+        [
+          0.004,
+          0.301
+        ],
+        [
+          0.008,
+          0.3
+        ],
+        [
+          0.09,
+          0.289
+        ],
+        [
+          0.54,
+          0.289
+        ],
+        [
+          0.592,
+          0.3
+        ],
+        [
+          0.596,
+          0.301
+        ],
+        [
+          0.599,
+          0.304
+        ],
+        [
+          0.6,
+          0.308
+        ],
+        [
+          0.604,
+          1.114
+        ],
+        [
+          0.604,
+          1.235
+        ],
+        [
+          0.6,
+          1.992
+        ],
+        [
+          0.599,
+          1.996
+        ],
+        [
+          0.596,
+          1.999
+        ],
+        [
+          0.592,
+          2.0
+        ],
+        [
+          0.54,
+          2.011
+        ],
+        [
+          0.09,
+          2.011
+        ],
+        [
+          0.008,
+          2.0
+        ],
+        [
+          0.004,
+          1.999
+        ],
+        [
+          0.001,
+          1.996
+        ],
+        [
+          0.0,
+          1.992
+        ]
+      ]
+    },
+    {
+      "code": "C05",
+      "zmin": 0.0,
+      "zmax": 0.76,
+      "hull": [
+        [
+          0.07,
+          0.359
+        ],
+        [
+          0.072,
+          0.352
+        ],
+        [
+          0.078,
+          0.347
+        ],
+        [
+          0.085,
+          0.345
+        ],
+        [
+          0.58,
+          0.318
+        ],
+        [
+          0.59,
+          0.318
+        ],
+        [
+          0.602,
+          0.383
+        ],
+        [
+          0.602,
+          0.57
+        ],
+        [
+          0.59,
+          0.891
+        ],
+        [
+          0.58,
+          0.891
+        ],
+        [
+          0.085,
+          0.864
+        ],
+        [
+          0.078,
+          0.862
+        ],
+        [
+          0.072,
+          0.857
+        ],
+        [
+          0.07,
+          0.85
+        ]
+      ]
+    },
+    {
+      "code": "D01",
+      "zmin": 0.002,
+      "zmax": 0.45,
+      "hull": [
+        [
+          6.1,
+          1.815
+        ],
+        [
+          6.101,
+          1.809
+        ],
+        [
+          6.104,
+          1.804
+        ],
+        [
+          6.109,
+          1.801
+        ],
+        [
+          6.115,
+          1.8
+        ],
+        [
+          6.55,
+          1.8
+        ],
+        [
+          6.55,
+          3.6
+        ],
+        [
+          6.115,
+          3.6
+        ],
+        [
+          6.109,
+          3.599
+        ],
+        [
+          6.104,
+          3.596
+        ],
+        [
+          6.101,
+          3.591
+        ],
+        [
+          6.1,
+          3.585
+        ]
+      ]
+    },
+    {
+      "code": "D06",
+      "zmin": 0.038,
+      "zmax": 0.906,
+      "hull": [
+        [
+          6.127,
+          3.04
+        ],
+        [
+          6.285,
+          2.699
+        ],
+        [
+          6.286,
+          2.698
+        ],
+        [
+          6.522,
+          2.478
+        ],
+        [
+          6.523,
+          2.478
+        ],
+        [
+          6.524,
+          2.479
+        ],
+        [
+          6.541,
+          2.5
+        ],
+        [
+          6.572,
+          2.609
+        ],
+        [
+          6.577,
+          2.65
+        ],
+        [
+          6.596,
+          3.132
+        ],
+        [
+          6.596,
+          3.134
+        ],
+        [
+          6.588,
+          3.3
+        ],
+        [
+          6.578,
+          3.471
+        ],
+        [
+          6.576,
+          3.473
+        ],
+        [
+          6.525,
+          3.517
+        ],
+        [
+          6.127,
+          3.56
+        ]
+      ]
+    },
+    {
+      "code": "E06",
+      "zmin": 0.058,
+      "zmax": 0.496,
+      "hull": [
+        [
+          0.121,
+          4.724
+        ],
+        [
+          1.541,
+          4.704
+        ],
+        [
+          1.835,
+          4.702
+        ],
+        [
+          1.847,
+          4.716
+        ],
+        [
+          1.849,
+          4.911
+        ],
+        [
+          1.847,
+          4.926
+        ],
+        [
+          1.827,
+          4.93
+        ],
+        [
+          1.553,
+          4.932
+        ],
+        [
+          0.122,
+          4.854
+        ],
+        [
+          0.121,
+          4.852
+        ]
+      ]
+    },
+    {
+      "code": "E09",
+      "zmin": 0.018,
+      "zmax": 0.67,
+      "hull": [
+        [
+          0.012,
+          5.068
+        ],
+        [
+          0.014,
+          5.066
+        ],
+        [
+          0.186,
+          4.895
+        ],
+        [
+          0.198,
+          4.884
+        ],
+        [
+          0.233,
+          4.884
+        ],
+        [
+          0.244,
+          4.895
+        ],
+        [
+          0.25,
+          4.901
+        ],
+        [
+          0.255,
+          4.909
+        ],
+        [
+          0.257,
+          4.913
+        ],
+        [
+          0.258,
+          4.917
+        ],
+        [
+          0.259,
+          4.921
+        ],
+        [
+          0.26,
+          4.926
+        ],
+        [
+          0.26,
+          4.934
+        ],
+        [
+          0.259,
+          4.939
+        ],
+        [
+          0.257,
+          4.947
+        ],
+        [
+          0.217,
+          5.07
+        ],
+        [
+          0.216,
+          5.072
+        ],
+        [
+          0.175,
+          5.077
+        ],
+        [
+          0.034,
+          5.094
+        ],
+        [
+          0.014,
+          5.094
+        ],
+        [
+          0.012,
+          5.092
+        ]
+      ]
+    },
+    {
+      "code": "B06",
+      "zmin": 0.06,
+      "zmax": 0.686,
+      "hull": [
+        [
+          2.47,
+          2.274
+        ],
+        [
+          2.473,
+          2.27
+        ],
+        [
+          2.485,
+          2.263
+        ],
+        [
+          2.735,
+          2.182
+        ],
+        [
+          2.858,
+          2.159
+        ],
+        [
+          2.971,
+          2.155
+        ],
+        [
+          2.974,
+          2.156
+        ],
+        [
+          3.758,
+          2.453
+        ],
+        [
+          3.762,
+          2.457
+        ],
+        [
+          3.767,
+          2.462
+        ],
+        [
+          3.942,
+          2.727
+        ],
+        [
+          3.945,
+          2.732
+        ],
+        [
+          3.956,
+          2.751
+        ],
+        [
+          3.96,
+          2.763
+        ],
+        [
+          3.961,
+          2.771
+        ],
+        [
+          3.961,
+          2.776
+        ],
+        [
+          3.96,
+          2.791
+        ],
+        [
+          3.959,
+          2.798
+        ],
+        [
+          3.958,
+          2.803
+        ],
+        [
+          3.954,
+          2.81
+        ],
+        [
+          3.95,
+          2.816
+        ],
+        [
+          3.946,
+          2.821
+        ],
+        [
+          3.937,
+          2.83
+        ],
+        [
+          3.931,
+          2.834
+        ],
+        [
+          3.925,
+          2.838
+        ],
+        [
+          3.92,
+          2.841
+        ],
+        [
+          2.87,
+          3.315
+        ],
+        [
+          2.868,
+          3.315
+        ],
+        [
+          2.86,
+          3.314
+        ],
+        [
+          2.854,
+          3.312
+        ],
+        [
+          2.848,
+          3.309
+        ],
+        [
+          2.836,
+          3.301
+        ],
+        [
+          2.82,
+          3.29
+        ],
+        [
+          2.799,
+          3.275
+        ],
+        [
+          2.788,
+          3.267
+        ],
+        [
+          2.767,
+          3.251
+        ],
+        [
+          2.741,
+          3.231
+        ],
+        [
+          2.669,
+          3.174
+        ],
+        [
+          2.664,
+          3.17
+        ],
+        [
+          2.618,
+          3.133
+        ],
+        [
+          2.593,
+          3.112
+        ],
+        [
+          2.573,
+          3.095
+        ],
+        [
+          2.563,
+          3.086
+        ],
+        [
+          2.544,
+          3.068
+        ],
+        [
+          2.534,
+          3.058
+        ],
+        [
+          2.531,
+          3.052
+        ],
+        [
+          2.528,
+          3.045
+        ],
+        [
+          2.47,
+          2.279
+        ]
+      ]
+    },
+    {
+      "code": "B01",
+      "zmin": 0.013,
+      "zmax": 0.708,
+      "hull": [
+        [
+          2.001,
+          2.993
+        ],
+        [
+          2.002,
+          2.974
+        ],
+        [
+          2.003,
+          2.955
+        ],
+        [
+          2.005,
+          2.936
+        ],
+        [
+          2.008,
+          2.917
+        ],
+        [
+          2.016,
+          2.88
+        ],
+        [
+          2.044,
+          2.751
+        ],
+        [
+          2.049,
+          2.733
+        ],
+        [
+          2.055,
+          2.714
+        ],
+        [
+          2.061,
+          2.697
+        ],
+        [
+          2.069,
+          2.679
+        ],
+        [
+          2.077,
+          2.662
+        ],
+        [
+          2.086,
+          2.645
+        ],
+        [
+          2.096,
+          2.629
+        ],
+        [
+          2.107,
+          2.613
+        ],
+        [
+          2.118,
+          2.598
+        ],
+        [
+          2.185,
+          2.507
+        ],
+        [
+          2.209,
+          2.477
+        ],
+        [
+          2.235,
+          2.449
+        ],
+        [
+          2.249,
+          2.436
+        ],
+        [
+          2.263,
+          2.424
+        ],
+        [
+          2.278,
+          2.412
+        ],
+        [
+          2.294,
+          2.401
+        ],
+        [
+          2.309,
+          2.391
+        ],
+        [
+          2.454,
+          2.301
+        ],
+        [
+          2.471,
+          2.292
+        ],
+        [
+          2.488,
+          2.283
+        ],
+        [
+          2.505,
+          2.275
+        ],
+        [
+          2.523,
+          2.268
+        ],
+        [
+          2.541,
+          2.261
+        ],
+        [
+          2.559,
+          2.255
+        ],
+        [
+          2.74,
+          2.2
+        ],
+        [
+          2.777,
+          2.19
+        ],
+        [
+          2.796,
+          2.186
+        ],
+        [
+          2.814,
+          2.183
+        ],
+        [
+          2.852,
+          2.178
+        ],
+        [
+          3.041,
+          2.157
+        ],
+        [
+          3.06,
+          2.155
+        ],
+        [
+          3.098,
+          2.153
+        ],
+        [
+          3.117,
+          2.152
+        ],
+        [
+          3.383,
+          2.152
+        ],
+        [
+          3.402,
+          2.153
+        ],
+        [
+          3.44,
+          2.155
+        ],
+        [
+          3.667,
+          2.18
+        ],
+        [
+          3.686,
+          2.183
+        ],
+        [
+          3.704,
+          2.186
+        ],
+        [
+          3.723,
+          2.19
+        ],
+        [
+          3.76,
+          2.2
+        ],
+        [
+          3.941,
+          2.255
+        ],
+        [
+          3.959,
+          2.261
+        ],
+        [
+          3.977,
+          2.268
+        ],
+        [
+          3.995,
+          2.275
+        ],
+        [
+          4.029,
+          2.291
+        ],
+        [
+          4.046,
+          2.301
+        ],
+        [
+          4.062,
+          2.311
+        ],
+        [
+          4.174,
+          2.381
+        ],
+        [
+          4.206,
+          2.401
+        ],
+        [
+          4.222,
+          2.412
+        ],
+        [
+          4.237,
+          2.424
+        ],
+        [
+          4.251,
+          2.436
+        ],
+        [
+          4.265,
+          2.449
+        ],
+        [
+          4.291,
+          2.477
+        ],
+        [
+          4.303,
+          2.492
+        ],
+        [
+          4.393,
+          2.613
+        ],
+        [
+          4.404,
+          2.629
+        ],
+        [
+          4.414,
+          2.645
+        ],
+        [
+          4.423,
+          2.662
+        ],
+        [
+          4.431,
+          2.679
+        ],
+        [
+          4.439,
+          2.697
+        ],
+        [
+          4.445,
+          2.714
+        ],
+        [
+          4.451,
+          2.733
+        ],
+        [
+          4.489,
+          2.899
+        ],
+        [
+          4.492,
+          2.917
+        ],
+        [
+          4.495,
+          2.936
+        ],
+        [
+          4.497,
+          2.955
+        ],
+        [
+          4.498,
+          2.974
+        ],
+        [
+          4.499,
+          2.993
+        ],
+        [
+          4.499,
+          3.012
+        ],
+        [
+          4.498,
+          3.031
+        ],
+        [
+          4.497,
+          3.05
+        ],
+        [
+          4.487,
+          3.22
+        ],
+        [
+          4.485,
+          3.239
+        ],
+        [
+          4.483,
+          3.258
+        ],
+        [
+          4.479,
+          3.277
+        ],
+        [
+          4.469,
+          3.313
+        ],
+        [
+          4.463,
+          3.331
+        ],
+        [
+          4.455,
+          3.349
+        ],
+        [
+          4.393,
+          3.487
+        ],
+        [
+          4.384,
+          3.504
+        ],
+        [
+          4.375,
+          3.52
+        ],
+        [
+          4.365,
+          3.536
+        ],
+        [
+          4.354,
+          3.552
+        ],
+        [
+          4.342,
+          3.567
+        ],
+        [
+          4.33,
+          3.581
+        ],
+        [
+          4.317,
+          3.595
+        ],
+        [
+          4.303,
+          3.608
+        ],
+        [
+          4.205,
+          3.697
+        ],
+        [
+          4.176,
+          3.722
+        ],
+        [
+          4.161,
+          3.733
+        ],
+        [
+          4.145,
+          3.744
+        ],
+        [
+          4.113,
+          3.764
+        ],
+        [
+          4.096,
+          3.773
+        ],
+        [
+          4.079,
+          3.782
+        ],
+        [
+          4.062,
+          3.79
+        ],
+        [
+          3.957,
+          3.833
+        ],
+        [
+          3.939,
+          3.838
+        ],
+        [
+          3.679,
+          3.882
+        ],
+        [
+          3.661,
+          3.885
+        ],
+        [
+          3.624,
+          3.891
+        ],
+        [
+          3.587,
+          3.896
+        ],
+        [
+          3.513,
+          3.904
+        ],
+        [
+          3.494,
+          3.906
+        ],
+        [
+          3.457,
+          3.908
+        ],
+        [
+          3.401,
+          3.911
+        ],
+        [
+          3.382,
+          3.912
+        ],
+        [
+          3.363,
+          3.913
+        ],
+        [
+          3.307,
+          3.914
+        ],
+        [
+          3.193,
+          3.914
+        ],
+        [
+          3.137,
+          3.913
+        ],
+        [
+          3.118,
+          3.912
+        ],
+        [
+          3.099,
+          3.911
+        ],
+        [
+          3.043,
+          3.908
+        ],
+        [
+          3.006,
+          3.906
+        ],
+        [
+          2.987,
+          3.904
+        ],
+        [
+          2.913,
+          3.896
+        ],
+        [
+          2.876,
+          3.891
+        ],
+        [
+          2.839,
+          3.885
+        ],
+        [
+          2.821,
+          3.882
+        ],
+        [
+          2.561,
+          3.838
+        ],
+        [
+          2.543,
+          3.833
+        ],
+        [
+          2.421,
+          3.782
+        ],
+        [
+          2.404,
+          3.773
+        ],
+        [
+          2.387,
+          3.764
+        ],
+        [
+          2.355,
+          3.744
+        ],
+        [
+          2.339,
+          3.733
+        ],
+        [
+          2.324,
+          3.721
+        ],
+        [
+          2.31,
+          3.709
+        ],
+        [
+          2.197,
+          3.608
+        ],
+        [
+          2.183,
+          3.595
+        ],
+        [
+          2.17,
+          3.581
+        ],
+        [
+          2.158,
+          3.567
+        ],
+        [
+          2.146,
+          3.552
+        ],
+        [
+          2.135,
+          3.536
+        ],
+        [
+          2.115,
+          3.504
+        ],
+        [
+          2.107,
+          3.487
+        ],
+        [
+          2.044,
+          3.349
+        ],
+        [
+          2.037,
+          3.331
+        ],
+        [
+          2.031,
+          3.313
+        ],
+        [
+          2.026,
+          3.295
+        ],
+        [
+          2.021,
+          3.277
+        ],
+        [
+          2.017,
+          3.258
+        ],
+        [
+          2.013,
+          3.22
+        ],
+        [
+          2.002,
+          3.031
+        ],
+        [
+          2.001,
+          3.012
+        ]
+      ]
+    },
+    {
+      "code": "B02",
+      "zmin": 0.008,
+      "zmax": 0.555,
+      "hull": [
+        [
+          2.543,
+          3.832
+        ],
+        [
+          2.544,
+          3.829
+        ],
+        [
+          2.57,
+          3.764
+        ],
+        [
+          2.604,
+          3.679
+        ],
+        [
+          2.647,
+          3.572
+        ],
+        [
+          2.657,
+          3.548
+        ],
+        [
+          3.843,
+          3.548
+        ],
+        [
+          3.853,
+          3.572
+        ],
+        [
+          3.896,
+          3.679
+        ],
+        [
+          3.954,
+          3.824
+        ],
+        [
+          3.957,
+          3.832
+        ],
+        [
+          3.957,
+          3.833
+        ],
+        [
+          3.948,
+          3.851
+        ],
+        [
+          3.946,
+          3.853
+        ],
+        [
+          3.943,
+          3.854
+        ],
+        [
+          3.778,
+          3.897
+        ],
+        [
+          3.76,
+          3.901
+        ],
+        [
+          3.723,
+          3.909
+        ],
+        [
+          3.704,
+          3.913
+        ],
+        [
+          3.685,
+          3.917
+        ],
+        [
+          3.667,
+          3.92
+        ],
+        [
+          3.648,
+          3.923
+        ],
+        [
+          3.629,
+          3.926
+        ],
+        [
+          3.61,
+          3.929
+        ],
+        [
+          3.554,
+          3.936
+        ],
+        [
+          3.535,
+          3.938
+        ],
+        [
+          3.459,
+          3.944
+        ],
+        [
+          3.421,
+          3.946
+        ],
+        [
+          3.402,
+          3.947
+        ],
+        [
+          3.383,
+          3.948
+        ],
+        [
+          3.345,
+          3.949
+        ],
+        [
+          3.25,
+          3.95
+        ],
+        [
+          3.155,
+          3.949
+        ],
+        [
+          3.117,
+          3.948
+        ],
+        [
+          3.098,
+          3.947
+        ],
+        [
+          3.079,
+          3.946
+        ],
+        [
+          3.041,
+          3.944
+        ],
+        [
+          2.965,
+          3.938
+        ],
+        [
+          2.946,
+          3.936
+        ],
+        [
+          2.89,
+          3.929
+        ],
+        [
+          2.871,
+          3.926
+        ],
+        [
+          2.852,
+          3.923
+        ],
+        [
+          2.833,
+          3.92
+        ],
+        [
+          2.815,
+          3.917
+        ],
+        [
+          2.796,
+          3.913
+        ],
+        [
+          2.777,
+          3.909
+        ],
+        [
+          2.74,
+          3.901
+        ],
+        [
+          2.722,
+          3.897
+        ],
+        [
+          2.557,
+          3.854
+        ],
+        [
+          2.554,
+          3.853
+        ],
+        [
+          2.552,
+          3.851
+        ],
+        [
+          2.543,
+          3.833
+        ]
+      ]
+    },
+    {
+      "code": "P0157-01",
+      "zmin": 0.0,
+      "zmax": 0.315,
+      "hull": [
+        [
+          6.118,
+          1.5
+        ],
+        [
+          6.119,
+          1.476
+        ],
+        [
+          6.123,
+          1.453
+        ],
+        [
+          6.13,
+          1.43
+        ],
+        [
+          6.139,
+          1.408
+        ],
+        [
+          6.15,
+          1.387
+        ],
+        [
+          6.164,
+          1.368
+        ],
+        [
+          6.18,
+          1.35
+        ],
+        [
+          6.198,
+          1.334
+        ],
+        [
+          6.217,
+          1.32
+        ],
+        [
+          6.238,
+          1.309
+        ],
+        [
+          6.26,
+          1.3
+        ],
+        [
+          6.283,
+          1.293
+        ],
+        [
+          6.306,
+          1.289
+        ],
+        [
+          6.33,
+          1.288
+        ],
+        [
+          6.354,
+          1.289
+        ],
+        [
+          6.377,
+          1.293
+        ],
+        [
+          6.4,
+          1.3
+        ],
+        [
+          6.422,
+          1.309
+        ],
+        [
+          6.443,
+          1.32
+        ],
+        [
+          6.462,
+          1.334
+        ],
+        [
+          6.48,
+          1.35
+        ],
+        [
+          6.496,
+          1.368
+        ],
+        [
+          6.51,
+          1.387
+        ],
+        [
+          6.521,
+          1.408
+        ],
+        [
+          6.53,
+          1.43
+        ],
+        [
+          6.537,
+          1.453
+        ],
+        [
+          6.541,
+          1.476
+        ],
+        [
+          6.542,
+          1.5
+        ],
+        [
+          6.541,
+          1.524
+        ],
+        [
+          6.537,
+          1.547
+        ],
+        [
+          6.53,
+          1.57
+        ],
+        [
+          6.521,
+          1.592
+        ],
+        [
+          6.51,
+          1.613
+        ],
+        [
+          6.496,
+          1.632
+        ],
+        [
+          6.48,
+          1.65
+        ],
+        [
+          6.462,
+          1.666
+        ],
+        [
+          6.443,
+          1.68
+        ],
+        [
+          6.422,
+          1.691
+        ],
+        [
+          6.4,
+          1.7
+        ],
+        [
+          6.377,
+          1.707
+        ],
+        [
+          6.354,
+          1.711
+        ],
+        [
+          6.33,
+          1.712
+        ],
+        [
+          6.306,
+          1.711
+        ],
+        [
+          6.283,
+          1.707
+        ],
+        [
+          6.26,
+          1.7
+        ],
+        [
+          6.238,
+          1.691
+        ],
+        [
+          6.217,
+          1.68
+        ],
+        [
+          6.198,
+          1.666
+        ],
+        [
+          6.18,
+          1.65
+        ],
+        [
+          6.164,
+          1.632
+        ],
+        [
+          6.15,
+          1.613
+        ],
+        [
+          6.139,
+          1.592
+        ],
+        [
+          6.13,
+          1.57
+        ],
+        [
+          6.123,
+          1.547
+        ],
+        [
+          6.119,
+          1.524
+        ]
+      ]
+    },
+    {
+      "code": "P0157-03",
+      "zmin": 0.145,
+      "zmax": 0.353,
+      "hull": [
+        [
+          6.082,
+          1.523
+        ],
+        [
+          6.083,
+          1.365
+        ],
+        [
+          6.084,
+          1.362
+        ],
+        [
+          6.085,
+          1.361
+        ],
+        [
+          6.087,
+          1.361
+        ],
+        [
+          6.162,
+          1.373
+        ],
+        [
+          6.168,
+          1.374
+        ],
+        [
+          6.173,
+          1.376
+        ],
+        [
+          6.176,
+          1.379
+        ],
+        [
+          6.177,
+          1.384
+        ],
+        [
+          6.178,
+          1.39
+        ],
+        [
+          6.178,
+          1.611
+        ],
+        [
+          6.177,
+          1.617
+        ],
+        [
+          6.176,
+          1.622
+        ],
+        [
+          6.173,
+          1.626
+        ],
+        [
+          6.168,
+          1.628
+        ],
+        [
+          6.162,
+          1.63
+        ],
+        [
+          6.109,
+          1.638
+        ],
+        [
+          6.108,
+          1.638
+        ],
+        [
+          6.106,
+          1.637
+        ],
+        [
+          6.104,
+          1.634
+        ],
+        [
+          6.097,
+          1.615
+        ],
+        [
+          6.096,
+          1.612
+        ],
+        [
+          6.088,
+          1.575
+        ],
+        [
+          6.084,
+          1.555
+        ],
+        [
+          6.083,
+          1.549
+        ],
+        [
+          6.082,
+          1.536
+        ]
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "view": "H2_HERO_18mm_P01",
+      "camera": "CAM0157_HERO_18mm_P01",
+      "res": [
+        1440,
+        960
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.3499999046325684
+        ],
+        [
+          0.0,
+          0.19936805963516235,
+          -0.9799246788024902,
+          0.14000000059604645
+        ],
+        [
+          0.0,
+          0.9799246788024902,
+          0.19936805963516235,
+          1.659999966621399
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 18.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "H0_HERO_P01_framing",
+      "camera": "CAM0156_HERO_P01_framing",
+      "res": [
+        1440,
+        960
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.299999952316284
+        ],
+        [
+          0.0,
+          0.17364808917045593,
+          -0.9848077297210693,
+          0.1599999964237213
+        ],
+        [
+          0.0,
+          0.9848077297210693,
+          0.17364808917045593,
+          1.5499999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 14.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "N1_CU_nest_front_P01angle",
+      "camera": "CAM0158_N1_nest_front_P01angle",
+      "res": [
+        1440,
+        960
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.9573081135749817,
+          0.11373566091060638,
+          -0.2657543420791626,
+          2.549999952316284
+        ],
+        [
+          -0.2890695333480835,
+          0.3766568899154663,
+          -0.8800956010818481,
+          0.5
+        ],
+        [
+          -3.498742628949003e-08,
+          0.9193441271781921,
+          0.3934542238712311,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 26.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "N2_CU_nest_tail_exit_NE",
+      "camera": "CAM0158_N2_nest_tail_exit_NE",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          -0.5269395709037781,
+          -0.4879333972930908,
+          0.6958847641944885,
+          5.300000190734863
+        ],
+        [
+          0.8499026298522949,
+          -0.3025186061859131,
+          0.4314485788345337,
+          5.019999980926514
+        ],
+        [
+          -8.269757501011554e-08,
+          0.8187817335128784,
+          0.5741049647331238,
+          1.9500000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 24.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "W1_west_wall_mural",
+      "camera": "CAM0158_W1_west_wall_mural",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.4041639268398285,
+          0.04857391119003296,
+          0.9133959412574768,
+          4.300000190734863
+        ],
+        [
+          0.9146865606307983,
+          -0.02146303281188011,
+          -0.40359362959861755,
+          2.200000047683716
+        ],
+        [
+          1.2742546573463187e-07,
+          0.9985889792442322,
+          -0.05310448631644249,
+          1.5499999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 22.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "E1_east_wall_mural",
+      "camera": "CAM0158_E1_east_wall_mural",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.33500945568084717,
+          -0.08838550746440887,
+          -0.9380600452423096,
+          2.0999999046325684
+        ],
+        [
+          -0.9422147870063782,
+          -0.031425923109054565,
+          -0.3335322439670563,
+          2.1500000953674316
+        ],
+        [
+          1.2080619171683793e-08,
+          0.9955905079841614,
+          -0.09380611032247543,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 20.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "10_EYE_entry_standing_1.21",
+      "camera": "CAM_EYE_entry_standing_1.21",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.8701719641685486,
+          0.04730730876326561,
+          -0.4904719293117523,
+          1.25
+        ],
+        [
+          -0.49274811148643494,
+          0.083542600274086,
+          -0.866152286529541,
+          0.44999998807907104
+        ],
+        [
+          -3.5072062587460096e-08,
+          0.9953806400299072,
+          0.09600701183080673,
+          1.2100000381469727
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 17.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "11_EYE_seated_to_screen",
+      "camera": "CAM_EYE_seated_to_screen",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          -0.24590066075325012,
+          -0.03464948385953903,
+          -0.9686755537986755,
+          3.437117338180542
+        ],
+        [
+          -0.9692950248718262,
+          0.008790269494056702,
+          0.2457434982061386,
+          3.463071346282959
+        ],
+        [
+          3.3103930263678194e-08,
+          0.9993608593940735,
+          -0.03574710711836815,
+          0.9890000224113464
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 22.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "12_EYE_seated_to_sea",
+      "camera": "CAM_EYE_seated_to_sea",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.9975036978721619,
+          -0.0006909057265147567,
+          0.07061102986335754,
+          3.437117338180542
+        ],
+        [
+          0.07061441242694855,
+          0.00975983589887619,
+          -0.9974559545516968,
+          3.463071346282959
+        ],
+        [
+          -4.0404160017715185e-09,
+          0.9999521374702454,
+          0.009784259833395481,
+          0.9890000224113464
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 18.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "13_CU_sofa_B01_B06",
+      "camera": "CAM_CU_sofa_B01_B06",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.7348033785820007,
+          -0.32349467277526855,
+          0.5961670875549316,
+          5.050000190734863
+        ],
+        [
+          0.6782801747322083,
+          0.3504525125026703,
+          -0.6458475589752197,
+          1.149999976158142
+        ],
+        [
+          4.693827548862828e-10,
+          0.8789392709732056,
+          0.47693371772766113,
+          1.7999999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 26.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "14_CU_sofa_rear_tail_exit_B02",
+      "camera": "CAM_CU_sofa_rear_tail_exit_B02",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          -1.0,
+          -1.3962504397113662e-07,
+          9.592168481731278e-08,
+          3.299999952316284
+        ],
+        [
+          1.5099580252808664e-07,
+          -0.4780145585536957,
+          0.8783519268035889,
+          5.119999885559082
+        ],
+        [
+          -7.678796265508936e-08,
+          0.8783519268035889,
+          0.4780145585536957,
+          1.100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 22.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "15_CU_table_B04_B05",
+      "camera": "CAM_CU_table_B04_B05",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.7795088887214661,
+          -0.23447448015213013,
+          0.5808507800102234,
+          3.950000047683716
+        ],
+        [
+          0.6263911724090576,
+          0.2917904555797577,
+          -0.7228363752365112,
+          0.5
+        ],
+        [
+          -1.75830887627626e-08,
+          0.9272971749305725,
+          0.3743259906768799,
+          0.7799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 28.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "17_CU_bookshelf_C01_E06_E09",
+      "camera": "CAM_CU_bookshelf_C01_E06_E09",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.9578262567520142,
+          -0.12003184854984283,
+          0.26107701659202576,
+          1.4500000476837158
+        ],
+        [
+          0.2873479723930359,
+          0.4001060426235199,
+          -0.8702564835548401,
+          3.3499999046325684
+        ],
+        [
+          3.875831211530567e-09,
+          0.9085744619369507,
+          0.4177229702472687,
+          1.0499999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 20.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "18_CU_rice_corner_C04_C06",
+      "camera": "CAM_CU_rice_corner_C04_C06",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [
+        "A05-02_door_leaf_42_open90",
+        "A05-04_round_knob_set_h950"
+      ],
+      "show": [
+        "ALT_A05-02_door_leaf_closed",
+        "ALT_A05-04_round_knob_set_closed_leaf"
+      ],
+      "matrix_world": [
+        [
+          -0.49069684743881226,
+          -0.5257647037506104,
+          0.694829523563385,
+          2.299999952316284
+        ],
+        [
+          0.8713303804397583,
+          -0.29608869552612305,
+          0.39129894971847534,
+          2.1500000953674316
+        ],
+        [
+          -2.1674715355857188e-08,
+          0.7974352240562439,
+          0.6034045815467834,
+          2.1500000953674316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 20.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "19_CU_game_cabinet_D01_D06",
+      "camera": "CAM_CU_game_cabinet_D01_D06",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.43556085228919983,
+          0.3179018497467041,
+          -0.8421549797058105,
+          4.75
+        ],
+        [
+          -0.9001592993736267,
+          0.15382348001003265,
+          -0.40749427676200867,
+          2.0
+        ],
+        [
+          2.3386455438867415e-08,
+          0.935562252998352,
+          0.3531617522239685,
+          1.25
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 24.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "21_CU_window_stand_C02_E04_E05",
+      "camera": "CAM_CU_window_stand_C02_E04_E05",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.8433208465576172,
+          0.13342730700969696,
+          -0.5205833911895752,
+          5.150000095367432
+        ],
+        [
+          -0.5374104380607605,
+          0.20937815308570862,
+          -0.8169153332710266,
+          3.9000000953674316
+        ],
+        [
+          -1.681991612656475e-08,
+          0.9686887860298157,
+          0.2482781559228897,
+          1.0499999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 32.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "H1_NW_corner_to_game_wall",
+      "camera": "CAM0156_W_corner_to_east",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          -0.4694715440273285,
+          0.1533222645521164,
+          -0.8695335388183594,
+          0.949999988079071
+        ],
+        [
+          -0.8829475045204163,
+          -0.0815228819847107,
+          0.46233922243118286,
+          4.349999904632568
+        ],
+        [
+          1.5871165714997915e-08,
+          0.9848076701164246,
+          0.17364820837974548,
+          1.4500000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 18.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "H3_SE_basket_game_wall",
+      "camera": "CAM0157_SE_basket_game_wall",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.6156614422798157,
+          0.19063694775104523,
+          -0.7646034359931946,
+          4.199999809265137
+        ],
+        [
+          -0.7880107760429382,
+          0.14894194900989532,
+          -0.5973736047744751,
+          0.550000011920929
+        ],
+        [
+          5.1944102352763366e-08,
+          0.9702957272529602,
+          0.24192176759243011,
+          1.350000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 24.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "H4_W_wall_rice_corner",
+      "camera": "CAM0157_W_wall_rice_bundle",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [
+        "A05-02_door_leaf_42_open90",
+        "A05-04_round_knob_set_h950"
+      ],
+      "show": [
+        "ALT_A05-02_door_leaf_closed",
+        "ALT_A05-04_round_knob_set_closed_leaf"
+      ],
+      "matrix_world": [
+        [
+          -0.08715588599443436,
+          -0.13864324986934662,
+          0.9864997863769531,
+          2.3499999046325684
+        ],
+        [
+          0.9961946606636047,
+          -0.012129723094403744,
+          0.08630768954753876,
+          1.350000023841858
+        ],
+        [
+          -1.0243801362719296e-08,
+          0.9902680516242981,
+          0.13917285203933716,
+          1.4500000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 22.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "H5_C01_top_plant_frame",
+      "camera": "CAM0157_C01_top_plant_frame",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [],
+      "matrix_world": [
+        [
+          0.9902679920196533,
+          0.05660681799054146,
+          -0.12714095413684845,
+          1.2999999523162842
+        ],
+        [
+          -0.13917310535907745,
+          0.40277838706970215,
+          -0.904654860496521,
+          3.549999952316284
+        ],
+        [
+          -1.5598428104723894e-09,
+          0.9135454297065735,
+          0.40673673152923584,
+          1.2999999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 30.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "X14_tail_exit_with_proxy_CHECK",
+      "camera": "CAM_CU_sofa_rear_tail_exit_B02",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [
+        "PROXY_seated_gaming_volume_NOT_CHARACTER",
+        "PROXY_tail_stalk_750_root_D100_to_D65_NOT_CHARACTER",
+        "PROXY_tail_fluke_span420_NOT_CHARACTER",
+        "PROXY_label_seated"
+      ],
+      "matrix_world": [
+        [
+          -1.0,
+          -1.3962504397113662e-07,
+          9.592168481731278e-08,
+          3.299999952316284
+        ],
+        [
+          1.5099580252808664e-07,
+          -0.4780145585536957,
+          0.8783519268035889,
+          5.119999885559082
+        ],
+        [
+          -7.678796265508936e-08,
+          0.8783519268035889,
+          0.4780145585536957,
+          1.100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 22.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "XN2_tail_exit_NE_with_proxy_CHECK",
+      "camera": "CAM0158_N2_nest_tail_exit_NE",
+      "res": [
+        1440,
+        900
+      ],
+      "hide": [],
+      "show": [
+        "PROXY_seated_gaming_volume_NOT_CHARACTER",
+        "PROXY_tail_stalk_750_root_D100_to_D65_NOT_CHARACTER",
+        "PROXY_tail_fluke_span420_NOT_CHARACTER",
+        "PROXY_label_seated"
+      ],
+      "matrix_world": [
+        [
+          -0.5269395709037781,
+          -0.4879333972930908,
+          0.6958847641944885,
+          5.300000190734863
+        ],
+        [
+          0.8499026298522949,
+          -0.3025186061859131,
+          0.4314485788345337,
+          5.019999980926514
+        ],
+        [
+          -8.269757501011554e-08,
+          0.8187817335128784,
+          0.5741049647331238,
+          1.9500000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 24.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    },
+    {
+      "view": "XP1_plan_nest_B02_zone_CHECK",
+      "camera": "CAM0158_P1_plan_nest_check",
+      "res": [
+        1200,
+        1200
+      ],
+      "hide": [
+        "A04-04_ceiling_slab_finish",
+        "A06-*"
+      ],
+      "show": [
+        "PROXY_seated_gaming_volume_NOT_CHARACTER",
+        "PROXY_tail_stalk_750_root_D100_to_D65_NOT_CHARACTER",
+        "PROXY_tail_fluke_span420_NOT_CHARACTER",
+        "PROXY_label_seated",
+        "B02-01_tail_clear_zone_2700x900_DESIGN_ZONE",
+        "HLP_B02-01_zone_frame_600H"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.299999952316284
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.450000047683716
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.599999904632568
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 40.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "sensor_fit": "AUTO",
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "clip": [
+        0.05000000074505806,
+        4000.0
+      ],
+      "type": "PERSP"
+    }
+  ],
+  "view_labels": {
+    "H2_HERO_18mm_P01": "H2 主视角（上次给你看的那张）",
+    "H0_HERO_P01_framing": "H0 主视角 · 14mm 广角",
+    "N1_CU_nest_front_P01angle": "N1 鲸鱼窝 · 正面",
+    "N2_CU_nest_tail_exit_NE": "N2 鲸鱼窝 · 东北看尾巴出口",
+    "W1_west_wall_mural": "W1 西墙鲸鱼墙绘",
+    "E1_east_wall_mural": "E1 东墙（游戏墙）墙绘",
+    "10_EYE_entry_standing_1.21": "10 进门站着看（1.21 m）",
+    "11_EYE_seated_to_screen": "11 坐在窝里看屏幕",
+    "12_EYE_seated_to_sea": "12 坐在窝里看海",
+    "13_CU_sofa_B01_B06": "13 沙发与抱枕",
+    "14_CU_sofa_rear_tail_exit_B02": "14 沙发后侧 · 尾巴出口",
+    "15_CU_table_B04_B05": "15 矮桌与桌下坐垫",
+    "17_CU_bookshelf_C01_E06_E09": "17 窗边低书架",
+    "18_CU_rice_corner_C04_C06": "18 米饭角（渲染时门是关的）",
+    "19_CU_game_cabinet_D01_D06": "19 游戏矮柜",
+    "21_CU_window_stand_C02_E04_E05": "21 窗边矮台 · 鲸鱼玩偶 · 小绿植",
+    "H1_NW_corner_to_game_wall": "H1 西北角看游戏墙",
+    "H3_SE_basket_game_wall": "H3 东南角 · 篮子与游戏墙",
+    "H4_W_wall_rice_corner": "H4 西墙 · 米饭角（渲染时门是关的）",
+    "H5_C01_top_plant_frame": "H5 书架顶的绿萝和画框",
+    "XP1_plan_nest_B02_zone_CHECK": "XP1 正上方俯视（检查用视角）"
+  },
+  "code_names": {
+    "A01": "整面海景窗",
+    "A02": "薄纱窗帘与顶装轨道",
+    "A03": "原木地板与薄踢脚",
+    "A04": "奶油白墙面与圆角界面",
+    "A05": "入口门与门边界面",
+    "A06": "天花灯串与独立控制",
+    "B01": "鲸尾友好双人懒人沙发",
+    "B02": "尾巴净区与后缘软护条",
+    "B03": "海浪圆地毯",
+    "B04": "圆角浅橡木矮桌",
+    "B05": "游戏圆垫与桌下椭圆垫",
+    "B06": "抱枕、鲸尾靠枕与薄毯",
+    "C01": "窗边低书架",
+    "C02": "玩偶与绿植矮台",
+    "C03": "衣物薄被清洁收纳柜",
+    "C04": "入口米饭角台柜",
+    "C05": "台下小冰箱",
+    "C06": "小电饭煲",
+    "D01": "东墙游戏矮柜",
+    "D02": "海景游戏屏幕",
+    "D03": "蓝白立式主机",
+    "D04": "双手柄与鲸尾握感外壳",
+    "D05": "双手柄错层收纳托",
+    "D06": "柜后理线、通风与背光",
+    "E01": "白饭碗",
+    "E02": "筷子与鲸尾筷架",
+    "E03": "咸菜小碟",
+    "E04": "窗边鲸鱼玩偶",
+    "E05": "小绿植与套盆",
+    "E06": "漫画、卡带与画册",
+    "E07": "小鲸鱼贴纸",
+    "E08": "手绘海浪墙饰",
+    "E09": "水波灯",
+    "P0157-01": "藤编篮",
+    "P0157-02": "格子毯",
+    "P0157-03": "格子毯",
+    "P0157-04": "书架上的绿萝",
+    "P0157-04b": "书架上的绿萝",
+    "P0157-05": "绿萝藤",
+    "P0157-05b": "绿萝叶",
+    "P0157-06": "海景小画框",
+    "P0157-06b": "海景小画",
+    "P0157-07": "绣球花瓶",
+    "P0157-08": "绣球花",
+    "P0157-08b": "绣球叶",
+    "P0157-09": "明信片 · 半岛",
+    "P0157-10": "明信片 · 云和海",
+    "P0157-11": "墙上的干花束",
+    "P0157-11b": "干花",
+    "P0157-11c": "干花",
+    "P0157-11d": "干花束的蝴蝶结",
+    "P0157-11e": "挂钩",
+    "P0159-01": "东墙鲸鱼墙绘",
+    "P0159-02": "西墙鲸鱼墙绘"
+  },
+  "bulb_camera_rgb": [
+    60.0,
+    36.0,
+    16.8
+  ],
+  "halo": {
+    "radius": 0.075,
+    "colour": [
+      1.0,
+      0.6,
+      0.28
+    ],
+    "core": 6.0,
+    "tail": 0.9
+  },
+  "curtain": {
+    "opacity": 0.62,
+    "albedo": [
+      0.9387,
+      0.9301,
+      0.8796
+    ],
+    "back_light": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "t667u_light_patch": {
+    "files": {
+      "shell": {
+        "full": "tex/shell_light_2048_t667u.png",
+        "half": "tex_half/shell_light_2048_t667u.png",
+        "bytes": [
+          4250656,
+          1238671
+        ],
+        "replaced": [
+          "tex/shell_light_2048.png",
+          "tex_half/shell_light_2048.png"
+        ]
+      },
+      "floor": {
+        "full": "tex/floor_light_2048_t667u.png",
+        "half": "tex_half/floor_light_2048_t667u.png",
+        "bytes": [
+          3066832,
+          897173
+        ],
+        "replaced": [
+          "tex/floor_light_2048.png",
+          "tex_half/floor_light_2048.png"
+        ]
+      },
+      "furniture": {
+        "full": "tex/furniture_light_2048_t667u.png",
+        "half": "tex_half/furniture_light_2048_t667u.png",
+        "replaced": [
+          "tex/furniture_light_2048.png",
+          "tex_half/furniture_light_2048.png"
+        ]
+      },
+      "props": {
+        "full": "tex/props_light_1024_t667u.png",
+        "half": "tex_half/props_light_1024_t667u.png",
+        "replaced": [
+          "tex/props_light_1024.png",
+          "tex_half/props_light_1024.png"
+        ]
+      },
+      "decal": {
+        "full": "tex/decal_light_512_t667u.png",
+        "half": "tex_half/decal_light_512_t667u.png",
+        "replaced": [
+          "tex/decal_light_512.png",
+          "tex_half/decal_light_512.png"
+        ]
+      }
+    }
+  },
+  "halo_t667u": {
+    "radius": 0.02,
+    "core": 6.0,
+    "core_k": 14.0,
+    "tail": 0.8,
+    "tail_p": 3.0,
+    "min_frac": 0.03
+  },
+  "t669u_light_clean": {
+    "eta_min": 0.012,
+    "files": {
+      "furniture": {
+        "full": "tex/furniture_light_2048_t669u.png",
+        "half": "tex_half/furniture_light_2048_t669u.png",
+        "from_": "tex/furniture_light_2048_t667u.png"
+      },
+      "props": {
+        "full": "tex/props_light_1024_t669u.png",
+        "half": "tex_half/props_light_1024_t669u.png",
+        "from_": "tex/props_light_1024_t667u.png"
+      },
+      "decal": {
+        "full": "tex/decal_light_512_t669u.png",
+        "half": "tex_half/decal_light_512_t669u.png",
+        "from_": "tex/decal_light_512_t667u.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="pet_app_name">希希 · 离线</string>
+    <string name="pet_service_name">大肥鱼安卓桌宠</string>
+    <string name="pet_service_description">本机演示仅提供应用内角色与本地笔记，未注册后台服务。</string>
+</resources>

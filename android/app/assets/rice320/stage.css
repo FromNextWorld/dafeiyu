@@ -1,0 +1,7 @@
+.seated #gl-canvas,.seated .art305{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seated .art305:first-of-type{z-index:0}
+.seated #gl-canvas{z-index:1}
+.seated .art305:last-of-type{z-index:2}
+.seated [id^="prop-"],.seated #smoke-hud{display:none!important}
+#riceRoom{position:absolute;inset:0;overflow:hidden;font-family:"Microsoft YaHei",sans-serif;color:#243952}
+#riceRoom [hidden]{display:none!important}

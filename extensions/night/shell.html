@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>大肥鱼 · 山城夜游</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden;background:#0b1429;color:#fff6dc;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+#stage{position:relative;isolation:isolate;height:100%;width:min(100vw,65dvh);overflow:hidden;container-type:size;background:#16284b}
+canvas,#shade,#fx,#pet,#lamps{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#shade{background:linear-gradient(#07163685,transparent 20%,transparent 74%,#09152ac9)}
+button{font:inherit;color:inherit;border:none;cursor:pointer;padding:0;background:none}
+button:active{transform:scale(.95)}button:focus-visible{outline:2px solid #fff}
+#pet{width:79%;height:51%;left:10.5%;top:33.4%;filter:drop-shadow(0 5px 6px #05122b85)}
+#shadow{position:absolute;left:30%;top:78%;width:40%;height:3%;background:radial-gradient(ellipse,#09132afa,transparent 70%)}
+header{position:absolute;top:max(4.2cqh,env(safe-area-inset-top));left:6.5%;right:6.5%;pointer-events:none;text-shadow:0 2px 8px #08132a}
+h1{font:600 min(7.5cqw,4.3cqh) "Songti SC",STSong,"SimSun",serif;margin:0;letter-spacing:.1em}
+h1 i{vertical-align:middle;font:500 min(3cqw,1.8cqh) serif;writing-mode:vertical-lr;background:#a94838;border:1px solid #ffcaa1;border-radius:4px;padding:3px 2px;margin-left:4px;color:#ffead0}
+#hint{font-size:clamp(12px,3.3cqw,16px);letter-spacing:.08em;margin-top:1.1cqh}
+#music{position:absolute;right:0;top:0;pointer-events:auto;display:grid;place-items:center;width:42px;height:42px;background:#102442a6;border:1px solid #fff3cf80;border-radius:50%}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+nav,#actionBar{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:3cqw;align-items:center}
+nav{bottom:max(1.8cqh,env(safe-area-inset-bottom));margin:auto;width:max-content;padding:3px;background:#0c1b36df;border:1px solid #d8eaff50;gap:0;border-radius:30px}
+nav button{padding:0 4.2cqw;min-height:clamp(34px,4.9cqh,45px);font-size:clamp(12px,3.35cqw,17px);color:#cad9ee;border-radius:24px}
+nav b{font:600 .95em Georgia;padding-right:5px}
+nav button[aria-pressed=true]{background:#ffe2ac;color:#412e35}
+#actionBar{bottom:calc(max(1.8cqh,env(safe-area-inset-bottom)) + clamp(47px,7.2cqh,66px))}
+#actionBar button{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4cqw;height:clamp(36px,5.4cqh,54px);font-size:clamp(13px,3.6cqw,18px);letter-spacing:.07em;border-radius:30px;background:linear-gradient(#254668f5,#162d4cf5);border:1px solid #ffdf9e;box-shadow:0 3px 12px #07122488}
+#actionBar #go{color:#452c2c;background:linear-gradient(#fff0c6,#f8c679)}
+#lamps button{position:absolute;width:16%;height:12%;margin:-6cqh -8%;pointer-events:auto;display:grid;place-items:center}
+#lamps img{width:100%;max-height:100%;object-fit:contain;transform-origin:50% 0;filter:saturate(.55) brightness(.84) drop-shadow(0 0 4px #fff3cd)}
+#lamps button.lit img{filter:brightness(1.38) saturate(1.45) drop-shadow(0 0 10px #ffb13f)}
+#lamps button::before{content:"";position:absolute;height:30cqh;bottom:94%;left:44%;width:1px;background:linear-gradient(transparent 45%,#f4be67)}
+#toast{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);padding:9px 16px;white-space:nowrap;border-radius:20px;font-size:min(4cqw,2.2cqh);background:#112642eb;border:1px solid #ffd8809c;opacity:0;pointer-events:none}
+#stage.solo{background:radial-gradient(ellipse at center,#59799e,#142542)}
+.solo #world,.solo #shade,.solo #shadow,.solo #actionBar,.bare header,.bare nav,.bare #fx,[hidden]{display:none!important}
+.solo #pet{top:12%;left:0;width:100%;height:78%}
+body:has(.bare),#stage.bare{background:transparent}
+#stage.bare{width:100vw}#stage.bare #pet{inset:0;width:100%;height:100%;filter:none}
+@media(max-aspect-ratio: 47/100){#pet{width:96%;left:2%}}
+@media(max-height:630px){#pet{top:33.4%}#shadow{top:78%}#actionBar{bottom:calc(46px + max(1.8cqh,env(safe-area-inset-bottom)))}}
+</style>
+<main id="stage">
+<canvas id="world"></canvas><div id="shade"></div>
+<div id="lamps" hidden></div><div id="shadow"></div><canvas id="pet"></canvas><canvas id="fx"></canvas>
+<header><h1><span id="title">山城夜游</span><i>江岸</i></h1><div id="hint">左右拖动看江景，轻触让我看过去</div>
+<button id="music" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="mute" d="m16 10 5 5m0-5-5 5"/></svg></button></header>
+<div id="toast"></div>
+<div id="actionBar"><button id="back" hidden>‹ 回江岸</button><button id="go">去石阶老街 ›</button></div>
+<nav><button data-mode="A"><b>A</b>原版</button><button data-mode="B"><b>B</b>跟随</button><button data-mode="C" aria-pressed="true"><b>C</b>夜游</button></nav>
+</main><script>
+'use strict';
+/*SCRIPT*/
+</script></html>

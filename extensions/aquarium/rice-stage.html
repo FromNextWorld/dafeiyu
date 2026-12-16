@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, viewport-fit=cover, initial-scale=1" />
+  <title>希希盲吃餐桌舞台 · 三碗白饭挑战（27部件 WebGL2 Live2D）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%235a9be6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/rice_challenge.css" />
+</head>
+<body class="stage-body">
+  <div class="stage-backdrop-decor" aria-hidden="true"></div>
+
+  <header class="stage-header-bar">
+    <div class="stage-ep-pill" id="stageEpPill">🍚 第 1 集 · 三碗白饭盲盒挑战（27 部件 WebGL2）</div>
+    <div class="stage-nav-links">
+      <span class="rc-pill" id="stagePicksPill">已吃 0 / 2 碗</span>
+      <a class="rc-btn" href="./rice-vote">🗳️ 人类投票室</a>
+      <a class="rc-btn" href="./rice-vote?audit=1">🛡️ 403 审计实证</a>
+      <a class="rc-btn" href="./">🏠 海盐小屋</a>
+    </div>
+  </header>
+
+  <main class="stage-arena">
+    <!-- Chew 1.5s Suspense Pill -->
+    <div class="chew-suspense-pill rc-hidden" id="chewSuspensePill" aria-live="polite">
+      <div class="chew-suspense-text" id="chewSuspenseText">🥄 挖了一大勺白饭…嚼嚼嚼 (1.5s)</div>
+      <div class="chew-progress-track">
+        <div class="chew-progress-fill" id="chewProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Xixi Reaction Speech Bubble -->
+    <div class="stage-speech-bubble" id="stageSpeechBubble">
+      三碗白饭长得一模一样，冒着热气！先凭本鱼直觉挑一碗，千万别挖到绿芥末呀……
+    </div>
+
+    <!-- Handwritten Corner Notebook -->
+    <aside class="notebook-card" id="notebookCard" aria-label="希希小本本">
+      <div class="notebook-title" id="notebookTitle">📒 希希小本本</div>
+      <div class="notebook-subtitle" id="notebookSubtitle">第一顿：凭本鱼直觉盲吃！</div>
+      <div class="notebook-advice rc-hidden" id="notebookAdvice">
+        <div class="notebook-user-tag" id="notebookUserTag"></div>
+        <div id="notebookQuote"></div>
+      </div>
+      <div class="notebook-stamp rc-hidden" id="notebookStamp">【记仇！坑鱼大坏蛋】</div>
+    </aside>
+
+    <!-- 27-part WebGL2 Live2D Character Seated Behind Table -->
+    <div class="xixi-character-box" id="xixiCharacterBox">
+      <canvas id="gl-canvas"></canvas>
+
+      <!-- Pixel-tracked Live2D facial overlays (starry glints & wasabi tears/steam) -->
+      <div class="xixi-fx-layer" aria-hidden="true">
+        <svg class="fx-spicy-steam" id="fxSpicySteam" viewBox="0 0 180 90">
+          <path d="M40 72 C32 52, 52 38, 42 18" fill="none" stroke="#ff5e4d" stroke-width="5" stroke-linecap="round" opacity="0.88" />
+          <path d="M90 66 C82 44, 102 30, 92 8" fill="none" stroke="#45b532" stroke-width="5.5" stroke-linecap="round" opacity="0.92" />
+          <path d="M140 72 C132 52, 152 38, 142 18" fill="none" stroke="#ff8f32" stroke-width="5" stroke-linecap="round" opacity="0.88" />
+          <text x="16" y="42" font-size="22" font-weight="900" fill="#e53935">💢</text>
+          <text x="140" y="40" font-size="22" font-weight="900" fill="#3da835">🔥</text>
+        </svg>
+
+        <svg class="fx-star" id="fxStarL" viewBox="0 0 40 40">
+          <path d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z" fill="#ffe45e" stroke="#ffffff" stroke-width="2.2" />
+        </svg>
+        <svg class="fx-star" id="fxStarR" viewBox="0 0 40 40">
+          <path d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z" fill="#ffe45e" stroke="#ffffff" stroke-width="2.2" />
+        </svg>
+
+        <svg class="fx-tear" id="fxTearL" viewBox="0 0 24 36">
+          <path d="M12 2 C12 2, 22 17, 21 25 C20 31, 16 34, 12 34 C8 34, 4 31, 3 25 C2 17, 12 2, 12 2 Z"
+                fill="#7fd0ff" stroke="#ffffff" stroke-width="2.2" />
+          <ellipse cx="9.5" cy="22" rx="2" ry="4.5" fill="#ffffff" opacity="0.9" />
+        </svg>
+        <svg class="fx-tear" id="fxTearR" viewBox="0 0 24 36">
+          <path d="M12 2 C12 2, 22 17, 21 25 C20 31, 16 34, 12 34 C8 34, 4 31, 3 25 C2 17, 12 2, 12 2 Z"
+                fill="#7fd0ff" stroke="#ffffff" stroke-width="2.2" />
+          <ellipse cx="9.5" cy="22" rx="2" ry="4.5" fill="#ffffff" opacity="0.9" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Animated Porcelain Spoon during 1.5s chew -->
+    <div class="spoon-prop" id="spoonProp" aria-hidden="true">
+      <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-24 48 48)">
+          <path d="M36 52 L74 80 C78 83, 83 78, 79 74 L42 46 Z" fill="#f7fbff" stroke="#45618e" stroke-width="2.6" stroke-linejoin="round" />
+          <ellipse cx="32" cy="40" rx="18" ry="13" fill="#ffffff" stroke="#45618e" stroke-width="2.6" />
+          <path d="M18 39 C20 26, 44 26, 46 39 C38 43, 26 43, 18 39 Z" fill="#fffdf8" stroke="#99b6de" stroke-width="1.6" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Wooden Dining Table with 3 Bowls -->
+    <section class="dining-table-surface" aria-label="餐桌与三碗白饭">
+      <div class="table-bowls-row" id="tableBowlsRow">
+        <!-- Populated by js/rice_stage.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="stage-toolbar" id="stageToolbar">
+    <button type="button" class="rc-btn primary" id="eatBtn1">🥄 吃 ① 号碗</button>
+    <button type="button" class="rc-btn primary" id="eatBtn2">🥄 吃 ② 号碗</button>
+    <button type="button" class="rc-btn primary" id="eatBtn3">🥄 吃 ③ 号碗</button>
+    <button type="button" class="rc-btn" id="newRoundBtn">🔄 开新期</button>
+    <span class="rc-pill" id="webglCapPill">WebGL2 初始化中…</span>
+  </footer>
+
+  <script type="module" src="./js/rice_stage.js"></script>
+</body>
+</html>

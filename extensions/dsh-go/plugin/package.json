@@ -1,0 +1,7 @@
+{
+ "name":"local-fish326a","version":"0.2.0","private":true,"type":"module","main":"lib/index.js",
+ "engines":{"dsh":">=0.3.0-rc.1 <0.4.0-0"},
+ "dsh":{"bundle":{"patch":"./cordis.patch.yml"}},
+ "dshGo":{"v":1,"title":{"zh":"大肥鱼实验","en":"Fish lab"},"icon":"bolt",
+ "contributes":{"panels":[{"id":"fish","title":{"zh":"离线联动","en":"Offline link"},"placement":["chat.panel"]}]}}
+}

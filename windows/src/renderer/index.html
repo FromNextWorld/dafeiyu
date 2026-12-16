@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' pet-asset: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src pet-asset:; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大肥鱼 Windows Live2D 桌宠 v2</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="life.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Left / Main Transparent Pet Stage -->
+    <div id="pet-stage">
+      <div id="canvas-wrap">
+        <canvas id="gl-canvas"></canvas>
+      </div>
+
+      <!-- Soft Floating Zzz Sleep Indicator (visible ONLY during auto-sleep) -->
+      <div id="sleep-zzz" class="hidden" aria-hidden="true">
+        <span class="zzz z1">Z</span>
+        <span class="zzz z2">z</span>
+        <span class="zzz z3">z</span>
+      </div>
+
+      <!-- Arcing Food Emoji FX Layer -->
+      <div id="food-fx-layer" aria-hidden="true"></div>
+
+      <!-- Pet speech -->
+      <div id="cloud-bubble" aria-hidden="true">
+        <span class="bubble-dot"></span>
+        <span id="bubble-text"></span>
+      </div>
+
+      <!-- Double-Click Quick Pill Bar (Hidden by default; auto-closes on outside click or Escape) -->
+      <div id="quick-pill-bar" class="hidden" role="toolbar" aria-label="快捷互动菜单">
+        <div id="feed-tray" class="feed-tray hidden">
+          <button class="food-btn" data-feed="rice" title="白米饭">🍚 白米饭</button>
+          <button class="food-btn" data-feed="fish" title="小鱼干">🐟 小鱼干</button>
+          <button class="food-btn" data-feed="token" title="蓝色 Token">💎 蓝Token</button>
+          <button class="food-btn" data-feed="cola" title="冰阔落">🥤 冰阔落</button>
+        </div>
+        <div class="pill-row">
+          <button id="pill-feed" class="pill-btn" data-action="feed">🍽️ 投喂</button>
+          <button id="pill-chat" class="pill-btn" data-action="chat">💬 唠嗑</button>
+          <button id="pill-life" class="pill-btn" data-action="life">🐳 串门</button>
+        </div>
+      </div>
+
+      <!-- Lightweight Translucent Quick-Chat Popover (Hidden by default; restores focusable=false on close) -->
+      <section id="chat-popover" class="floating-card hidden" aria-label="跟大肥鱼唠两句">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-dot"></span>
+            <span>跟大肥鱼唠两句</span>
+            <span id="chat-mode-tag" class="mini-tag hidden"></span>
+          </div>
+          <div class="card-actions">
+            <button id="btn-chat-life" type="button" class="ghost-mini-btn">串门</button>
+            <button id="btn-chat-settings" hidden disabled class="card-icon-btn" title="自定义接口设置">⚙️</button>
+            <button id="btn-chat-close" class="card-icon-btn" title="关闭">×</button>
+          </div>
+        </div>
+
+        <label class="chat-backend-row" for="chat-backend">
+          <span>对话后端</span>
+          <select id="chat-backend">
+            <option value="default">本地规则 · 离线</option>
+          </select>
+        </label>
+
+        <div id="chat-reply-box" class="chat-reply-box" aria-live="polite">
+          <span class="chat-speaker">大肥鱼</span>
+          <div class="chat-reply-content">
+            <span id="chat-reply-text">哼，有事就直说嘛，本鱼在桌角听着呢~</span>
+            <small id="chat-reply-note" class="hidden"></small>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-input-row">
+          <input
+            id="chat-input"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="说点什么（≤120字，回车发送）..."
+          />
+          <button id="btn-chat-send" type="submit" class="primary-mini-btn">发送</button>
+          <button id="btn-chat-cancel" type="button" class="ghost-mini-btn hidden">取消</button>
+        </form>
+
+        <div id="chat-settings-panel" hidden>
+          <input id="cfg-api-base" type="hidden">
+          <input id="cfg-api-key" type="hidden">
+          <input id="cfg-api-model" type="hidden">
+          <div id="chat-settings-msg" class="settings-msg hidden"></div>
+          <div class="settings-btn-row">
+            <button id="btn-save-api" type="button" class="primary-mini-btn">保存设置</button>
+            <button id="btn-clear-api" type="button" class="ghost-mini-btn">清空改用本地</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="life-card" class="floating-card hidden" aria-label="跟大肥鱼串门">
+        <div class="card-header">
+          <div class="card-title"><span class="card-dot"></span><span>跟大肥鱼串门</span></div>
+          <div class="card-actions">
+            <button id="life-chat" type="button" class="ghost-mini-btn">回唠嗑</button>
+            <button id="life-close" type="button" class="card-icon-btn" aria-label="关闭串门面板">×</button>
+          </div>
+        </div>
+        <nav class="life-tabs" aria-label="串门入口">
+          <button type="button" data-life-tab="room" aria-pressed="true">海盐小屋</button>
+          <button type="button" data-life-tab="memory" aria-pressed="false">我的小本子</button>
+        </nav>
+        <p id="life-feedback" role="status" class="life-feedback" hidden></p>
+        <div class="life-body" id="life-body">
+          <div data-life-page="room">
+            <div class="life-room-entry">
+              <strong>去小屋陪我待会儿？</strong>
+              <p>从这里进去，给我打一碗饭，或者看我跳段舞。桌角的小本子会记住咱俩做过什么。</p>
+              <button id="life-open-room" type="button" class="primary-mini-btn">打开本机小屋</button>
+            </div>
+          <div class="life-toolbar" hidden>
+              <span>本机留言</span>
+              <button id="life-refresh-room" type="button" class="ghost-mini-btn">查看本机</button>
+            </div>
+          <div id="life-room-posts" hidden></div>
+          </div>
+          <div data-life-page="memory" hidden>
+            <div id="life-interest" class="life-room-entry"></div>
+            <p class="life-muted">我从咱俩的唠嗑和小屋经历里挑几件记下来。你可以改，也可以让我忘掉。</p>
+            <div id="life-memories"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transient Status Pill (e.g. Ctrl+Alt+P Full Click-Through notification) -->
+      <div id="toast-pill" aria-hidden="true"></div>
+    </div>
+
+    <!-- Collapsible Live2D Debug Inspector Drawer (Hidden by default) -->
+    <aside id="inspector-drawer" class="hidden" aria-label="Live2D 骨骼与网格调试面板">
+      <div class="insp-header">
+        <div class="insp-title">
+          <span class="title-badge">Live2D</span>
+          <span>大肥鱼骨骼与网格调试</span>
+        </div>
+        <div class="insp-meta">
+          <span id="fps-badge">-- FPS</span>
+          <button id="btn-close-inspector" class="icon-btn" title="关闭面板">×</button>
+        </div>
+      </div>
+
+      <div class="insp-scroll">
+        <!-- View / Mesh Toggles -->
+        <section class="insp-section">
+          <div class="section-label">视图与网格验收</div>
+          <div class="btn-grid cols-2">
+            <button id="btn-show-mesh" class="toggle-btn">Show Mesh</button>
+            <button id="btn-layer-split" class="toggle-btn">Layer Split</button>
+          </div>
+          <div class="rig-meta-line" id="rig-meta-line">加载中...</div>
+        </section>
+
+        <!-- 8 Expression Presets -->
+        <section class="insp-section">
+          <div class="section-label">表情预设 (8)</div>
+          <div class="btn-grid cols-2" id="expr-buttons">
+            <button class="chip-btn active" data-expr="idle">安静陪伴</button>
+            <button class="chip-btn" data-expr="thinking">思考中</button>
+            <button class="chip-btn" data-expr="working">认真脸</button>
+            <button class="chip-btn" data-expr="waiting">歪头好奇</button>
+            <button class="chip-btn" data-expr="completed">开心眨眼</button>
+            <button class="chip-btn" data-expr="failed">委屈巴巴</button>
+            <button class="chip-btn" data-expr="pout">傲娇鼓腮</button>
+            <button class="chip-btn" data-expr="sleepy">闭眼打盹</button>
+          </div>
+        </section>
+
+        <!-- 5 Motion Triggers -->
+        <section class="insp-section">
+          <div class="section-label">动作触发 (5)</div>
+          <div class="btn-grid cols-3" id="motion-buttons">
+            <button class="chip-btn" data-motion="nod">点头</button>
+            <button class="chip-btn" data-motion="tilt">歪头</button>
+            <button class="chip-btn" data-motion="pat">摸头Q弹</button>
+            <button class="chip-btn" data-motion="breeze">海风吹发</button>
+            <button class="chip-btn" data-motion="tailwag">摇鲸尾</button>
+          </div>
+        </section>
+
+        <!-- v2 Quick Test Triggers -->
+        <section class="insp-section">
+          <div class="section-label">v2 互动与打盹快捷调试</div>
+          <div class="btn-grid cols-2">
+            <button id="btn-debug-sleep" class="toggle-btn">打盹 Zzz</button>
+            <button id="btn-debug-feed" class="chip-btn">投喂小鱼干</button>
+          </div>
+        </section>
+
+        <!-- Live Parameter Sliders -->
+        <section class="insp-section">
+          <div class="section-header-row">
+            <span class="section-label">实时骨骼与物理参数</span>
+            <button id="btn-reset-params" class="mini-link">重置</button>
+          </div>
+          <div class="slider-list" id="slider-list">
+            <div class="slider-row"><span>AngleX</span><input type="range" id="s-headX" min="-20" max="20" step="0.5" value="0" /><em id="v-headX">0.0</em></div>
+            <div class="slider-row"><span>AngleY</span><input type="range" id="s-headY" min="-15" max="15" step="0.5" value="0" /><em id="v-headY">0.0</em></div>
+            <div class="slider-row"><span>AngleZ</span><input type="range" id="s-headZ" min="-14" max="14" step="0.5" value="0" /><em id="v-headZ">0.0</em></div>
+            <div class="slider-row"><span>EyeL</span><input type="range" id="s-eyeL" min="0" max="1.08" step="0.02" value="1" /><em id="v-eyeL">1.00</em></div>
+            <div class="slider-row"><span>EyeR</span><input type="range" id="s-eyeR" min="0" max="1.08" step="0.02" value="1" /><em id="v-eyeR">1.00</em></div>
+            <div class="slider-row"><span>GazeX</span><input type="range" id="s-gazeX" min="-1" max="1" step="0.02" value="0" /><em id="v-gazeX">0.00</em></div>
+            <div class="slider-row"><span>GazeY</span><input type="range" id="s-gazeY" min="-1" max="1" step="0.02" value="0" /><em id="v-gazeY">0.00</em></div>
+            <div class="slider-row"><span>BrowForm</span><input type="range" id="s-browForm" min="-1" max="1" step="0.02" value="0" /><em id="v-browForm">0.00</em></div>
+            <div class="slider-row"><span>MouthOpen</span><input type="range" id="s-mouthOpen" min="0" max="1" step="0.02" value="0" /><em id="v-mouthOpen">0.00</em></div>
+            <div class="slider-row"><span>BodyX</span><input type="range" id="s-bodyX" min="-12" max="12" step="0.5" value="0" /><em id="v-bodyX">0.0</em></div>
+            <div class="slider-row"><span>BodyZ</span><input type="range" id="s-bodyZ" min="-10" max="10" step="0.5" value="0" /><em id="v-bodyZ">0.0</em></div>
+            <div class="slider-row"><span>Breath</span><input type="range" id="s-breath" min="0" max="1" step="0.02" value="0.5" /><em id="v-breath">0.50</em></div>
+            <div class="slider-row"><span>Physics</span><input type="range" id="s-physicsStrength" min="0" max="1.6" step="0.05" value="1" /><em id="v-physicsStrength">1.00</em></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Part Layers -->
+        <section class="insp-section">
+          <div class="section-label">分件图层 (<span id="parts-count">0</span>)</div>
+          <div id="layer-list" class="layer-list"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="rig.js"></script>
+</body>
+</html>

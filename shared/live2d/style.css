@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  touch-action: none;
+}
+
+#gl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  touch-action: none;
+}
+
+/* Transparent props must not keep running their infinite animations offscreen. */
+#prop-rice-bowl:not(.visible) *,
+#prop-sleep-zzz:not(.visible) *,
+#prop-sleep-zzz .zzz-glyph,
+#prop-shock-fx:not(.visible) *,
+#prop-gloom-fx:not(.visible) *,
+.render-suspended * {
+  animation-play-state: paused !important;
+}
+
+/* Colored-pencil steaming white rice bowl overlay — anchored at chest / cradled hands height */
+#prop-rice-bowl {
+  position: fixed;
+  left: 50%;
+  top: 55.5%;
+  width: clamp(92px, 37%, 160px);
+  aspect-ratio: 140 / 112;
+  transform: translate(-50%, -14%) scale(0.86);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+#prop-rice-bowl.visible {
+  opacity: 1;
+  transform: translate(-50%, -16%) scale(1);
+}
+
+#rice-bowl-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#prop-rice-bowl .steam-wisp {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: riceSteamFloat 2.4s ease-in-out infinite;
+}
+
+#prop-rice-bowl .s1 { animation-delay: 0s; }
+#prop-rice-bowl .s2 { animation-delay: 0.55s; }
+#prop-rice-bowl .s3 { animation-delay: 1.1s; }
+
+@keyframes riceSteamFloat {
+  0% {
+    transform: translateY(3px) scale(0.92);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.04);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translateY(-9px) scale(0.96);
+    opacity: 0.22;
+  }
+}
+
+/* Cute floating sleep Zzz indicator — anchored upper-right of head */
+#prop-sleep-zzz {
+  position: fixed;
+  top: 16%;
+  left: 64%;
+  width: clamp(54px, 20%, 96px);
+  aspect-ratio: 88 / 76;
+  transform: translate(-18%, -12%) scale(0.86);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+  transition: opacity 0.26s ease, transform 0.28s ease;
+  will-change: opacity, transform;
+}
+
+#prop-sleep-zzz.visible {
+  opacity: 1;
+  transform: translate(-18%, -18%) scale(1);
+}
+
+#sleep-zzz-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 5px rgba(74, 134, 214, 0.28));
+}
+
+#prop-sleep-zzz .zzz-glyph {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sleepZzzFloat 2.6s ease-in-out infinite;
+}
+
+#prop-sleep-zzz .z1 { animation-delay: 0s; }
+#prop-sleep-zzz .z2 { animation-delay: 0.45s; }
+#prop-sleep-zzz .z3 { animation-delay: 0.9s; }
+
+@keyframes sleepZzzFloat {
+  0% {
+    transform: translate(0px, 4px) scale(0.90);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate(2px, -5px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(5px, -11px) scale(0.96);
+    opacity: 0.26;
+  }
+}
+
+/* Colored-pencil shock "? ?" + sweat drop overlay — anchored upper-right above head (never covers eyes or corners) */
+#prop-shock-fx {
+  position: fixed;
+  top: 5%;
+  left: 59%;
+  width: clamp(78px, 31%, 130px);
+  aspect-ratio: 124 / 94;
+  transform: translate(-8%, 4%) scale(0.76);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 1.32, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+#prop-shock-fx.visible {
+  opacity: 1;
+  transform: translate(-8%, 0%) scale(1);
+}
+
+#shock-fx-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 5px rgba(48, 72, 118, 0.30));
+}
+
+#prop-shock-fx .shock-q {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: shockQuestionBounce 0.56s ease-in-out infinite alternate;
+}
+
+#prop-shock-fx .q1 { animation-delay: 0s; }
+#prop-shock-fx .q2 { animation-delay: 0.14s; }
+
+#prop-shock-fx .shock-sweat {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: shockSweatPop 0.72s ease-in-out infinite;
+}
+
+@keyframes shockQuestionBounce {
+  0% {
+    transform: translateY(2px) scale(0.95);
+  }
+  100% {
+    transform: translateY(-5px) scale(1.07);
+  }
+}
+
+@keyframes shockSweatPop {
+  0% {
+    transform: translateY(-2px) scale(0.94);
+    opacity: 0.88;
+  }
+  60% {
+    transform: translateY(3px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1px) scale(0.96);
+    opacity: 0.90;
+  }
+}
+
+/* Colored-pencil existential purple-blue gloom lines "|||" + sweat drop — anchored upper-right temple (never covers eyes or corners) */
+#prop-gloom-fx {
+  position: fixed;
+  top: 12.5%;
+  left: 63.5%;
+  width: clamp(66px, 26%, 108px);
+  aspect-ratio: 116 / 96;
+  transform: translate(-6%, -6%) scale(0.84);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.26s ease, transform 0.28s ease;
+  will-change: opacity, transform;
+}
+
+#prop-gloom-fx.visible {
+  opacity: 1;
+  transform: translate(-6%, 0%) scale(1);
+}
+
+#gloom-fx-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(56, 48, 120, 0.30));
+}
+
+#prop-gloom-fx .gloom-lines {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: gloomLinesDroop 2.2s ease-in-out infinite;
+}
+
+#prop-gloom-fx .gloom-sweat {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: gloomSweatSlide 2.0s ease-in-out infinite;
+}
+
+@keyframes gloomLinesDroop {
+  0% {
+    transform: translateY(-2px) scaleY(0.96);
+    opacity: 0.84;
+  }
+  50% {
+    transform: translateY(4px) scaleY(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-2px) scaleY(0.96);
+    opacity: 0.84;
+  }
+}
+
+@keyframes gloomSweatSlide {
+  0% {
+    transform: translateY(-3px) scale(0.94);
+    opacity: 0.78;
+  }
+  65% {
+    transform: translateY(6px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px) scale(0.96);
+    opacity: 0.58;
+  }
+}
+
+/* Instant deterministic mode for phase-locked captures (no transition lag, crisp visible wisps/Zzz/FX) */
+body.snap-props #prop-rice-bowl,
+body.snap-props #prop-sleep-zzz,
+body.snap-props #prop-shock-fx,
+body.snap-props #prop-gloom-fx {
+  transition: none !important;
+}
+
+body.snap-props #prop-rice-bowl .steam-wisp,
+body.snap-props #prop-sleep-zzz .zzz-glyph,
+body.snap-props #prop-shock-fx .shock-q,
+body.snap-props #prop-shock-fx .shock-sweat,
+body.snap-props #prop-gloom-fx .gloom-lines,
+body.snap-props #prop-gloom-fx .gloom-sweat {
+  animation: none !important;
+  opacity: 0.96 !important;
+  transform: none !important;
+}
+
+#smoke-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 28, 48, 0.82);
+  color: #e6f4ff;
+  font-family: system-ui, -apple-system, "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+  border: 1px solid rgba(114, 188, 255, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 10;
+  display: none;
+}
+
+#smoke-hud.visible {
+  display: block;
+}
