@@ -2,6 +2,14 @@
 
 大肥鱼是一只住在屏幕里的小鲸鱼。她可以趴在桌边陪你、在手机里翻小本本，也可以带你逛逛她的海盐小屋。
 
+<p align="center">
+  <img src="docs/architecture.svg" width="672" alt="大肥鱼架构图。Windows 桌宠直接读取共享的 2D 内核和部件，Android 希希将它们打包进 APK。桌宠能直接打开本地 3D 小屋并接收互动事件，浏览器通过本机 Node.js 服务访问小屋。">
+</p>
+
+桌宠和希希共用角色代码与美术，无需登录，各自保存聊天和记忆。桌宠可以直接打开小屋的本地页面，接收盛饭和跳舞事件。
+
+[快速开始](#从干净目录开始) · [Windows 桌宠](#windows-桌宠) · [Android 希希](#android-希希) · [3D 小屋](#海盐小屋) · [扩展](#其他玩法和开发样例)
+
 <table>
 <tr>
 <td width="29%" align="center"><img src="docs/desktop.png" alt="Windows 透明窗口里的手绘桌宠"></td>
