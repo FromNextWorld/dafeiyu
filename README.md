@@ -14,6 +14,8 @@
 
 仓库带了三套应用源码、[原画](art/original.png)、[四视图](art/reference.png)、2D 部件、3D 模型和贴图。上面的对话用本机规则就能完成，无需账号或模型密钥。手机上的[希希](#android-希希)有自己的小本本，要另外构建和签名。
 
+日常运行中，希希住在独立安卓手机上（悬浮桌宠无障碍点按与刷视频、小本本夜间复盘、USB 连接电脑导演玩《三碗白饭》、运营自媒体并尝试自制小游戏），访客可在 3D 海盐小屋留言互动和下五子棋。为保证克隆即用的安全性，本仓库默认清单只开启离线界面与本机回环服务；安卓无障碍、USB 有线会话、电脑导演与小屋互动源码均保留在仓库中供查阅。
+
 [开始体验](#从干净目录开始) · [看总图](#全局架构) · [跟读代码](docs/architecture.md) · [Windows](#windows-桌宠) · [3D 小屋](#海盐小屋) · [Android](#android-希希) · [DSH Go](#dsh-go) · [扩展](#其他玩法和开发样例) · [许可](#许可与参与)
 
 ## 从干净目录开始
@@ -44,6 +46,24 @@ python -m http.server 42604 --bind 127.0.0.1 --directory shared/live2d
 ```
 
 ## 全局架构
+
+### 希希运行与协作架构（日常部署 vs 开源默认边界）
+
+<p align="center">
+  <img src="docs/xixi-runtime.svg" width="880" alt="希希的手机、电脑协作与海盐小屋运行架构。实线为已验证链路，虚线为待验证链路。">
+</p>
+
+| 模块 | 已验证能力 | 开源仓库边界与安全开关 | 核心源码 |
+| --- | --- | --- | --- |
+| **Android 希希 · 悬浮桌宠与小本本** | 独立手机内以悬浮桌宠结合无障碍感知找图标/刷视频、本地作息触发、“希希小本本”夜间复盘，独立于 DSH Go 运行 | 默认[公开清单](android/app/AndroidManifest.xml)仅启用三个离线页面，无障碍与后台服务源码保留于仓库，不自动申请敏感权限 | [无障碍配置](android/app/res/xml/pet_accessibility.xml) · [PetService](android/app/src/PetService.java) · [LauncherTargets](android/app/src/LauncherTargets.java) · [BiliPlayer](android/app/src/BiliPlayer.java) · [Notebook](android/app/src/Notebook.java) |
+| **《三碗白饭》· USB 有线协作与电脑导演** | 实测通过 USB 将手机局面传给电脑导演，由电脑 DSH 调用 DeepSeek 选碗、写台词并用 CosyVoice 合成语音传回手机 | 仅通过本机受限有线通道通信，需本机自行启动导演与语音依赖；不向仓库提交密钥或真机会话 | [OneCable](android/app/src/OneCable.java) · [UsbSession](android/app/src/UsbSession.java) · [RiceLayer](android/app/src/RiceLayer.java) · [电脑导演目录](extensions/dinner) |
+| **3D 海盐小屋 · 留言墙与电视街机** | Three.js / WebGL 2 渲染小屋，支持访客留言墙、鱼邮筒投信、状态窗及电视机双人五子棋/空气曲棍球 | 开源版默认仅监听 `127.0.0.1`，留言与计数写入 `cottage/.local/`；站方公开留言回复不自动同步自媒体后台 | [小屋主逻辑](cottage/js/main.js) · [明信片与墙面](cottage/js/postcard_wall.js) · [电视街机](cottage/js/tv_arcade.js) |
+| **DSH Go 手机推理与小屋收发信（待联调）** | 独立示例 App 与本机 DSH Go 插件的回环固定问答已通，手机状态样例单独测试轮次/撤销 | 手机主应用直调云端推理、以及手机与海盐小屋双向收发信（含站端邮箱校验逻辑）仍在联调中 | [手机状态样例](extensions/phone-mind) · [DSH Go 样例](extensions/dsh-go) · [邮筒逻辑](extensions/dinner/mailbox13.py) |
+| **自制 2D 渲染内核与 Windows 桌宠** | 自制 27 部件动画与口型/眼动内核（无需 Cubism）；Windows 桌宠内置小屋窗体并双向同步盛饭/跳舞回忆 | 默认用本地规则作答，不依赖账号或模型密钥；共享 2D 部件由桌宠与安卓端共用 | [shared/live2d](shared/live2d) · [Windows 桌宠](windows) |
+
+> 希希日常运行的自媒体公开账号以及她独立生成的网页小游戏不随本离线代码仓打包发布。
+
+### 本仓库本地应用与目标私聊拆解
 
 <p align="center">
   <img src="docs/overview.svg" width="624" alt="大肥鱼全局架构。Windows 桌宠读取共享 2D 文件，打开 3D 海盐小屋并接收动作。Android 希希把 2D 文件打进 APK，在手机分别保存小本本和私聊笔记。两个独立样例分别演示 DSH Go 插件固定问答和手机状态变化。尚未接通的私聊目标中，电脑只收发，手机希希持有会话和记忆，授权后经同机 DSH Go 插件和引擎请求 DeepSeek 在线推理，终答回到希希。">
