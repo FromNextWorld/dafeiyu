@@ -1,0 +1,19 @@
+{
+  "name": "empress-bridge",
+  "version": "1.1.0-candidate",
+  "license": "MIT",
+  "private": true,
+  "description": "In-memory 512x288 baseline JPEG + Windows WinRT zh-Hans-CN OCR + Screen440 AES-128-GCM dual-branch reply verifier bridge for The Queen's Game: Empress (Steam 4148240).",
+  "main": "src/bridge.js",
+  "scripts": {
+    "once": "node src/bridge.js --once --dry-run",
+    "watch": "node src/bridge.js --watch --dry-run",
+    "mock-once": "node src/bridge.js --once --mock-brain --dry-run",
+    "self-test": "node scripts/self-test.js",
+    "standalone-test": "node scripts/standalone-verifier-selftest.js",
+    "cross-verify": "node scripts/cross-verify-vectors.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
