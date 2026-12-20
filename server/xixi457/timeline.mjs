@@ -76,5 +76,5 @@ export function timeline(reply = createResponder()) {
     tail = work.catch(() => {});
     return work;
   }
-  return { issue, revoke, read, subscribe, submit };
+  return { issue, revoke, read, subscribe, submit, authorize(key) { requireDevice(key); } };
 }

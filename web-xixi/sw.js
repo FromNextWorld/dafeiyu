@@ -1,4 +1,4 @@
-const version = 'xixi-shell-v2';
+const version = 'xixi-shell-v3';
 const paths = ['','index.html','style.css','app.js','manifest.webmanifest','icon.svg']
   .map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', e => e.waitUntil(caches.open(version).then(c => c.addAll(paths))));

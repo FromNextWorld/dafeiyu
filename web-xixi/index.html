@@ -14,6 +14,14 @@
     <div class="welcome"><h2>两扇窗，共用一段对话</h2>
       <p>在第二个窗口加入，看看海星游到了哪一句。关掉服务后，本轮记录会清空。</p></div>
   </section>
+  <details id="studio" hidden>
+    <summary>创作练习 · 合成示例</summary>
+    <div id="tools">
+      <button data-tool="image">图片</button><button data-tool="meme">表情</button>
+      <button data-tool="video">短片</button><button data-tool="game">游戏</button>
+    </div>
+    <output id="result" aria-live="polite"></output>
+  </details>
   <form><label for="line">虚构台词</label>
     <div><input id="line" disabled placeholder="小鱼找到了什么？" maxlength="500" autocomplete="off" required>
     <button id="send" disabled>发送</button></div></form>

@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #dfedfa; color: #173a66; font: 16px/1.55 system-ui, sans-serif; }
 main { background: #f3f9fe; margin: auto; height: 100vh; height: 100dvh; max-width: 46rem;
-  display: grid; grid-template-rows: auto 1fr auto; }
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; }
 header, form { padding: 1rem; background: white; }
 header, form div { display: flex; align-items: center; gap: .8rem; }
 header div, input { flex: 1; min-width: 0; }
@@ -19,3 +19,9 @@ article.user { background: #d0f2eb; margin-left: auto; border-radius: 1rem .3rem
 article.system { background: #fff1cd; }
 label { margin-bottom: .35rem; }
 form { padding-bottom: max(1rem,env(safe-area-inset-bottom)); }
+details { padding: .6rem 1rem; max-height: 55vh; overflow: auto; }
+summary { cursor: pointer; font-weight: 650; }
+#tools { display: flex; gap: .4rem; margin: .5rem 0; flex-wrap: wrap; }
+#tools button { padding: .3rem .7rem; font-size: .9rem; }
+output img { display: block; max-width: 100%; }
+output iframe { border: 0; width: 100%; height: 320px; }

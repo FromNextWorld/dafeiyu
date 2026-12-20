@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捡星星</title>
+<style>
+body { margin: 0; color: #fff; background: #122953; font: 16px system-ui; text-align: center; }
+p { margin: .5rem; }
+canvas { display: block; width: min(100%, 480px); margin: auto; cursor: pointer; touch-action: none; }
+canvas:focus-visible { outline: 2px solid #8cfff3; outline-offset: -3px; }
+</style>
+</head>
+<body>
+<p id="score" aria-live="polite">点亮五颗星 · 点击星星或按空格</p>
+<canvas width="480" height="260" tabindex="0" aria-label="捡星星，按空格收集，完成后按空格重玩"></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const g = canvas.getContext('2d');
+const score = document.getElementById('score');
+const positions = [[240,110],[110,154],[188,52],[382,120],[312,174]];
+let count = 0;
+function draw() {
+  g.fillStyle = '#122953';
+  g.fillRect(0,0,480,260);
+  g.fillStyle = '#386997';
+  for (let n = 0; n < 42; n++) g.fillRect((n*137)%477, (n*53)%245, 3, 3);
+  g.fillStyle = '#58c7c0';
+  g.beginPath();
+  g.moveTo(0,230);
+  g.bezierCurveTo(134,180,283,270,480,215);
+  g.lineTo(480,260);
+  g.lineTo(0,260);
+  g.fill();
+  const [x,y] = positions[count] || [240,110];
+  g.fillStyle = count === 5 ? '#98ffed' : '#ffdb7d';
+  g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI * i / 5 - Math.PI / 2;
+    const radius = i % 2 ? 15 : 34;
+    g.lineTo(x+Math.cos(a)*radius,y+Math.sin(a)*radius);
+  }
+  g.fill();
+}
+function collect() {
+  count = (count + 1) % 6;
+  score.textContent = count === 5 ? '五颗星齐了！再点一下重玩' : '点亮星星 · ' + count + ' / 5';
+  draw();
+}
+canvas.addEventListener('pointerdown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const [x,y] = positions[count] || [240,110];
+  if (Math.hypot((e.clientX-rect.left)*480/rect.width-x,(e.clientY-rect.top)*260/rect.height-y) < 38) collect();
+});
+canvas.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !e.repeat) { e.preventDefault(); collect(); }
+});
+draw();
+</script>
+</body>
+</html>

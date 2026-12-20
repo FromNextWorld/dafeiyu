@@ -2,6 +2,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { config, disabled } from './config.mjs';
+import { creativeQueue, localPuller } from './creative.mjs';
+import { template, sandboxPolicy } from '../../creative/h5-game-kit.mjs';
 import { timeline, Fault } from './timeline.mjs';
 
 const files = new Map([
@@ -28,11 +30,13 @@ async function json(req) {
 
 // Create a dormant server. Only the explicit CLI below can start the demo.
 export function createXixiService(store = timeline()) {
+  const creative = creativeQueue();
+  const wake = localPuller(creative);
   return createServer(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
     const send = (status, value) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(value));
@@ -50,6 +54,11 @@ export function createXixiService(store = timeline()) {
         res.writeHead(302, { Location: '/xixi/' }).end();
         return;
       }
+      if (verb === 'GET' && pathname === '/xixi/game.html') {
+        res.setHeader('Content-Security-Policy', sandboxPolicy);
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(template);
+        return;
+      }
       if (verb === 'GET' && pathname.startsWith('/xixi/')) {
         const name = pathname.slice(6) || 'index.html';
         if (!files.has(name)) throw new Fault(404);
@@ -65,7 +74,26 @@ export function createXixiService(store = timeline()) {
       const key = /^Bearer ([a-f0-9-]{36})$/.exec(req.headers.authorization || '')?.[1];
       if (verb === 'POST' && pathname === prefix + '/devices/revoke') {
         store.revoke(key);
+        creative.drop(key);
         return send(200, { closed: true });
+      }
+      if (pathname.startsWith(prefix + '/creative/')) {
+        store.authorize(key);
+        if (verb === 'POST' && pathname === prefix + '/creative/jobs') {
+          const input = await json(req);
+          store.authorize(key);
+          const item = creative.submit(key, input);
+          send(202, item);
+          wake();
+          return;
+        }
+        const match = /^\/creative\/jobs\/([0-9a-f-]+)(\/artifact)?$/.exec(pathname.slice(prefix.length));
+        if (verb !== 'GET' || !match) throw new Fault(404);
+        if (!match[2]) return send(200, creative.status(key, match[1]));
+        const artifact = creative.artifact(key, match[1]);
+        if (artifact.type === 'text/html') res.setHeader('Content-Security-Policy', sandboxPolicy);
+        res.writeHead(200, { 'Content-Type': artifact.type }).end(artifact.bytes);
+        return;
       }
       const cursor = Number(searchParams.get('afterSeq') ?? 0);
       if (verb === 'GET' && pathname === route + '/messages') return send(200, store.read(key, cursor));

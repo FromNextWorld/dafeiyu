@@ -28,6 +28,8 @@ function reset() {
   clearTimeout(reconnect);
   stream?.abort();
   grant = pending = null;
+  clearPreview();
+  el('studio').hidden = true;
   cursor = attempt = 0;
   el('join').textContent = '加入';
   el('line').value = '';
@@ -91,6 +93,7 @@ el('join').onclick = async () => {
     } else {
       ({ grant } = await (await request('/session', { demo: true })).json());
       el('join').textContent = '离开';
+      el('studio').hidden = false;
       el('lines').replaceChildren();
       el('line').disabled = el('send').disabled = false;
       listen();
@@ -117,4 +120,58 @@ document.querySelector('form').onsubmit = async e => {
   } finally {
     if (session === grant) el('line').disabled = el('send').disabled = false;
   }
+};
+
+let previewUrl, current = 0;
+function clearPreview() {
+  current++;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  el('result').replaceChildren();
+}
+
+el('tools').onclick = async event => {
+  const tool = event.target.dataset.tool;
+  if (!grant || !tool) return;
+  clearPreview();
+  const serial = current;
+  const result = el('result');
+  result.textContent = '已排队…';
+  try {
+    const job = await (await request('/creative/jobs', {
+      requestId: crypto.randomUUID(), tool, brief: 'Blue ball', caption: tool === 'meme' ? 'Hello' : ''
+    })).json();
+    const path = '/creative/jobs/' + job.id;
+    for (let n = 0; n < 40; n++) {
+      await new Promise(resolve => setTimeout(resolve, 400));
+      if (serial !== current) return;
+      const state = await (await request(path)).json();
+      if (serial !== current) return;
+      if (state.status === 'failed') throw Error();
+      if (state.status !== 'completed') continue;
+      if (tool === 'game') {
+        const game = document.createElement('iframe');
+        game.title = '捡星星';
+        game.setAttribute('sandbox', 'allow-scripts');
+        game.src = './game.html';
+        result.replaceChildren(game);
+      } else {
+        const bytes = await (await request(path + '/artifact')).blob();
+        if (serial !== current) return;
+        previewUrl = URL.createObjectURL(bytes);
+        const item = document.createElement(tool === 'video' ? 'a' : 'img');
+        if (tool === 'video') {
+          item.href = previewUrl;
+          item.download = 'ball.y4m';
+          item.textContent = '保存两秒无声演示短片（Y4M）';
+        } else {
+          item.alt = '合成示例';
+          item.src = previewUrl;
+        }
+        result.replaceChildren(item);
+      }
+      return;
+    }
+  } catch {}
+  if (serial === current) result.textContent = '创作未完成，请检查本机依赖或队列状态。';
 };
