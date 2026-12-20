@@ -9,7 +9,8 @@
     "stream": "electron --mute-audio BlueFish/main.cjs",
     "start": "electron .",
     "test": "node --test tests/*.cjs",
-    "check:renderer": "electron . --check-renderer"
+    "check:renderer": "electron . --check-renderer",
+    "blue": "electron --mute-audio src/blue-window.cjs"
   },
   "devDependencies": {
     "electron": "43.4.1"

@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+def origin = System.getenv('XIXI_CLOUD_ORIGIN') ?: 'https://example.invalid'
+if (origin != 'https://example.invalid' && !(origin ==~ /http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}/)) {
+    throw new GradleException('Expected a local demo origin')
+}
+
+android {
+    namespace 'org.fromnextworld.bluewindow'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.fromnextworld.bluewindow'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '0.2.0'
+        buildConfigField 'String', 'ORIGIN', '"' + origin + '"'
+    }
+    buildFeatures { buildConfig true }
+}

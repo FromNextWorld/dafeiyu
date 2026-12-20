@@ -1,0 +1,6 @@
+{
+  "name": "希希的小窗 · 本机演示", "short_name": "蓝窗", "lang": "zh-CN",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#f3f9fe", "theme_color": "#19578c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

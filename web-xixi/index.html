@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19578c">
+<title>希希 · 蓝窗</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><img src="icon.svg" width="46" height="46" alt="">
+    <div><h1>希希的小窗</h1><span id="status" role="status">本机演示 · 仅用虚构台词</span></div>
+    <button id="join">加入</button></header>
+  <section id="lines" role="log" aria-label="按顺序显示的对话">
+    <div class="welcome"><h2>两扇窗，共用一段对话</h2>
+      <p>在第二个窗口加入，看看海星游到了哪一句。关掉服务后，本轮记录会清空。</p></div>
+  </section>
+  <form><label for="line">虚构台词</label>
+    <div><input id="line" disabled placeholder="小鱼找到了什么？" maxlength="500" autocomplete="off" required>
+    <button id="send" disabled>发送</button></div></form>
+</main>
+<script type="module" src="app.js"></script>
+</html>
