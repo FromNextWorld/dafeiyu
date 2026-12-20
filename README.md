@@ -18,6 +18,8 @@
 
 [开始体验](#从干净目录开始) · [看总图](#全局架构) · [跟读代码](docs/architecture.md) · [Windows](#windows-桌宠) · [3D 小屋](#海盐小屋) · [Android](#android-希希) · [DSH Go](#dsh-go) · [扩展](#其他玩法和开发样例) · [许可](#许可与参与)
 
+[v0.2.0 升级与离线测试](CHANGELOG.md) · [游戏桥](extensions/empress-bridge) · [静音实况](windows/BlueFish) · [蓝窗](server/xixi457) · [创作](creative) · [评论审核](comments)
+
 ## 从干净目录开始
 
 准备 Git。要体验开头那碗饭，在 Windows 上安装带 npm 的 Node.js 22.12 或更高的受支持版本，确认显卡支持 WebGL2。打开 PowerShell，复制下面这一段。
@@ -157,6 +159,10 @@ python -B extensions/test.py
 ### 创作练习
 
 加入蓝窗后，展开「创作练习」，选择图片、表情、短片或游戏。[创作桥](creative/README.md)按需拉取任务，默认在本机生成简单几何示例。配字需准备 Python 与 Pillow。游戏放在受限制的独立框架中。
+
+### 逐条审核评论
+
+[评论练习](comments/README.md)提供四个虚构样本。可编辑、拒绝、逐条批准并点选模拟发送。网页入口只能演练，回执不会来自真实平台。运行 `node --test comments/test.mjs` 检查审批与防重复。
 
 ### 玩法入口
 
