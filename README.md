@@ -159,6 +159,17 @@ python -B extensions/test.py
 
 上面的扩展测试也会运行[手机状态样例](extensions/phone-mind)和[三碗白饭](extensions/dinner)。手机状态样例独立于希希主应用和 DSH Go 示例 App，保留了恢复逻辑。测试用替代的同步接口检查轮次、撤销和昼夜判断。
 
+### Windows 游戏桥与 Screen440
+
+[Empress Bridge](extensions/empress-bridge) 把游戏画面识别、答复校验和桌宠气泡串在一起。正式答复的 `text` 解码后最多 **512 个 UTF-8 字节**，包含三行前缀与两个换行。超限整条拒绝。[架构说明](docs/architecture.md#screen440)列出了执行前的检查。
+
+从仓库根目录运行下面两项自测。它们只用 Node.js 内置模块、合成样本和本机回环，不读取游戏窗口，也不会点击。`once` 和 `watch` 即使带 `--dry-run` 仍可能采集窗口。
+
+```powershell
+node extensions/empress-bridge/scripts/standalone-verifier-selftest.js
+node extensions/empress-bridge/scripts/self-test.js
+```
+
 ## 许可与参与
 
 [自有代码采用 MIT](LICENSE)。[原创素材采用 CC BY 4.0](ASSETS.md)，署名 FromNextWorld，角色模型另保留 Meshy 署名。使用前请查看[依赖与上游条款](THIRD_PARTY.md)。贡献代码或报告问题前，请阅读[贡献指南](CONTRIBUTING.md)和[安全指引](SECURITY.md)。

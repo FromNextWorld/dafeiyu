@@ -95,6 +95,14 @@
 - **已经提交。** 插件标记本轮取消并调用 `agent.cancel()`。即使回答稍后才到，已有停止标记的请求也按取消处理。示例收到回执后显示「已取消」。
 - **切到后台或断开。** `Main.onStop()` 暂停动作，把未完成请求标记为停止。「结束」会让 `end()` 停止轮询、取消当前工作并释放测试会话。连接已断时可能收不到取消回执，重新连接会重置待处理项。
 
+## Screen440
+
+[游戏桥](../extensions/empress-bridge/README.md)用 [BrainClient](../extensions/empress-bridge/src/brain-client.js) 发出画面问题。[答复校验器](../extensions/empress-bridge/src/screen440-reply-verifier.js)对正式答复中已解码的 `text` 计量。`吐槽：`、`选择：`、`首评：` 和两个 LF 都算入 1 至 512 个 UTF-8 字节。JSON 转义在解码前可能更长。恰好 512 字节还要满足行格式、码点数和选项限制，513 字节会触发 `TEXT_UTF8_BYTE_LIMIT`，不会截短重试。
+
+结构合格或演练答复都不能授权点击或正式记录。[桥接入口](../extensions/empress-bridge/src/bridge.js)还要检查认证回执、当前轮批准、时限、画面与选项是否仍匹配，并防止同一回执重复执行。选择「观望」不会点击。
+
+在仓库根目录运行 `node extensions/empress-bridge/scripts/standalone-verifier-selftest.js` 检查校验器，再运行 `node extensions/empress-bridge/scripts/self-test.js` 检查含本机回环的桥接流程。两者都包含 512 和 513 字节的合成边界样本。跨实现对照需要另备样本。
+
 ## 目标私聊
 
 <p align="center">
@@ -125,6 +133,7 @@
 | 桌宠托盘、动作与记忆 | [菜单和进程通信](../windows/src/main.js)、[记录和回忆](../windows/src/companion-life.js) | `npm.cmd --prefix windows test`，再从桌宠打开小屋。 |
 | 小屋灯光、按键、模型 | [场景](../cottage/js/main.js)、[互动](../cottage/js/sticker_hub.js)、[依赖准备](../cottage/prepare.mjs) | [独立启动](../README.md#海盐小屋)看画面，回传需要走桌宠入口。 |
 | 手机人物卡与复盘 | [页面](../android/app/assets/rice320/home.js)、[存取](../android/app/src/BookStore.java)、[计算](../android/app/src/Notebook.java) | 用待揭晓、补结果和更正依次核对人物卡。`python android/test.py` 覆盖核心逻辑的一部分，界面另测。 |
+| 游戏画面与答复 | [游戏桥](../extensions/empress-bridge)与 [Screen440](#screen440) | 先做独立校验，再做回环自测。 |
 | 示例联动与手机状态 | [插件](../extensions/dsh-go/plugin/lib/index.js)、[手机状态](../extensions/phone-mind/src/PhoneMind.java)、[测试入口](../extensions/test.py) | `python -B extensions/test.py`。手机状态用替代同步接口，[测试](../extensions/phone-mind/test/TestMind.java)检查撤销、轮次和昼夜判断。 |
 
 `shared/live2d` 是项目自制的分层动画，无需 Cubism。[Windows 绘制入口](../windows/src/renderer/rig.js)运行时直接读共享文件。Android 构建时把它们复制进 APK，由 [`Live2DRenderer`](../android/app/src/Live2DRenderer.java) 在本机 WebView 加载[角色页面](../android/app/assets/master124/entry.html)。[夜游](../extensions/night/build.py)也把内核与部件打包进单页。小屋独立使用 Three.js 和 GLB，[鱼缸](../extensions/aquarium/server.mjs)与[岛屿](../extensions/island/server.mjs)通过[静态资源映射](../cottage/static.mjs)复用它的构建产物。
