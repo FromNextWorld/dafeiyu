@@ -6,6 +6,7 @@
   "version": "1.0.0",
   "main": "src/main.js",
   "scripts": {
+    "stream": "electron --mute-audio BlueFish/main.cjs",
     "start": "electron .",
     "test": "node --test tests/*.cjs",
     "check:renderer": "electron . --check-renderer"

@@ -79,6 +79,8 @@ python -m http.server 42604 --bind 127.0.0.1 --directory shared/live2d
 
 ## Windows 桌宠
 
+[静音实况窗口](windows/BlueFish/README.md)复用共享角色，支持六种漫画气泡、重点标色和转头时的双眼平衡。它从专用命令启动，和普通桌宠分开。可以先用虚构台词测试。
+
 只养桌宠可以跳过小屋构建。已经跑过快速开始的读者，下次只需最后一行。
 
 ```powershell

@@ -987,6 +987,14 @@ const KNOWN_LAYER_IDS = new Set([
   'front_hair', 'side_hair_left', 'side_hair_right', 'ahoge',
 ]);
 
+// The stream view uses one rigid facial plane and a shared radial limit.
+export function socketGaze(x, y, width, height, bias = 0) {
+  const r = Math.hypot(x, y);
+  const gain = r < 0.78 ? 1 : (0.78 + 0.22 * Math.tanh((r - 0.78) / 0.22)) / r;
+  const align = 0.8 * smoothstep(0, 0.8, Math.abs(x * gain));
+  return [x * gain * width * 1.5 * 0.109 + bias * align, y * gain * height * 0.081];
+}
+
 export class Live2DRigKernel {
   constructor({ engine, manifest, loadedLayers, aliasMap }) {
     this.engine = engine;
@@ -1061,8 +1069,15 @@ export class Live2DRigKernel {
     function transformHead(x, y, zDepth = 0) {
       let lx = x - neckPivot[0];
       let ly = y - neckPivot[1];
-      lx += sinX * (0.064 * zDepth);
-      ly += sinY * (0.048 * zDepth) + breathShift * 0.35;
+      if (pose.eyeBalance) {
+        const plane = zDepth < 0 ? 0.034 * zDepth : zDepth === 0.12 ? 0.069 :
+          zDepth >= 0.18 && zDepth <= 0.23 ? 0.104 : 0.059 + 0.046 * zDepth;
+        lx += sinX * plane;
+        ly += sinY * plane * 0.69 + breathShift * 0.35;
+      } else {
+        lx += sinX * (0.064 * zDepth);
+        ly += sinY * (0.048 * zDepth) + breathShift * 0.35;
+      }
       const c = Math.cos(az), s = Math.sin(az);
       return [
         liveNeckX + lx * c - ly * s,
@@ -1072,6 +1087,7 @@ export class Live2DRigKernel {
 
     // 2.5D cylindrical face surface warp (ZERO diagonal eye shear)
     function faceSurfaceOffset(bx, by) {
+      if (pose.eyeBalance) return [bx, by];
       const nu = clamp((bx - headCenter[0]) / (faceW * 0.52), -1.2, 1.2);
       const nv = clamp((by - headCenter[1]) / (faceH * 0.52), -1.2, 1.2);
       const cosU = Math.cos(clamp(nu, -1, 1) * Math.PI * 0.5);
@@ -1329,7 +1345,7 @@ export class Live2DRigKernel {
     // 7. Eyes — Blink-fixed bbox-driven eyelid closure + Hardware Stencil sclera clipping (zero slits, zero cheek brackets)
     function deformEyeGroup(side, center, openAmt) {
       const sideSign = side === 'L' ? -1 : 1;
-      const eyeScaleX = 1.0 - clamp(sideSign * sinX, -0.45, 0.45) * 0.14;
+      const eyeScaleX = pose.eyeBalance ? 1 : 1.0 - clamp(sideSign * sinX, -0.45, 0.45) * 0.14;
       const prefix = side === 'L' ? 'eye_left' : 'eye_right';
 
       const sclera = getLayer(`${prefix}_sclera`);
@@ -1385,9 +1401,13 @@ export class Live2DRigKernel {
         });
       }
 
+      const bias = iris ? 0.75 * (scX0 + scX1 - iris.bbox[0] - iris.bbox[2]) : 0;
+      const [offsetX, offsetY] = pose.eyeBalance
+        ? socketGaze(pose.gazeX || 0, pose.gazeY || 0, scW, eyeH, bias)
+        : [(pose.gazeX || 0) * 0.0102, (pose.gazeY || 0) * 0.0070];
       if (iris) {
-        const gx = (pose.gazeX || 0) * 0.0102;
-        const gy = (pose.gazeY || 0) * 0.0070;
+        const gx = offsetX;
+        const gy = offsetY;
         const pScale = pose.pupilScale || 1.0;
         iris.deform((bx, by, lu, lv, cx, cy, out) => {
           const ex = center[0] + (bx - center[0]) * eyeScaleX * pScale + gx;
@@ -1404,8 +1424,8 @@ export class Live2DRigKernel {
       for (const hSuffix of ['highlight', 'highlight_sub', 'starry']) {
         const hl = getLayer(`${prefix}_${hSuffix}`);
         if (hl) {
-          const gx = (pose.gazeX || 0) * 0.0102 + (phys.eyeJellyX || 0) * 0.0032;
-          const gy = (pose.gazeY || 0) * 0.0070 + (phys.eyeJellyY || 0) * 0.0028;
+          const gx = offsetX + (phys.eyeJellyX || 0) * (pose.eyeBalance ? 0.0024 : 0.0032);
+          const gy = offsetY + (phys.eyeJellyY || 0) * (pose.eyeBalance ? 0.0020 : 0.0028);
           hl.deform((bx, by, lu, lv, cx, cy, out) => {
             const ex = center[0] + (bx - center[0]) * eyeScaleX + gx;
             const ey = by + gy;
@@ -1483,7 +1503,7 @@ export class Live2DRigKernel {
       const cx0 = bCenter[0];
       const cy0 = bCenter[1];
       const myEye = sign < 0 ? (pose.eyeL ?? 1.0) : (pose.eyeR ?? 1.0);
-      const browScaleX = 1.0 - clamp(sign * sinX, -0.45, 0.45) * 0.14;
+      const browScaleX = pose.eyeBalance ? 1 : 1.0 - clamp(sign * sinX, -0.45, 0.45) * 0.14;
       const asymShift = (pose.browAsym || 0) * (sign < 0 ? -0.0042 : 0.0062);
       const asymTilt = (pose.browAsym || 0) * (sign < 0 ? -0.06 : 0.052);
       const blinkFollow = -(1.0 - clamp(myEye, 0.0, 1.0)) * 0.0034;

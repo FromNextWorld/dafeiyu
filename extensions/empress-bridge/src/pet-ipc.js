@@ -406,6 +406,13 @@ async function showCommentaryBubble({
   petIpcUrl = process.env.XIXI_PET_IPC_URL || '',
   fishCtlPath = process.env.XIXI_FISH_CTL_PATH || DEFAULT_FISH_CTL_PATH,
 }) {
+  // Explicit local stream mode fails closed. Do not invoke other transports on error.
+  if (process.env.BLUEFISH_CHANNEL) {
+    const { say } = require('../../../windows/BlueFish/channel.cjs');
+    const text = formatBlueFishLine(liveComment, { choiceTag, fallbackText: title });
+    await say(process.env.BLUEFISH_CHANNEL, { text, durationMs, scalePreset: 'stream' });
+    return { ok: true, mode: 'bluefish-stream', transport: 'pipe', text };
+  }
   const ipcEvent = {
     type: 'xixi_bubble',
     timestamp: new Date().toISOString(),
